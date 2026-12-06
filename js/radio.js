@@ -132,6 +132,7 @@ const audioWA = new Audio();
 audioWA.crossOrigin = "anonymous";
 audioWA.preload = "none";
 let audio = audioPlain;
+let stopNotes = null;
 let ctx = null, analyser = null, gain = null, webAudioLive = false, switching = false;
 
 function setupWebAudio() {
@@ -211,6 +212,7 @@ async function playIndex(i) {
     $("#turntable").classList.add("playing");
     $("#play").innerHTML = "&#10074;&#10074;"; $("#play").setAttribute("aria-label", "Pause");
     ML.wake.request(); // keep the screen on while music plays
+    if (!stopNotes && window.MLNotes) stopNotes = MLNotes($("#turntable"));
     renderStations();
   });
   el.addEventListener("pause", () => {
@@ -219,6 +221,7 @@ async function playIndex(i) {
     $("#turntable").classList.remove("playing");
     $("#play").innerHTML = "&#9654;"; $("#play").setAttribute("aria-label", "Play");
     ML.wake.release();
+    if (stopNotes) { stopNotes(); stopNotes = null; }
     renderStations();
   });
 });

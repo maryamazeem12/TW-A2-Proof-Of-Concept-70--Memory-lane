@@ -154,6 +154,7 @@ $("#memory-form").addEventListener("submit", e => {
   $("#memory-form").reset(); form.photo = null;
   $("#p-photo").innerHTML = "&#128247;<br>+ add an old photo";
   $("#form-msg").textContent = "Sealed! Your memory is pinned on the wall.";
+  if (window.MLCelebrate) { const r = document.querySelector(".wax").getBoundingClientRect(); MLCelebrate(r.left + r.width / 2, r.top); }
   filters.who = "All"; filters.decade = 0; filters.q = ""; selected = entry.id;
   renderFilters(); updatePreview();
   ML.transition(renderWall);
