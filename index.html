@@ -54,13 +54,15 @@
     <div class="video-card" data-reveal="right" style="--d:.3s">
       <div class="offset" aria-hidden="true"></div>
       <div class="video-frame">
-        <!-- Replace with a short muted video: <video autoplay muted loop playsinline poster="images/hero.jpg" src="video/hero.mp4"></video> -->
-        <img src="images/hero.jpg" alt="A granddaughter and her grandmother laughing while listening to music together">
+        <video id="hero-video" autoplay muted loop playsinline preload="auto" poster="images/hero.jpg" aria-label="A granddaughter plays her grandmother an old song; they dance, look through a photo album and listen together">
+          <source src="video/hero.webm" type="video/webm">
+          <source src="video/hero.mp4" type="video/mp4">
+        </video>
         <div class="video-bar">
           <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           <span class="script">A song for Grandma</span>
-          <time>0:00 / 0:30</time>
-          <span class="track" aria-hidden="true"><span></span></span>
+          <time id="hero-time">0:00 / 0:28</time>
+          <span class="track" aria-hidden="true"><span id="hero-progress"></span></span>
         </div>
       </div>
       <span class="sparkle light" style="left:-30px;bottom:30px"></span>
@@ -124,6 +126,20 @@
     <div class="btn-row" data-reveal="up" style="--d:.4s"><a class="btn btn-primary" href="radio.html">Turn on the radio</a><a class="btn btn-ghost-light" href="family.html">Find their golden years</a></div>
   </div>
 </section>
+<script>
+/* Hero video: progress bar + timer follow the real video */
+(() => {
+  const v = document.getElementById("hero-video"), bar = document.getElementById("hero-progress"), time = document.getElementById("hero-time");
+  if (!v) return;
+  const fmt = (t) => Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0");
+  v.addEventListener("timeupdate", () => {
+    bar.style.width = (v.currentTime / (v.duration || 28) * 100) + "%";
+    time.textContent = fmt(v.currentTime) + " / " + fmt(v.duration || 28);
+  });
+  // Respect "Gentle fades" off / reduced motion: show the still poster instead
+  if (document.documentElement.classList.contains("no-motion") || matchMedia("(prefers-reduced-motion: reduce)").matches) { v.removeAttribute("autoplay"); v.pause(); }
+})();
+</script>
 </main>
 <footer class="site-footer">
   <div class="container">

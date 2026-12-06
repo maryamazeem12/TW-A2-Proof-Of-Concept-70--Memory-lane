@@ -804,3 +804,6 @@ html.no-motion .cursor-glow, html.no-motion .burst { display: none; }
 h1 em, h2 em, .retro-title em { background: none; -webkit-text-fill-color: currentColor; animation: none; }
 h1 em .w > span, h2 em .w > span { background: linear-gradient(100deg, currentColor 40%, #FFE9B8 50%, currentColor 60%) 0 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: rise .9s var(--ease) both, shimmer 6s 1.5s ease-in-out infinite; animation-delay: calc(var(--i) * 70ms + var(--d, 0s)), 1.5s; }
 .split:not(.is-in) em .w > span { animation: none; }
+/* hero video */
+.video-frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.video-bar .track span#hero-progress { animation: none; width: 0; transition: width .25s linear; }
