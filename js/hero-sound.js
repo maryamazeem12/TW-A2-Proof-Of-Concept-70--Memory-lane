@@ -3,8 +3,8 @@
    - A gentle vintage waltz plays with the hero video (HTML audio)
    - A warm voice narrates four lines in time with the video scenes
      using the Web Speech API (speechSynthesis) — built into the browser
-   - Browsers only allow sound after the visitor interacts, so if the
-     sound is blocked we show "Tap for sound" and start on the first tap
+   - Sound starts automatically on launch where the browser allows it;
+     browsers that block sound until a click start it on the first click
    - The 🔊 button switches everything off/on; the choice is saved
    ========================================================= */
 (() => {
@@ -100,11 +100,12 @@
 
   btn.addEventListener("click", (e) => {
     e.stopPropagation();
+    // Sound is switched on but the browser was still waiting for a click: start it
+    if (on && !started) { start(); return; }
     on = !on;
     ML.set("sound", on);
     on ? start() : stop();
   });
-  if (hint) hint.addEventListener("click", (e) => { e.stopPropagation(); start(); });
 
   // First tap / key anywhere starts the sound if the browser blocked it
   const firstGesture = () => { if (on && !started) start(); };
