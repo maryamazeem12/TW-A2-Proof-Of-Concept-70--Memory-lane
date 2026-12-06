@@ -814,3 +814,70 @@ h1 em .w > span, h2 em .w > span { background: linear-gradient(100deg, currentCo
 .hero-caption { position: absolute; left: 8%; right: 8%; bottom: 74px; z-index: 2; margin: 0; text-align: center; font-family: var(--f-accent); font-style: italic; font-size: 1.35rem; color: var(--white); text-shadow: 0 2px 12px rgba(0,0,0,.85); opacity: 0; }
 .hero-caption.show { animation: caption 6s ease both; }
 @keyframes caption { 0% { opacity: 0; transform: translateY(10px); } 10%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+
+/* =========================================================
+   13. Zoom out v2 + refined navigation
+   ========================================================= */
+html { font-size: 14px; }
+html[data-text="S"] { font-size: 12.5px; }
+html[data-text="M"] { font-size: 14px; }
+html[data-text="L"] { font-size: 15.5px; }
+html[data-text="XL"] { font-size: 18px; }
+:root { --max: 1120px; }
+.section { padding: 72px 0; }
+h1 { font-size: clamp(2.2rem, 4.6vw, 3.8rem); }
+h2 { font-size: clamp(1.8rem, 3.3vw, 2.7rem); }
+.hero { padding: 56px 0 72px; }
+.hero h1 { font-size: clamp(2.4rem, 4.8vw, 3.9rem); }
+
+/* Memory Diary — smaller book, wall and scrapbook */
+.diary-hero { padding-bottom: 56px; }
+.book-stage { width: min(580px, 100%); margin-top: 30px; }
+.book { border-width: 10px; }
+.book > div { padding: 18px; }
+.book .lines { font-size: 1rem; line-height: 26px; min-height: 140px; background-size: 100% 26px; background-image: repeating-linear-gradient(transparent 0 25px, #E2D3B8 25px 26px); }
+.ticket { left: -160px; top: 50px; width: 190px; padding: 10px 18px; }
+.ticket b { font-size: 1.35rem; }
+.cassette-prop { right: -130px; width: 170px; }
+.stamp-prop { width: 80px; top: -36px; }
+.leaf-prop { left: -90px; width: 64px; }
+.ribbon { height: 70px; bottom: -46px; width: 22px; }
+.memory { width: 165px; }
+.memory .polaroid { padding: 8px 8px 12px; }
+.memory .polaroid figcaption { font-size: 1.05rem; }
+.rope-row { gap: 26px; padding-top: 40px; }
+.pin-new { width: 150px; font-size: 1.05rem; }
+.scrapbook { max-width: 980px; margin: 34px auto 0; }
+.scrapbook > * { padding: 28px 32px; }
+.step-label { font-size: 1.15rem; }
+.preview .polaroid { width: 215px; }
+.mood i { width: 30px; height: 30px; }
+.mood-sticker { width: 58px; height: 58px; font-size: .9rem; }
+.dear { font-size: 7rem; }
+.wax { width: 54px; height: 54px; font-size: 1.25rem; }
+
+/* Other big pieces a little smaller too */
+.turntable { width: min(370px, 74vw); }
+.dial { --R: 225px; }
+.hole { width: 94px; height: 94px; margin: -47px; transform: rotate(var(--a)) translateY(-150px) rotate(calc(-1 * var(--a))); }
+.dial-centre { width: 190px; height: 190px; margin: -95px; }
+.frame-btn .pic { width: 180px; } .frame-btn.pill .pic { width: 165px; } .frame-btn.add .pic { width: 130px; }
+.card-stage { max-width: 700px; }
+.cassettes { gap: 28px; }
+.big-num { font-size: 7rem; }
+.film-frames figure { width: 220px; }
+@media (max-width: 1000px) { .dial { --R: 190px; } .hole { width: 80px; height: 80px; margin: -40px; transform: rotate(var(--a)) translateY(-126px) rotate(calc(-1 * var(--a))); } .dial-centre { width: 160px; height: 160px; margin: -80px; } }
+@media (max-width: 640px) { .dial { --R: 155px; } .hole { width: 66px; height: 66px; margin: -33px; transform: rotate(var(--a)) translateY(-104px) rotate(calc(-1 * var(--a))); } .dial-centre { width: 128px; height: 128px; margin: -64px; } }
+
+/* Navigation: floating pill bar with a sliding highlight */
+.site-header .container { min-height: 64px; }
+.brand-mark { width: 34px; height: 34px; }
+.brand-name { font-size: 1.75rem; }
+.main-nav ul { gap: 2px; background: rgba(255,255,255,.65); border: 1px solid var(--line); border-radius: 99px; padding: 4px; box-shadow: 0 4px 14px rgba(90,40,16,.08); }
+.main-nav a { display: block; padding: 6px 16px; border-radius: 99px; font-family: var(--f-accent); font-size: 1.12rem; color: var(--ink); transition: background .3s var(--ease), color .3s; }
+.main-nav a::after { display: none; }
+.main-nav a:hover { background: var(--cream); color: var(--burgundy); }
+.main-nav a[aria-current="page"] { background: var(--burgundy); color: var(--gold-light); font-style: italic; box-shadow: inset 0 0 0 1px var(--gold); }
+.gear-btn { width: 38px; height: 38px; }
+.site-header .btn { min-height: 38px; padding: 7px 16px; font-size: .8rem; }
+.diary-filters { top: auto; }
