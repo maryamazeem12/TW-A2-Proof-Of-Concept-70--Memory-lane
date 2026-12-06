@@ -329,12 +329,12 @@ function renderTimeline(birthOverride) {
   const l = ML.currentListener();
   const birth = Number(birthOverride || l.birth);
   const gy = ML.goldenYears(birth);
-  const pct = (y) => Math.max(0, Math.min(100, (y - 1940) / 60 * 100));
+  const pct = (y) => Math.max(0, Math.min(100, (y - 1920) / 80 * 100));
   $("#birth").value = birth;
   $("#gy-range").textContent = `${gy.start} – ${gy.end}.`;
   $("#tl-band").style.left = pct(gy.start) + "%";
   $("#tl-band").style.width = (pct(gy.end) - pct(gy.start)) + "%";
-  $("#tl-pin").style.left = pct(birth) + "%";
+  $("#tl-pin").style.left = Math.max(3, Math.min(92, pct(birth))) + "%";
   $("#tl-born").textContent = "Born · " + birth;
   if (l.photo) $("#tl-photo").src = l.photo;
   $("#tl-decade").textContent = gy.decade + "s";
