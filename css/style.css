@@ -697,3 +697,29 @@ textarea.field { min-height: 96px; background: repeating-linear-gradient(transpa
 .album .meta { padding-top: 34px; }
 .album .art::after { content: ""; position: absolute; left: -14px; right: -14px; bottom: -18px; height: 14px; background: linear-gradient(#8B5A2B, #6B4220); border-radius: 2px; }
 .album[aria-pressed="true"] .art::after { bottom: -44px; }
+
+/* ---------- Shelf + overlap fixes (v3) ---------- */
+.shelf { margin-top: 130px; }
+.album { container-type: inline-size; }
+/* colour filters now only touch the picture layer, never the shelf or labels */
+.a50 .art, .a70 .art, .a80 .art, .a90 .art { filter: none; }
+.album .art { background: none; box-shadow: none; }
+.album .art::before { content: ""; position: absolute; inset: 0; background: url(../images/sunburst.jpg) center / cover; box-shadow: var(--shadow); }
+.a50 .art::before { filter: hue-rotate(-12deg) saturate(1.1); }
+.a70 .art::before { filter: saturate(.55) sepia(.3); }
+.a80 .art::before { filter: hue-rotate(55deg) saturate(.9); }
+.a90 .art::before { filter: hue-rotate(-35deg) saturate(.85); }
+.album .art::after { display: none; }
+/* one continuous wooden plank under every cover, it never moves */
+.album::after { content: ""; position: absolute; top: calc(100cqw + 4px); left: -14px; right: -14px; height: 14px; background: linear-gradient(#8B5A2B, #6B4220); box-shadow: 0 8px 14px rgba(60,30,10,.3); z-index: 0; pointer-events: none; }
+.album .meta { position: relative; padding-top: 30px; }
+.album[aria-pressed="true"] .art { transform: translateY(-20px); }
+.album[aria-pressed="true"] .vinyl { top: -72px; }
+.album .now-tag { z-index: 3; }
+/* the open story card sits under its polaroid instead of covering others */
+.memory .note-card { position: static; width: 100%; margin-top: 12px; rotate: -2deg; }
+.memory.selected { animation-play-state: paused; }
+/* filter bar scrolls with the page so it never covers the polaroids */
+.diary-filters { position: relative; top: auto; }
+.note-card .row { flex-wrap: wrap; }
+.note-card .who { white-space: nowrap; }
