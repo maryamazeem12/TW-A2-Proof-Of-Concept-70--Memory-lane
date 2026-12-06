@@ -21,6 +21,7 @@ Memory Lane is a vintage-style web radio that plays real stations from the decad
 | View Transition API | Browser API | Gentle animated decade/page changes |
 | Web Audio API | Browser API | Visualiser ring + soft volume fade-in |
 | Web Storage API | Browser API | Settings, listeners, favourites and diary saved on the device |
+| Web Speech API (speechSynthesis) | Browser API | Warm narration over the home-page video, with on-screen captions |
 | [Radio Browser API](https://api.radio-browser.info) | External API | Real radio stations by decade, genre and name |
 
 Each API follows the same pattern: **Detect → Set up → Ask → Handle → Update**, with a friendly message when a browser does not support it.
