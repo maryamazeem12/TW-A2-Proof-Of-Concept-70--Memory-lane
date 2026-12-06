@@ -7,12 +7,13 @@
 <meta name="description" content="Turn the dial to a decade and play real radio stations from the 1950s to the 1990s.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=Pinyon+Script&family=Special+Elite&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=Oswald:wght@500;600;700&family=Pinyon+Script&family=Special+Elite&display=swap">
 <link rel="stylesheet" href="css/style.css">
 <script src="js/app.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
+<div class="scroll-progress" aria-hidden="true"></div>
 <header class="site-header">
   <div class="container">
     <a class="brand" href="index.html" aria-label="Memory Lane home">
@@ -38,30 +39,32 @@
 </header>
 <main id="main">
 
-<section class="listening-room" aria-labelledby="decade-heading">
+<section class="room" aria-labelledby="decade-heading">
   <div class="container">
     <div class="room-grid">
-      <div class="decade-title">
-        <p class="eyebrow" style="color:var(--gold-light)">Now tuned to</p>
+      <div class="decade-title" data-reveal="left">
+        <p class="live">NOW PLAYING · LIVE</p>
         <h1 id="decade-heading">The <em id="decade-label">1960s</em></h1>
         <p class="now" id="now-name">Pick a station below</p>
-        <p class="meta" id="now-meta">Press play to start</p>
+        <p class="meta" id="now-meta">PRESS PLAY TO START</p>
       </div>
-      <div>
+      <div data-reveal="zoom">
         <div class="turntable" id="turntable">
-          <canvas id="visualiser" width="920" height="920" aria-hidden="true"></canvas>
-          <div class="record" aria-hidden="true"></div>
-          <div class="tonearm" aria-hidden="true"></div>
+          <canvas id="visualiser" width="840" height="840" aria-hidden="true"></canvas>
+          <div class="vinyl sun" aria-hidden="true"></div>
+          <svg class="tonearm" viewBox="0 0 110 200" fill="none" aria-hidden="true"><circle cx="96" cy="16" r="14" fill="#C9A35A" stroke="#7A5A22" stroke-width="2"/><circle cx="96" cy="16" r="5" fill="#7A5A22"/><path d="M96 16 L 90 130 L 52 178" stroke="#E3C98F" stroke-width="6" stroke-linecap="round"/><rect x="36" y="168" width="28" height="16" rx="3" transform="rotate(-40 50 176)" fill="#B8893E"/></svg>
         </div>
         <div class="controls">
+          <button class="ctrl" id="fav-now" aria-label="Save this station to favourites" aria-pressed="false">&#9825;</button>
           <button class="ctrl" id="prev" aria-label="Previous station">&#9198;</button>
           <button class="ctrl play" id="play" aria-label="Play">&#9654;</button>
           <button class="ctrl" id="next" aria-label="Next station">&#9197;</button>
-          <button class="ctrl heart-ctrl" id="fav-now" aria-label="Save this station to favourites" aria-pressed="false">&#9825;</button>
+          <button class="ctrl" id="mute" aria-label="Mute">&#128264;</button>
         </div>
         <label class="volume">QUIET <input type="range" id="volume" min="0" max="100" value="70" aria-label="Volume"> LOUD</label>
       </div>
-      <div class="presets" role="group" aria-label="Decade presets" id="presets">
+      <div class="presets" role="group" aria-label="Radio presets" id="presets" data-reveal="right">
+        <h4>RADIO PRESETS</h4>
         <button class="preset" data-decade="1950" aria-pressed="false"><span>1</span>1950s</button>
         <button class="preset" data-decade="1960" aria-pressed="false"><span>2</span>1960s</button>
         <button class="preset" data-decade="1970" aria-pressed="false"><span>3</span>1970s</button>
@@ -78,66 +81,79 @@
   </div>
 </section>
 
-<section class="section shelf">
+<section class="section shelf-sec">
   <div class="container">
-    <p class="eyebrow">The decade shelf</p>
-    <h2>Pick a record, <em>hear an era</em></h2>
-    <div class="shelf-row" role="group" aria-label="Choose a decade">
-      <button class="album" data-decade="1950" aria-pressed="false"><span class="art" style="background-image:url(images/sunburst.jpg);filter:hue-rotate(-20deg)"><b>50s</b></span><small>ROCK &rsquo;N&rsquo; ROLL · CROONERS</small></button>
-      <button class="album" data-decade="1960" aria-pressed="false"><span class="art" style="background-image:url(images/sunburst.jpg)"><b>60s</b></span><small>SOUL · FILM SONGS</small></button>
-      <button class="album" data-decade="1970" aria-pressed="false"><span class="art" style="background-image:url(images/sunburst.jpg);filter:saturate(.7)"><b>70s</b></span><small>DISCO · FOLK</small></button>
-      <button class="album" data-decade="1980" aria-pressed="false"><span class="art" style="background-image:url(images/sunburst.jpg);filter:hue-rotate(30deg)"><b>80s</b></span><small>POP · NEW WAVE</small></button>
-      <button class="album" data-decade="1990" aria-pressed="false"><span class="art" style="background-image:url(images/sunburst.jpg);filter:hue-rotate(-50deg)"><b>90s</b></span><small>BRITPOP · R&amp;B</small></button>
+    <div class="head-split">
+      <div><p class="eyebrow" data-reveal="up">The record shelf</p><h2 class="split" data-split>Pick a decade, <em>open its stations</em></h2></div>
+      <p class="script" data-reveal="right">tap a decade to open its stations</p>
     </div>
-
-    <div class="drawer">
+    <div class="shelf" role="group" aria-label="Choose a decade"><button class="album a50" data-decade="1950" aria-pressed="false" data-reveal="up" style="--d:0.00s"><span class="vinyl sun" aria-hidden="true"></span><span class="art"><span class="now-tag">&#9646;&#9646; NOW PLAYING</span></span><span class="meta"><b>1950s</b><small>Rock &rsquo;n&rsquo; roll · crooners</small><i class="open">Open &rarr;</i></span></button><button class="album a60" data-decade="1960" aria-pressed="false" data-reveal="up" style="--d:0.08s"><span class="vinyl sun" aria-hidden="true"></span><span class="art"><span class="now-tag">&#9646;&#9646; NOW PLAYING</span></span><span class="meta"><b>1960s</b><small>Film songs · soul</small><i class="open">Open &rarr;</i></span></button><button class="album a70" data-decade="1970" aria-pressed="false" data-reveal="up" style="--d:0.16s"><span class="vinyl sun" aria-hidden="true"></span><span class="art"><span class="now-tag">&#9646;&#9646; NOW PLAYING</span></span><span class="meta"><b>1970s</b><small>Disco · folk</small><i class="open">Open &rarr;</i></span></button><button class="album a80" data-decade="1980" aria-pressed="false" data-reveal="up" style="--d:0.24s"><span class="vinyl sun" aria-hidden="true"></span><span class="art"><span class="now-tag">&#9646;&#9646; NOW PLAYING</span></span><span class="meta"><b>1980s</b><small>Pop · synth · ballads</small><i class="open">Open &rarr;</i></span></button><button class="album a90" data-decade="1990" aria-pressed="false" data-reveal="up" style="--d:0.32s"><span class="vinyl sun" aria-hidden="true"></span><span class="art"><span class="now-tag">&#9646;&#9646; NOW PLAYING</span></span><span class="meta"><b>1990s</b><small>R&amp;B · indie · dance</small><i class="open">Open &rarr;</i></span></button></div>
+    <div class="drawer" id="drawer" data-reveal="up">
       <div class="drawer-head">
-        <h3>Open drawer · <span id="drawer-decade">1960s</span> stations</h3>
-        <div class="chips" role="group" aria-label="Filter by genre" id="genres">
-          <button class="chip" data-genre="" aria-pressed="true">All</button>
-          <button class="chip" data-genre="pop" aria-pressed="false">Pop</button>
-          <button class="chip" data-genre="soul" aria-pressed="false">Soul</button>
-          <button class="chip" data-genre="jazz" aria-pressed="false">Jazz</button>
-          <button class="chip" data-genre="rock" aria-pressed="false">Rock</button>
+        <div><p class="eyebrow" style="color:var(--burgundy)">Side A</p><h3>The <em id="drawer-decade">1960s</em> <small id="drawer-count">· stations</small></h3></div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <div class="chips" role="group" aria-label="Filter by genre" id="genres">
+            <button class="chip" data-genre="" aria-pressed="true">All</button>
+            <button class="chip" data-genre="film" aria-pressed="false">Film songs</button>
+            <button class="chip" data-genre="soul" aria-pressed="false">Soul</button>
+            <button class="chip" data-genre="jazz" aria-pressed="false">Jazz</button>
+            <button class="chip" data-genre="pop" aria-pressed="false">Pop</button>
+          </div>
+          <form class="search" id="search-form" role="search"><label for="search" class="sr-only">Search stations</label><input id="search" type="search" placeholder="Search…"><button aria-label="Search">&#128269;</button></form>
         </div>
-        <form class="search" id="search-form" role="search">
-          <label for="search" class="sr-only">Search stations</label>
-          <input id="search" type="search" placeholder="Search stations…">
-          <button class="link-underline" style="font-size:.9rem">Go</button>
-        </form>
       </div>
       <ul class="stations" id="stations" aria-live="polite"></ul>
     </div>
   </div>
 </section>
 
-<section class="section timeline">
+<section class="section finder">
+  <span class="sparkle light" style="right:8%;top:50px"></span>
   <div class="container">
-    <p class="eyebrow" style="color:var(--gold-light)">Golden years</p>
-    <h2><span id="tl-name">Grandma</span>&rsquo;s <em>golden years</em></h2>
-    <p class="note" style="color:var(--cream)" id="tl-text">Born in 1948 — the songs from 1963 to 1978 stay with her the most.</p>
-    <div class="tl-track"><div class="tl-band" id="tl-band"></div><div class="tl-pin" id="tl-pin">&#9679;<br>born</div></div>
-    <div class="tl-labels"><span>1940</span><span>1950</span><span>1960</span><span>1970</span><span>1980</span><span>1990</span><span>2000</span></div>
-    <div class="btn-row"><button class="btn btn-olive" id="tl-tune">Tune to their decade</button><a class="btn btn-secondary" style="color:var(--cream);border-color:var(--gold-light)" href="family.html">Change listener</a></div>
+    <p class="eyebrow" data-reveal="up">Golden years finder</p>
+    <div class="finder-head">
+      <div>
+        <h2 data-reveal="up">Born in <label class="sr-only" for="birth">Birth year</label><input id="birth" type="number" min="1920" max="2010" value="1948"> ?</h2>
+        <h3 data-reveal="up" style="--d:.15s">Their golden years were <em id="gy-range">1963 &ndash; 1978.</em></h3>
+        <button class="btn btn-olive" id="tl-tune" data-reveal="up" style="--d:.25s">Tune to the 1960s</button>
+      </div>
+      <p class="script" data-reveal="right">the songs of our teens &amp; twenties stay for life &#8628;</p>
+    </div>
+    <div class="tl" data-reveal="up">
+      <div class="axis"></div>
+      <div class="ticks"><span><b>1940</b></span><span><b>1950</b></span><span><b>1960</b></span><span><b>1970</b></span><span><b>1980</b></span><span><b>1990</b></span><span><b>2000</b></span></div>
+      <div class="tl-band" id="tl-band">GOLDEN YEARS · AGES 15&ndash;30</div>
+      <div class="tl-pin" id="tl-pin"><img id="tl-photo" src="images/portrait-grandma.jpg" alt=""><span id="tl-born">Born · 1948</span></div>
+    </div>
+    <p class="tune-line" data-reveal="up">&#128251; we tune to the <span id="tl-decade">1960s</span></p>
   </div>
 </section>
 
-<section class="section crate">
+<section class="section crate-sec scallop-bottom">
   <div class="container">
-    <p class="eyebrow">Favourites</p>
-    <h2>The record <em>crate</em></h2>
-    <p class="lead">Tap the heart on any station to keep it here. Saved on this device with Web Storage.</p>
-    <div class="crate-row" id="crate"></div>
+    <div class="head-split">
+      <div><p class="eyebrow" data-reveal="up">Saved on this device</p><h2 class="split" data-split>Your record <em>crate</em></h2></div>
+      <p class="script" id="crate-count" data-reveal="right">0 favourite stations</p>
+    </div>
+    <div class="crate-wrap" data-reveal="up">
+      <div class="crate-sleeves" id="crate"></div>
+      <div class="crate-box"><span>MEMORY LANE · RECORDS</span><i style="left:14px;top:14px"></i><i style="right:14px;top:14px"></i><i style="left:14px;bottom:14px"></i><i style="right:14px;bottom:14px"></i></div>
+    </div>
+    <p class="script">flip through your saved stations</p>
   </div>
 </section>
 </main>
 <footer class="site-footer">
   <div class="container">
+    <div class="gentle-note" data-reveal="up">
+      <p class="script">A gentle note</p>
+      <p class="note" style="color:#EAD9C2;font-size:.95rem">Memory Lane is for enjoyment and connection &mdash; not a medical treatment. A student proof-of-concept for CCO6010 Tomorrow&rsquo;s Web.</p>
+    </div>
     <div>
       <span class="brand-name">Memory Lane</span>
-      <p class="note" style="color:#EAD9C2;margin:6px 0 0">Every song holds a story.</p>
+      <p class="note" style="color:#EAD9C2;margin:4px 0 0;font-size:.9rem">Turn the dial. Travel back in time.</p>
     </div>
-    <small>&copy; <span data-year>2026</span> Memory Lane · CCO6010 Tomorrow&rsquo;s Web proof of concept · Images AI-generated in Figma · Stations from radio-browser.info</small>
+    <small>Stations via Radio Browser · built with Screen Wake Lock &amp; View Transitions · images AI-generated in Figma · &copy; <span data-year>2026</span></small>
   </div>
 </footer>
 <script src="js/radio.js"></script>

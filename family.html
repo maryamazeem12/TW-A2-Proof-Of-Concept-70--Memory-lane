@@ -7,12 +7,13 @@
 <meta name="description" content="Choose who is listening today and find the decade of their golden years.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=Pinyon+Script&family=Special+Elite&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=Oswald:wght@500;600;700&family=Pinyon+Script&family=Special+Elite&display=swap">
 <link rel="stylesheet" href="css/style.css">
 <script src="js/app.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
+<div class="scroll-progress" aria-hidden="true"></div>
 <header class="site-header">
   <div class="container">
     <a class="brand" href="index.html" aria-label="Memory Lane home">
@@ -38,52 +39,64 @@
 </header>
 <main id="main">
 
-<section class="section gallery">
+<section class="gallery">
+  <span class="sparkle" style="left:34%;top:200px"></span>
   <div class="container">
-    <p class="eyebrow">Family</p>
-    <h1>Who&rsquo;s <em>listening</em> today?</h1>
-    <p class="note">Choose a listener — the radio tunes straight to their golden years.</p>
-    <div class="rail" aria-hidden="true"></div>
-    <div class="frames" id="frames" role="group" aria-label="Family listeners"></div>
+    <div class="head-split">
+      <div><p class="eyebrow" data-reveal="up">Family</p><h1 class="split" data-split>Who&rsquo;s <em>listening</em> today?</h1></div>
+      <p class="note" data-reveal="right">Choose a listener &mdash; the radio tunes<br>straight to their golden years.</p>
+    </div>
   </div>
+  <div class="rail" aria-hidden="true"></div>
+  <div class="container"><div class="frames" id="frames" role="group" aria-label="Family listeners"></div></div>
+  <div class="base-strip"></div><div class="base-olive"></div>
 </section>
 
 <section class="section card-section">
   <div class="container center">
-    <p class="eyebrow">Tell us about them</p>
-    <h2><span id="card-title">Grandma</span>&rsquo;s <em>listener card</em></h2>
-    <p class="note">One birth year is all it takes — we find the songs from when they were 15 to 30.</p>
+    <p class="eyebrow" data-reveal="up">Step 2 · tell us about them</p>
+    <h2 class="split" data-split><span id="card-title">Grandma</span>&rsquo;s <em>listener card</em></h2>
+    <p class="note" data-reveal="up">One birth year is all it takes &mdash; we find the songs from when they were 15 to 30.</p>
   </div>
   <div class="container">
-    <form class="library-card" id="card-form">
-      <header><span>LISTENER CARD</span><span id="card-no">No. 01</span></header>
-      <div class="card-row"><label for="c-name">NAME</label><input class="name" id="c-name" required></div>
-      <div class="card-row"><label for="c-birth">BORN</label><div class="year-row"><button type="button" class="round" id="minus" aria-label="One year earlier">&minus;</button><input id="c-birth" type="number" min="1920" max="2010" required><button type="button" class="round" id="plus" aria-label="One year later">+</button></div></div>
-      <div class="card-row"><label for="c-from">GREW UP IN</label><input id="c-from" placeholder="Town, country"></div>
-      <div class="card-row"><span>LOVES</span><div class="chips" id="c-loves" role="group" aria-label="Favourite music"></div></div>
-      <div class="card-row"><label for="c-lang">LANGUAGE</label><input id="c-lang"></div>
-      <div class="stamp" id="stamp" aria-live="polite"><small>GOLDEN YEARS</small><b id="s-decade">1960s</b><small id="s-range">1963 — 1978</small></div>
-      <div class="btn-row"><a class="btn btn-primary" id="tune" href="radio.html">Tune to the 1960s</a><button class="btn btn-secondary" type="submit">Save card</button><button class="link-underline" type="button" id="remove">Remove listener</button></div>
-      <p class="note" id="card-msg" aria-live="polite"></p>
-    </form>
+    <div class="card-stage" data-reveal="up">
+      <figure class="clip-photo" id="clip"><svg viewBox="0 0 34 90" fill="none" aria-hidden="true"><path d="M24 28V70a10 10 0 0 1-20 0V16a8 8 0 0 1 16 0v50a4 4 0 0 1-8 0V28" stroke="#8E8270" stroke-width="3.5" stroke-linecap="round"/></svg><img id="clip-img" src="images/portrait-grandma.jpg" alt=""></figure>
+      <form class="library-card" id="card-form">
+        <header><span>LISTENER CARD</span><span id="card-no">No. 01</span></header>
+        <div class="card-row"><label for="c-name">NAME</label><input class="name" id="c-name" required></div>
+        <div class="card-row"><label for="c-birth">BORN</label><div class="year-row"><input id="c-birth" type="number" min="1920" max="2010" required><button type="button" class="round" id="minus" aria-label="One year earlier">&minus;</button><button type="button" class="round" id="plus" aria-label="One year later">+</button></div></div>
+        <div class="card-row"><label for="c-from">GREW UP IN</label><input id="c-from" placeholder="[Town, country]"></div>
+        <div class="card-row"><span>LOVES</span><div class="chips" id="c-loves" role="group" aria-label="Favourite music"></div></div>
+        <div class="card-row"><label for="c-lang">LANGUAGE</label><input id="c-lang"></div>
+        <div class="stamp" id="stamp" aria-live="polite"><small>GOLDEN YEARS</small><b id="s-decade">1960s</b><small id="s-range">1963 — 1978</small></div>
+      </form>
+      <div class="pocket">MEMORY LANE · FAMILY LIBRARY</div>
+    </div>
+    <div class="btn-row" style="justify-content:center" data-reveal="up"><a class="btn btn-primary" id="tune" href="radio.html">Tune to the 1960s</a><button class="btn btn-secondary" type="submit" form="card-form">Save card</button><button class="link-underline" type="button" id="remove">Remove listener</button></div>
+    <p class="note center" id="card-msg" aria-live="polite" style="margin-top:10px"></p>
   </div>
 </section>
 
 <section class="section privacy">
   <div class="container">
-    <span class="wax" aria-hidden="true">ML</span>
-    <h2 style="margin-top:20px">Your family&rsquo;s memories <em>never</em> leave this device.</h2>
-    <p class="eyebrow">No accounts · No uploads · No tracking</p>
+    <span class="wax" aria-hidden="true" data-reveal="zoom">ML</span>
+    <h2 class="split" data-split style="margin-top:22px">Your family&rsquo;s memories <em>never</em> leave this device.</h2>
+    <p class="eyebrow" data-reveal="up">No accounts · No uploads · No tracking</p>
+    <p class="note" data-reveal="up">If something feels confusing, there is always one big button: Play.</p>
   </div>
 </section>
 </main>
 <footer class="site-footer">
   <div class="container">
+    <div class="gentle-note" data-reveal="up">
+      <p class="script">A gentle note</p>
+      <p class="note" style="color:#EAD9C2;font-size:.95rem">Memory Lane is for enjoyment and connection &mdash; not a medical treatment. A student proof-of-concept for CCO6010 Tomorrow&rsquo;s Web.</p>
+    </div>
     <div>
       <span class="brand-name">Memory Lane</span>
-      <p class="note" style="color:#EAD9C2;margin:6px 0 0">Every song holds a story.</p>
+      <p class="note" style="color:#EAD9C2;margin:4px 0 0;font-size:.9rem">Turn the dial. Travel back in time.</p>
     </div>
-    <small>&copy; <span data-year>2026</span> Memory Lane · CCO6010 Tomorrow&rsquo;s Web proof of concept · Images AI-generated in Figma · Stations from radio-browser.info</small>
+    <small>Stations via Radio Browser · built with Screen Wake Lock &amp; View Transitions · images AI-generated in Figma · &copy; <span data-year>2026</span></small>
   </div>
 </footer>
 <script src="js/family.js"></script>

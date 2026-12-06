@@ -95,7 +95,12 @@ function renderSummary() {
   if (img) { img.hidden = !l.photo; if (l.photo) img.src = l.photo; }
 }
 
-function render() { renderDial(); renderCentre(); renderSummary(); }
+function render() {
+  renderDial(); renderCentre(); renderSummary();
+  // Turn the dial's tick ring towards the chosen setting
+  const h = HOLES.find(x => x.key === selected);
+  $("#dial").style.setProperty("--dial-rot", h.angle + "deg");
+}
 
 ML.wake.onChange((state, detail) => {
   const el = $("#support");
