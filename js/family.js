@@ -92,6 +92,7 @@ $("#card-form").addEventListener("submit", e => {
   });
   ML.saveListeners(list);
   $("#card-msg").textContent = "Card saved on this device.";
+  if (window.MLCelebrate) { const r = $("#stamp").getBoundingClientRect(); MLCelebrate(r.left + r.width / 2, r.top + r.height / 2); }
   ML.transition(() => { renderFrames(); renderCard(); });
 });
 

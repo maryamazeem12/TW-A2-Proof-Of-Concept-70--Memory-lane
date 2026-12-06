@@ -735,3 +735,72 @@ textarea.field { min-height: 96px; background: repeating-linear-gradient(transpa
 .main-nav a:hover { color: var(--burgundy); }
 .main-nav a[aria-current="page"] { font-weight: 400; font-style: italic; color: var(--burgundy); }
 .main-nav ul { gap: 4px 30px; }
+
+/* =========================================================
+   12. Extra motion & life (js/motion.js)
+   ========================================================= */
+/* photos develop like old film */
+img.develop { filter: sepia(.9) blur(6px) brightness(1.25) contrast(.8); transition: filter 1.8s var(--ease), transform .6s var(--ease); }
+img.develop.developed { filter: none; }
+.gazette img.develop.developed { filter: grayscale(1); }
+.film-frames img.develop.developed { filter: sepia(.15); }
+/* typewriter caret */
+.eyebrow.typing:not(.typed)::after { content: "▍"; margin-left: 2px; animation: pulse .7s steps(1) infinite; }
+/* 3D tilt + moving shine */
+.is-tilting { transition: transform .12s linear !important; will-change: transform; position: relative; }
+.polaroid.is-tilting::after, .album .art.is-tilting::after, .sleeve .cover.is-tilting::after, .crate-item.is-tilting::after, .who-grid .pic.is-tilting::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; display: block; border-radius: inherit;
+  background: radial-gradient(circle at var(--gx) var(--gy), rgba(255,255,255,.35), transparent 50%); z-index: 4; }
+.btn, .ctrl, .gear-btn, .hole { transition: translate .25s var(--ease), transform .25s var(--ease), box-shadow .25s, background .25s, scale .3s var(--ease); }
+/* cursor glow */
+.cursor-glow { position: fixed; left: 0; top: 0; width: 300px; height: 300px; border-radius: 50%; pointer-events: none; z-index: 1;
+  background: radial-gradient(circle, rgba(227,184,107,.16), transparent 65%); mix-blend-mode: multiply; transition: transform .18s linear; }
+/* click burst */
+.burst { position: fixed; z-index: 300; pointer-events: none; color: var(--gold); font-size: 14px; translate: -50% -50%; animation: burst .75s var(--ease) forwards; }
+@keyframes burst { to { transform: translate(var(--tx), var(--ty)) scale(.4) rotate(90deg); opacity: 0; } }
+/* floating music notes from the turntable */
+.float-up { position: absolute; bottom: 30%; z-index: 3; color: var(--gold-light); font-size: 1.5rem; pointer-events: none; animation: float-up 3.2s ease-out forwards; text-shadow: 0 0 12px rgba(255,200,110,.8); }
+@keyframes float-up { 0% { transform: translate(0, 0) scale(.5); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(var(--dx), -260px) rotate(25deg) scale(1.2); opacity: 0; } }
+/* confetti */
+.confetti { position: fixed; z-index: 300; pointer-events: none; font-size: 18px; animation: confetti 1.6s cubic-bezier(.2,.6,.4,1) forwards; }
+@keyframes confetti { 0% { transform: translate(0,0) rotate(0); opacity: 1; } 100% { transform: translate(var(--tx), calc(var(--ty) + 520px)) rotate(var(--r)); opacity: 0; } }
+/* header drops in, logo radio wobbles */
+.site-header { animation: drop-in .8s var(--ease) both; }
+@keyframes drop-in { from { transform: translateY(-100%); } }
+.brand-mark svg { animation: wobble 4s ease-in-out infinite; transform-origin: 50% 80%; }
+@keyframes wobble { 0%, 85%, 100% { rotate: 0deg; } 90% { rotate: -12deg; } 95% { rotate: 10deg; } }
+/* shimmering gold italic words */
+h1 em, h2 em, .retro-title em { background: linear-gradient(100deg, currentColor 40%, #FFE9B8 50%, currentColor 60%) 0 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: shimmer 6s ease-in-out infinite; }
+.split .w > span { -webkit-text-fill-color: inherit; }
+@keyframes shimmer { 0%, 30% { background-position: 100% 0; } 70%, 100% { background-position: 0 0; } }
+/* gentle idle movement on many small things */
+.arch-card .icon { animation: bob 4s ease-in-out infinite; }
+.arch-card:nth-of-type(2) .icon { animation-delay: -1.3s; } .arch-card:nth-of-type(3) .icon { animation-delay: -2.6s; }
+.sleeve:nth-child(odd) .cover { animation: bob 7s ease-in-out infinite; } .sleeve:nth-child(even) .cover { animation: bob 7s -3.5s ease-in-out infinite; }
+.cassette { animation: bob 8s ease-in-out infinite; } .cassette:nth-child(2) { animation-delay: -2s; } .cassette:nth-child(3) { animation-delay: -4s; } .cassette:nth-child(4) { animation-delay: -6s; }
+.who-chip, .mood-sticker, .badge-week { animation-timing-function: ease-in-out; }
+.decade-tape { animation: wobble 5s ease-in-out infinite; }
+.chip { animation: pop-in .5s var(--ease) both; }
+@keyframes pop-in { from { transform: scale(.6); opacity: 0; } }
+.station .disc { animation: none; }
+.station:not(.is-playing) .disc:hover { animation: spin 2s linear infinite; }
+.tl-band { background: linear-gradient(90deg, #E3B86B, #FFE7B0, #E3B86B) 0 0 / 200% 100%; animation: glow 2.5s ease-in-out infinite, shimmer 4s linear infinite; }
+.wax { animation: bob 5s ease-in-out infinite; }
+.plaque b { animation: none; }
+.ticket { animation-duration: 5s; } .leaf-prop { animation: sway 6s ease-in-out infinite; transform-origin: bottom center; }
+@keyframes sway { 0%, 100% { rotate: -24deg; } 50% { rotate: -12deg; } }
+.leaf { animation: sway2 7s ease-in-out infinite; transform-origin: bottom center; }
+@keyframes sway2 { 0%, 100% { rotate: -6deg; } 50% { rotate: 6deg; } }
+.dial-centre h2 { animation: fade-pop .5s var(--ease); }
+.room .vinyl::after { animation: spin 6s linear infinite reverse; }
+.status-pill { animation: pop-in .6s var(--ease) both; } .status-pill:nth-child(2) { animation-delay: .15s; } .status-pill:nth-child(3) { animation-delay: .3s; }
+.preset { animation: slide-in .6s var(--ease) both; } .preset:nth-of-type(2){animation-delay:.08s}.preset:nth-of-type(3){animation-delay:.16s}.preset:nth-of-type(4){animation-delay:.24s}.preset:nth-of-type(5){animation-delay:.32s}
+@keyframes slide-in { from { transform: translateX(40px); opacity: 0; } }
+.hole { animation: pop-in .6s var(--ease) both; }
+.memory .peg { animation: none; }
+html.no-motion .cursor-glow, html.no-motion .burst { display: none; }
+@media (prefers-reduced-motion: reduce) { img.develop { filter: none !important; } h1 em, h2 em { animation: none; } }
+/* shimmer fix: put the gold sweep on each word, so split headings stay visible */
+h1 em, h2 em, .retro-title em { background: none; -webkit-text-fill-color: currentColor; animation: none; }
+h1 em .w > span, h2 em .w > span { background: linear-gradient(100deg, currentColor 40%, #FFE9B8 50%, currentColor 60%) 0 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: rise .9s var(--ease) both, shimmer 6s 1.5s ease-in-out infinite; animation-delay: calc(var(--i) * 70ms + var(--d, 0s)), 1.5s; }
+.split:not(.is-in) em .w > span { animation: none; }
