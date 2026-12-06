@@ -730,3 +730,8 @@ textarea.field { min-height: 96px; background: repeating-linear-gradient(transpa
 @media (max-width: 640px) { .stations { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* timeline pin always stays on screen */
 .tl { margin-inline: 24px; }
+/* Navigation: elegant serif to match the vintage headings */
+.main-nav a { font-family: var(--f-accent); font-weight: 400; font-size: 1.28rem; letter-spacing: .01em; color: var(--ink); transition: color .25s; }
+.main-nav a:hover { color: var(--burgundy); }
+.main-nav a[aria-current="page"] { font-weight: 400; font-style: italic; color: var(--burgundy); }
+.main-nav ul { gap: 4px 30px; }
