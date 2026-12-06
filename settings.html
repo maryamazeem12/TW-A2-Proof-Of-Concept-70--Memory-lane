@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings · Memory Lane</title>
+<meta name="description" content="Comfort settings: keep the screen awake, bigger text, gentle fades, soft volume and high contrast.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=Pinyon+Script&family=Special+Elite&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/app.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html" aria-label="Memory Lane home">
+      <span class="brand-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#EFE2C6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><circle cx="9" cy="14" r="3"/><path d="M15 12h3M15 16h3M7 8l9-5"/></svg></span>
+      <span class="brand-name">Memory Lane</span>
+    </a>
+    <nav class="main-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="radio.html">Radio</a></li>
+        <li><a href="diary.html">Memory Diary</a></li>
+        <li><a href="family.html">Family</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a class="gear-btn" href="settings.html" aria-label="Comfort settings">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7B1E24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </a>
+      <a class="btn btn-primary" href="radio.html">&#9654; Turn on the radio</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="settings-page">
+  <svg class="cord" viewBox="0 0 520 260" fill="none" aria-hidden="true"><path id="cordpath" stroke="#C9993F" stroke-width="4" stroke-linecap="round"/></svg>
+  <div class="container">
+    <a class="back-link" href="radio.html">&larr; Back to the radio</a>
+    <div class="center">
+      <p class="eyebrow">Settings · turn the dial</p>
+      <h1>Dial up <em>comfort</em></h1>
+      <a class="who-chip" href="family.html"><img id="who-img" src="images/portrait-grandma.jpg" alt=""> for <span id="who-name">Grandma</span> &#9662;</a>
+    </div>
+    <div class="dial-layout">
+      <div></div>
+      <div class="dial" id="dial" role="group" aria-label="Comfort settings dial">
+        <div class="dial-centre" id="centre" aria-live="polite"></div>
+      </div>
+      <div class="side-notes">
+        <p>Spin to a setting,<br>tap to switch it on.</p>
+        <p class="gold">&#9679; All set for <span id="who-name2">Grandma</span></p>
+        <dl id="summary"></dl>
+      </div>
+    </div>
+    <div class="settings-actions">
+      <a class="btn btn-gold" href="radio.html">Done &mdash; play the music</a>
+      <button class="link-underline" id="clear">Clear saved data</button>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div>
+      <span class="brand-name">Memory Lane</span>
+      <p class="note" style="color:#EAD9C2;margin:6px 0 0">Every song holds a story.</p>
+    </div>
+    <small>&copy; <span data-year>2026</span> Memory Lane · CCO6010 Tomorrow&rsquo;s Web proof of concept · Images AI-generated in Figma · Stations from radio-browser.info</small>
+  </div>
+</footer>
+<script src="js/settings.js"></script>
+</body>
+</html>

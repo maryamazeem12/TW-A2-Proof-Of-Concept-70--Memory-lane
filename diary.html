@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memory Diary · Memory Lane</title>
+<meta name="description" content="Save the stories each song brings back — who remembered it, the year, the song and how it felt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=Pinyon+Script&family=Special+Elite&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/app.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html" aria-label="Memory Lane home">
+      <span class="brand-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#EFE2C6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><circle cx="9" cy="14" r="3"/><path d="M15 12h3M15 16h3M7 8l9-5"/></svg></span>
+      <span class="brand-name">Memory Lane</span>
+    </a>
+    <nav class="main-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="radio.html">Radio</a></li>
+        <li><a href="diary.html">Memory Diary</a></li>
+        <li><a href="family.html">Family</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a class="gear-btn" href="settings.html" aria-label="Comfort settings">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7B1E24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </a>
+      <a class="btn btn-primary" href="radio.html">&#9654; Turn on the radio</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="section diary-hero">
+  <div class="container">
+    <p class="eyebrow">The Memory Diary</p>
+    <h1>Every song <em>holds a story.</em></h1>
+    <span class="swoosh" aria-hidden="true"></span>
+    <p class="lead">Save the stories each song brings back — who remembered it, the year, the song, and how it felt.</p>
+    <div class="book">
+      <div><img src="images/roadtrip.jpg" alt="A family singing in the car on a 1988 road trip"><p class="script" style="margin-top:20px">Road trip, 1988</p></div>
+      <div><p class="eyebrow">Summer · 1988</p><p class="lines">We sang the whole way to the sea. Mum still knows every word of that song.</p><div class="chips" style="margin-top:14px"><span class="chip is-active">Mum</span><span class="chip">1980s</span></div></div>
+      <div class="ticket" aria-hidden="true"><small>ADMIT ONE</small><b>Spring Dance</b><small>Town Hall · 1957</small></div>
+    </div>
+    <div class="btn-row"><a class="btn btn-primary" href="#write">Add a memory</a><button class="btn btn-secondary" id="export">Export diary</button></div>
+    <p class="note" id="stats" style="margin-top:18px"></p>
+  </div>
+</section>
+
+<div class="diary-filters" role="group" aria-label="Filter memories">
+  <div class="container">
+    <span class="script" style="font-size:1.4rem">Showing</span>
+    <div class="chips" id="filter-who"></div>
+    <span aria-hidden="true">|</span>
+    <div class="chips" id="filter-decade"></div>
+  </div>
+</div>
+
+<section class="section wall" aria-labelledby="wall-h">
+  <div class="container">
+    <p class="eyebrow" style="color:var(--gold-light)">Pinned by the family</p>
+    <h2 id="wall-h">The <em>memory wall</em></h2>
+    <div class="rope" id="wall" aria-live="polite"></div>
+    <p class="note" style="color:var(--cream);text-align:center;margin-top:40px">Each memory is saved privately on this device.</p>
+  </div>
+</section>
+
+<section class="section write" id="write">
+  <div class="container">
+    <p class="eyebrow">Add a memory</p>
+    <h2>Write a <em>new page</em></h2>
+    <div class="scrapbook">
+      <form id="memory-form">
+        <div><p class="step-label"><b>1</b> Who is remembering?</p><div class="chips" id="f-who" role="group" aria-label="Who is remembering"></div></div>
+        <div><p class="step-label"><b>2</b> Which decade?</p><div class="chips" id="f-decade" role="group" aria-label="Which decade"></div></div>
+        <div><label class="step-label" for="f-song"><b>3</b> Which song was playing?</label><input class="field" id="f-song" placeholder="Song or station name"></div>
+        <div><label class="step-label" for="f-text"><b>4</b> What do you remember?</label><textarea class="field" id="f-text" placeholder="I danced to this at my sister’s wedding…" required></textarea></div>
+        <div><p class="step-label"><b>5</b> How did it feel?</p><div class="chips" id="f-feel" role="group" aria-label="How did it feel"></div></div>
+        <input type="file" id="f-photo" accept="image/*" class="sr-only">
+        <div><button class="btn btn-primary" type="submit"><span class="wax" aria-hidden="true" style="width:34px;height:34px;font-size:1rem;margin:0">ML</span> Seal &amp; save this memory</button></div>
+        <p class="note" id="form-msg" aria-live="polite"></p>
+      </form>
+      <div class="preview">
+        <p class="eyebrow">Live preview</p>
+        <p class="note">fills in as you write</p>
+        <figure class="polaroid">
+          <label class="photo-drop" for="f-photo" id="p-photo">+ add an old photo</label>
+          <figcaption id="p-caption">Your caption appears here</figcaption>
+          <small id="p-meta">1960s · Grandma</small>
+        </figure>
+        <p class="tag on" id="p-feel">Joyful</p>
+        <p class="note" id="p-song" style="margin-top:12px">&#9834; song appears here</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div>
+      <span class="brand-name">Memory Lane</span>
+      <p class="note" style="color:#EAD9C2;margin:6px 0 0">Every song holds a story.</p>
+    </div>
+    <small>&copy; <span data-year>2026</span> Memory Lane · CCO6010 Tomorrow&rsquo;s Web proof of concept · Images AI-generated in Figma · Stations from radio-browser.info</small>
+  </div>
+</footer>
+<script src="js/diary.js"></script>
+</body>
+</html>

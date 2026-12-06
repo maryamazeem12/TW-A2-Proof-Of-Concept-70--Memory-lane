@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About · Memory Lane</title>
+<meta name="description" content="The story behind Memory Lane — who it is for, why music matters for memory, and the browser APIs it is built with.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=Pinyon+Script&family=Special+Elite&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/app.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html" aria-label="Memory Lane home">
+      <span class="brand-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#EFE2C6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><circle cx="9" cy="14" r="3"/><path d="M15 12h3M15 16h3M7 8l9-5"/></svg></span>
+      <span class="brand-name">Memory Lane</span>
+    </a>
+    <nav class="main-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="radio.html">Radio</a></li>
+        <li><a href="diary.html">Memory Diary</a></li>
+        <li><a href="family.html">Family</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a class="gear-btn" href="settings.html" aria-label="Comfort settings">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7B1E24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </a>
+      <a class="btn btn-primary" href="radio.html">&#9654; Turn on the radio</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="about-intro center">
+  <div class="container">
+    <p class="eyebrow">About the project</p>
+    <h1>The story behind <em>Memory Lane.</em></h1>
+    <span class="swoosh" aria-hidden="true"></span>
+    <p class="script">a radio for every generation</p>
+    <p class="lead">Turn the dial to the decade someone grew up in, and real radio stations from that era begin to play. As the songs bring back stories, families save them in a shared Memory Diary — so the music and the memories are never lost.</p>
+    <div class="btn-row"><a class="btn btn-primary" href="radio.html">Turn on the radio</a><a class="btn btn-secondary" href="diary.html">Open the Memory Diary</a></div>
+  </div>
+  <div class="film-strip" aria-label="A family story told decade by decade">
+    <div class="film-frames">
+      <figure><img src="images/film-1948.jpg" alt="Couple listening to a valve radio in 1948"><figcaption>1948 · our first radio</figcaption></figure>
+      <figure><img src="images/film-1962.jpg" alt="Teenagers choosing a song at a jukebox in 1962"><figcaption>1962 · jukebox nights</figcaption></figure>
+      <figure class="main"><img src="images/about-main.jpg" alt="A grandfather and grandson laughing at the kitchen table"><figcaption>Grandpa &amp; Sam, today</figcaption></figure>
+      <figure><img src="images/film-1994.jpg" alt="Grandmother dancing with her grandson in 1994"><figcaption>1994 · dancing with Gran</figcaption></figure>
+      <figure><div class="empty">+ your story here</div><figcaption>Your story next</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container" style="display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center">
+    <img src="images/gazette.jpg" alt="Black and white photo of a family gathered around a radio" style="border:12px solid #fff;box-shadow:var(--shadow);rotate:-2deg">
+    <div>
+      <p class="eyebrow">Why music?</p>
+      <h2>Songs remember <em>what we forget.</em></h2>
+      <p class="lead">The music we hear between about 15 and 30 stays with us for life. For many people living with dementia, a familiar song can bring back names, places and feelings — and start a conversation that wouldn't happen otherwise.</p>
+      <p class="lead">But most music apps are busy and confusing. Memory Lane keeps it simple: one dial, big buttons, and a screen that stays awake.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section center" style="background:var(--cream)">
+  <div class="container">
+    <p class="eyebrow">Who it's for</p>
+    <h2>Made for <em>the whole family</em></h2>
+    <div class="who-grid">
+      <figure><img src="images/who-grandparents.jpg" alt="Elderly couple listening to music on a tablet"><p class="num">01</p><h3>Grandparents</h3><p class="note">who listen</p></figure>
+      <figure><img src="images/who-families.jpg" alt="Three generations laughing over a photo album"><p class="num">02</p><h3>Families</h3><p class="note">who remember together</p></figure>
+      <figure><img src="images/who-carers.jpg" alt="A carer holding hands with an older lady wearing headphones"><p class="num">03</p><h3>Carers</h3><p class="note">who care</p></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section numbers">
+  <div class="container">
+    <p class="eyebrow" style="color:var(--gold-light)">By the numbers</p>
+    <p class="note">every number holds a memory</p>
+    <div class="numbers-grid">
+      <div><div class="big-num" style="background-image:url(images/mem-wedding.jpg)">5</div><p class="note">decades of music</p></div>
+      <div><div class="big-num" style="background-image:url(images/mem-dance.jpg)">1</div><p class="note">dial to turn</p></div>
+      <div><div class="big-num" style="background-image:url(images/mem-living.jpg)">0</div><p class="note">accounts needed</p></div>
+      <div><div class="big-num" style="background-image:url(images/mem-bonfire.jpg)">&infin;</div><p class="note">family memories</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section quote">
+  <div class="container">
+    <blockquote>&ldquo;Some songs are not just songs &mdash; they are <em>doorways home.</em>&rdquo;</blockquote>
+    <span class="swoosh" aria-hidden="true"></span>
+    <p class="script" style="font-size:1.6rem">— from a family who tried it</p>
+  </div>
+</section>
+
+<section class="section built">
+  <div class="container">
+    <p class="script" style="color:var(--gold-light)">under the bonnet</p>
+    <h2>How it&rsquo;s <em>built</em></h2>
+    <p class="note" style="color:var(--cream)">Plain HTML, CSS and JavaScript — no backend. Four browser powers and one open radio directory.</p>
+    <div class="cassettes">
+      <article class="cassette"><div class="label"><header style="background:#7B1E24"><span>SIDE A · 01</span><span>MAIN MDN API</span></header><div><h3>Screen Wake Lock</h3><p>Keeps the screen awake while the radio plays, so nobody has to tap a dark screen.</p></div></div><div class="reels"><span></span><span></span></div></article>
+      <article class="cassette"><div class="label"><header style="background:#B8893E"><span>SIDE A · 02</span><span>MDN API</span></header><div><h3>View Transitions</h3><p>Soft, gentle fades when you turn the dial to a new decade — no sudden jumps.</p></div></div><div class="reels"><span></span><span></span></div></article>
+      <article class="cassette"><div class="label"><header style="background:#C77B7B"><span>SIDE A · 03</span><span>MDN API</span></header><div><h3>Web Audio</h3><p>Powers the glowing visualiser and the slow, calm volume fades.</p></div></div><div class="reels"><span></span><span></span></div></article>
+      <article class="cassette"><div class="label"><header style="background:#5C6638"><span>SIDE A · 04</span><span>EXTERNAL API</span></header><div><h3>Radio Browser</h3><p>Finds real stations by decade and genre from a free, open directory.</p></div></div><div class="reels"><span></span><span></span></div></article>
+    </div>
+    <p class="note" style="color:var(--cream);text-align:center;margin-top:40px">Plus Web Storage — favourites and diary pages stay saved on this device.</p>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div>
+      <span class="brand-name">Memory Lane</span>
+      <p class="note" style="color:#EAD9C2;margin:6px 0 0">Every song holds a story.</p>
+    </div>
+    <small>&copy; <span data-year>2026</span> Memory Lane · CCO6010 Tomorrow&rsquo;s Web proof of concept · Images AI-generated in Figma · Stations from radio-browser.info</small>
+  </div>
+</footer>
+
+</body>
+</html>
