@@ -58,6 +58,9 @@
           <source src="video/hero.webm" type="video/webm">
           <source src="video/hero.mp4" type="video/mp4">
         </video>
+        <p class="hero-caption" id="hero-caption" aria-live="polite"></p>
+        <button class="sound-hint" id="sound-hint" hidden>&#128266; Tap for sound</button>
+        <button class="sound-btn" id="sound-btn" aria-pressed="true" aria-label="Sound on — click to turn the sound off">&#128266;</button>
         <div class="video-bar">
           <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           <span class="script">A song for Grandma</span>
@@ -140,6 +143,7 @@
   if (document.documentElement.classList.contains("no-motion") || matchMedia("(prefers-reduced-motion: reduce)").matches) { v.removeAttribute("autoplay"); v.pause(); }
 })();
 </script>
+<script src="js/hero-sound.js"></script>
 </main>
 <footer class="site-footer">
   <div class="container">
