@@ -7,12 +7,13 @@
 <meta name="description" content="Comfort settings: keep the screen awake, bigger text, gentle fades, soft volume and high contrast.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=Pinyon+Script&family=Special+Elite&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=Oswald:wght@500;600;700&family=Pinyon+Script&family=Special+Elite&display=swap">
 <link rel="stylesheet" href="css/style.css">
 <script src="js/app.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
+<div class="scroll-progress" aria-hidden="true"></div>
 <header class="site-header">
   <div class="container">
     <a class="brand" href="index.html" aria-label="Memory Lane home">
@@ -40,19 +41,22 @@
 
 <section class="settings-page">
   <svg class="cord" viewBox="0 0 520 260" fill="none" aria-hidden="true"><path id="cordpath" stroke="#C9993F" stroke-width="4" stroke-linecap="round"/></svg>
+  <svg class="stripes" viewBox="0 0 1440 200" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M-20 70 C 300 -30, 520 170, 800 90 S 1260 -10, 1470 60" stroke="#7B1E24" stroke-width="20"/><path d="M-20 96 C 300 -4, 520 196, 800 116 S 1260 16, 1470 86" stroke="#E3B86B" stroke-width="20"/><path d="M-20 122 C 300 22, 520 222, 800 142 S 1260 42, 1470 112" stroke="#B8893E" stroke-width="20"/><path d="M-20 148 C 300 48, 520 248, 800 168 S 1260 68, 1470 138" stroke="#5A1418" stroke-width="20"/></svg>
+  <span class="sparkle light" style="left:27%;top:260px"></span><span class="sparkle light sm" style="right:24%;top:240px;animation-delay:-1s"></span><span class="sparkle light sm" style="left:22%;top:540px;animation-delay:-2s"></span><span class="sparkle light sm" style="right:21%;top:640px;animation-delay:-.5s"></span>
   <div class="container">
     <a class="back-link" href="radio.html">&larr; Back to the radio</a>
     <div class="center">
-      <p class="eyebrow">Settings · turn the dial</p>
-      <h1>Dial up <em>comfort</em></h1>
-      <a class="who-chip" href="family.html"><img id="who-img" src="images/portrait-grandma.jpg" alt=""> for <span id="who-name">Grandma</span> &#9662;</a>
+      <p class="eyebrow" data-reveal="up">Settings · turn the dial</p>
+      <h1 class="split" data-split>Dial up <em>comfort</em></h1>
+      <a class="who-chip" href="family.html" data-reveal="up"><img id="who-img" src="images/portrait-grandma.jpg" alt=""> for <span id="who-name">Grandma</span> &#9662;</a>
     </div>
     <div class="dial-layout">
       <div></div>
-      <div class="dial" id="dial" role="group" aria-label="Comfort settings dial">
+      <div class="dial" id="dial" role="group" aria-label="Comfort settings dial" data-reveal="zoom">
+        <span class="finger-stop" aria-hidden="true"></span>
         <div class="dial-centre" id="centre" aria-live="polite"></div>
       </div>
-      <div class="side-notes">
+      <div class="side-notes" data-reveal="right">
         <p>Spin to a setting,<br>tap to switch it on.</p>
         <p class="gold">&#9679; All set for <span id="who-name2">Grandma</span></p>
         <dl id="summary"></dl>
@@ -67,11 +71,15 @@
 </main>
 <footer class="site-footer">
   <div class="container">
+    <div class="gentle-note" data-reveal="up">
+      <p class="script">A gentle note</p>
+      <p class="note" style="color:#EAD9C2;font-size:.95rem">Memory Lane is for enjoyment and connection &mdash; not a medical treatment. A student proof-of-concept for CCO6010 Tomorrow&rsquo;s Web.</p>
+    </div>
     <div>
       <span class="brand-name">Memory Lane</span>
-      <p class="note" style="color:#EAD9C2;margin:6px 0 0">Every song holds a story.</p>
+      <p class="note" style="color:#EAD9C2;margin:4px 0 0;font-size:.9rem">Turn the dial. Travel back in time.</p>
     </div>
-    <small>&copy; <span data-year>2026</span> Memory Lane · CCO6010 Tomorrow&rsquo;s Web proof of concept · Images AI-generated in Figma · Stations from radio-browser.info</small>
+    <small>Stations via Radio Browser · built with Screen Wake Lock &amp; View Transitions · images AI-generated in Figma · &copy; <span data-year>2026</span></small>
   </div>
 </footer>
 <script src="js/settings.js"></script>

@@ -7,12 +7,13 @@
 <meta name="description" content="The story behind Memory Lane — who it is for, why music matters for memory, and the browser APIs it is built with.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=Pinyon+Script&family=Special+Elite&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=Oswald:wght@500;600;700&family=Pinyon+Script&family=Special+Elite&display=swap">
 <link rel="stylesheet" href="css/style.css">
 <script src="js/app.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
+<div class="scroll-progress" aria-hidden="true"></div>
 <header class="site-header">
   <div class="container">
     <a class="brand" href="index.html" aria-label="Memory Lane home">
@@ -39,92 +40,127 @@
 <main id="main">
 
 <section class="about-intro center">
+  <span class="sparkle" style="left:16%;top:90px"></span><span class="sparkle sm" style="right:20%;top:150px;animation-delay:-1s"></span><span class="sparkle sm" style="left:10%;top:330px;animation-delay:-2s"></span>
   <div class="container">
-    <p class="eyebrow">About the project</p>
-    <h1>The story behind <em>Memory Lane.</em></h1>
-    <span class="swoosh" aria-hidden="true"></span>
-    <p class="script">a radio for every generation</p>
-    <p class="lead">Turn the dial to the decade someone grew up in, and real radio stations from that era begin to play. As the songs bring back stories, families save them in a shared Memory Diary — so the music and the memories are never lost.</p>
-    <div class="btn-row"><a class="btn btn-primary" href="radio.html">Turn on the radio</a><a class="btn btn-secondary" href="diary.html">Open the Memory Diary</a></div>
+    <p class="eyebrow" data-reveal="up">About the project</p>
+    <h1 class="split" data-split>The story behind <em>Memory Lane.</em></h1>
+    <span data-reveal="up"><svg class="swoosh" viewBox="0 0 300 16" aria-hidden="true"><path d="M4 11 C 80 3, 190 2, 296 8"/></svg></span>
+    <p class="script" data-reveal="up">a radio for every generation</p>
+    <p class="lead" data-reveal="up" style="--d:.2s">Turn the dial to the decade someone grew up in, and real radio stations from that era begin to play. As the songs bring back stories, families save them in a shared Memory Diary &mdash; so the music and the memories are never lost.</p>
+    <div class="btn-row" data-reveal="up" style="--d:.3s"><a class="btn btn-primary" href="radio.html">Turn on the radio</a><a class="btn btn-secondary" href="diary.html">Open the Memory Diary</a></div>
   </div>
-  <div class="film-strip" aria-label="A family story told decade by decade">
+  <div class="film-strip" data-reveal="left" aria-label="A family story told decade by decade">
     <div class="film-frames">
       <figure><img src="images/film-1948.jpg" alt="Couple listening to a valve radio in 1948"><figcaption>1948 · our first radio</figcaption></figure>
-      <figure><img src="images/film-1962.jpg" alt="Teenagers choosing a song at a jukebox in 1962"><figcaption>1962 · jukebox nights</figcaption></figure>
-      <figure class="main"><img src="images/about-main.jpg" alt="A grandfather and grandson laughing at the kitchen table"><figcaption>Grandpa &amp; Sam, today</figcaption></figure>
+      <figure><img src="images/film-1962.jpg" alt="Teenagers at a jukebox in 1962"><figcaption>1962 · jukebox nights</figcaption></figure>
+      <figure class="main"><span class="tape"></span><img src="images/about-main.jpg" alt="A grandfather and grandson laughing at the kitchen table"><figcaption>Grandpa &amp; Sam, today</figcaption></figure>
       <figure><img src="images/film-1994.jpg" alt="Grandmother dancing with her grandson in 1994"><figcaption>1994 · dancing with Gran</figcaption></figure>
       <figure><div class="empty">+ your story here</div><figcaption>Your story next</figcaption></figure>
     </div>
   </div>
+  <span class="est-seal" aria-hidden="true">EST.<br>2026</span>
 </section>
 
-<section class="section">
-  <div class="container" style="display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center">
-    <img src="images/gazette.jpg" alt="Black and white photo of a family gathered around a radio" style="border:12px solid #fff;box-shadow:var(--shadow);rotate:-2deg">
-    <div>
-      <p class="eyebrow">Why music?</p>
-      <h2>Songs remember <em>what we forget.</em></h2>
-      <p class="lead">The music we hear between about 15 and 30 stays with us for life. For many people living with dementia, a familiar song can bring back names, places and feelings — and start a conversation that wouldn't happen otherwise.</p>
-      <p class="lead">But most music apps are busy and confusing. Memory Lane keeps it simple: one dial, big buttons, and a screen that stays awake.</p>
+<section class="section" style="padding-bottom:40px">
+  <div class="container">
+    <article class="gazette" data-reveal="flip">
+      <div class="mast"><span>VOL. 2 · EST. 2026</span><span>A RADIO FOR EVERY GENERATION</span><span>PRICE: FREE</span></div>
+      <h2>The <em>Memory Lane</em> Gazette</h2>
+      <div class="rule"></div>
+      <p class="kicker">HOW IT WORKS &mdash; IN ONE STORY</p>
+      <h3>Granddaughter finds Grandma&rsquo;s wedding song &mdash; and her smile.</h3>
+      <div class="cols">
+        <div><h4>THE PROBLEM</h4><p>People living with dementia often keep the music of their youth the longest. But families struggle to find the right songs, music apps are complicated, and screens go dark mid-song.</p></div>
+        <figure style="margin:0"><img src="images/gazette.jpg" alt="Family gathered around a radio in black and white"><figcaption>Above: an afternoon in the 1960s, brought back by one song.</figcaption></figure>
+        <div><h4>THE IDEA</h4><p>Turn a vintage dial to the decade they grew up in. Real stations from that era play, the screen stays awake, and the stories that come back are saved in a family Memory Diary.</p><p class="note">More singing, more talking &mdash; and more time together.</p></div>
+      </div>
+      <span class="extra-stamp" aria-hidden="true">EXTRA!</span>
+    </article>
+  </div>
+</section>
+
+<section class="section" style="padding-top:40px">
+  <div class="container">
+    <div class="why-card" data-reveal="up">
+      <div class="orbit">
+        <div class="ring" aria-hidden="true"><span style="background-image:url(images/film-1962.jpg)"></span><span style="background-image:url(images/mem-dance.jpg)"></span></div>
+        <img src="images/why-vinyl.jpg" alt="Older hands holding a vinyl record">
+      </div>
+      <div>
+        <p class="script">Why it matters</p>
+        <h2 class="split" data-split>Music remembers <em>when we forget.</em></h2>
+        <p style="color:#EAD9C2;max-width:520px">For people living with dementia, songs from their youth often stay longest. Memory Lane makes those songs easy to find &mdash; so families can share them, sing along and talk again.</p>
+        <div class="btn-row"><a class="btn btn-olive" href="family.html">Find their golden years</a></div>
+        <p class="note" style="color:#EAD9C2;margin-top:12px;font-size:.9rem">For enjoyment and connection &mdash; not a medical treatment.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="section center" style="background:var(--cream)">
+<section class="section who center">
+  <svg class="leaf" viewBox="0 0 60 120" fill="none" stroke="#B8893E" stroke-width="1.6" aria-hidden="true" style="left:5%;top:120px"><path d="M30 118 C 30 80, 32 40, 40 4"/><path d="M31 95 C 18 90, 10 80, 12 70 C 24 74, 30 84, 31 95Z"/><path d="M32 72 C 46 66, 52 56, 50 46 C 38 50, 32 60, 32 72Z"/><path d="M33 50 C 20 44, 14 34, 18 24 C 28 30, 33 40, 33 50Z"/><path d="M36 30 C 46 24, 50 14, 46 6 C 38 12, 35 20, 36 30Z"/></svg><svg class="leaf" viewBox="0 0 60 120" fill="none" stroke="#B8893E" stroke-width="1.6" aria-hidden="true" style="right:5%;top:120px;transform:scaleX(-1)"><path d="M30 118 C 30 80, 32 40, 40 4"/><path d="M31 95 C 18 90, 10 80, 12 70 C 24 74, 30 84, 31 95Z"/><path d="M32 72 C 46 66, 52 56, 50 46 C 38 50, 32 60, 32 72Z"/><path d="M33 50 C 20 44, 14 34, 18 24 C 28 30, 33 40, 33 50Z"/><path d="M36 30 C 46 24, 50 14, 46 6 C 38 12, 35 20, 36 30Z"/></svg>
   <div class="container">
-    <p class="eyebrow">Who it's for</p>
-    <h2>Made for <em>the whole family</em></h2>
+    <p class="eyebrow" data-reveal="up">Who it&rsquo;s for</p>
+    <h2 class="split" data-split>Made for <em>the whole family</em></h2>
     <div class="who-grid">
-      <figure><img src="images/who-grandparents.jpg" alt="Elderly couple listening to music on a tablet"><p class="num">01</p><h3>Grandparents</h3><p class="note">who listen</p></figure>
-      <figure><img src="images/who-families.jpg" alt="Three generations laughing over a photo album"><p class="num">02</p><h3>Families</h3><p class="note">who remember together</p></figure>
-      <figure><img src="images/who-carers.jpg" alt="A carer holding hands with an older lady wearing headphones"><p class="num">03</p><h3>Carers</h3><p class="note">who care</p></figure>
+      <figure data-reveal="up" style="--d:.1s"><div class="pic"><img src="images/who-grandparents.jpg" alt="Elderly couple listening to music on a tablet"></div><p class="num">01</p><h3>Grandparents</h3><p class="note">who listen</p></figure>
+      <figure data-reveal="up" style="--d:.25s"><div class="pic"><img src="images/who-families.jpg" alt="Three generations laughing over a photo album"></div><p class="num">02</p><h3>Families</h3><p class="note">who remember together</p></figure>
+      <figure data-reveal="up" style="--d:.4s"><div class="pic"><img src="images/who-carers.jpg" alt="A carer holding hands with an older lady wearing headphones"></div><p class="num">03</p><h3>Carers</h3><p class="note">who care</p></figure>
     </div>
   </div>
 </section>
 
 <section class="section numbers">
   <div class="container">
-    <p class="eyebrow" style="color:var(--gold-light)">By the numbers</p>
-    <p class="note">every number holds a memory</p>
+    <p class="eyebrow" style="color:var(--gold-light)" data-reveal="up">By the numbers</p>
+    <p class="note" data-reveal="up">every number holds a memory</p>
     <div class="numbers-grid">
-      <div><div class="big-num" style="background-image:url(images/mem-wedding.jpg)">5</div><p class="note">decades of music</p></div>
-      <div><div class="big-num" style="background-image:url(images/mem-dance.jpg)">1</div><p class="note">dial to turn</p></div>
-      <div><div class="big-num" style="background-image:url(images/mem-living.jpg)">0</div><p class="note">accounts needed</p></div>
-      <div><div class="big-num" style="background-image:url(images/mem-bonfire.jpg)">&infin;</div><p class="note">family memories</p></div>
+      <div data-reveal="zoom" style="--d:.05s"><div class="big-num" style="background-image:url(images/mem-wedding.jpg)">5</div><p class="note">decades of music</p><small>1950s &mdash; 1990s</small></div>
+      <div data-reveal="zoom" style="--d:.15s"><div class="big-num" style="background-image:url(images/mem-dance.jpg)">1</div><p class="note">dial to turn</p><small>NO MENUS, NO MAZE</small></div>
+      <div data-reveal="zoom" style="--d:.25s"><div class="big-num" style="background-image:url(images/mem-living.jpg)">0</div><p class="note">accounts needed</p><small>JUST PRESS PLAY</small></div>
+      <div data-reveal="zoom" style="--d:.35s"><div class="big-num" style="background-image:url(images/mem-bonfire.jpg)">&infin;</div><p class="note">family memories</p><small>AND COUNTING</small></div>
     </div>
   </div>
 </section>
 
 <section class="section quote">
+  <svg class="staff" viewBox="0 0 1440 120" preserveAspectRatio="none" fill="none" stroke="#B8893E" aria-hidden="true"><path d="M0 30 C 360 -10, 720 70, 1440 20"/><path d="M0 45 C 360 5, 720 85, 1440 35"/><path d="M0 60 C 360 20, 720 100, 1440 50"/><path d="M0 75 C 360 35, 720 115, 1440 65"/><path d="M0 90 C 360 50, 720 130, 1440 80"/></svg>
+  <span class="note-float" style="left:8%;top:30%">&#9834;</span><span class="note-float" style="left:16%;top:22%;animation-delay:-1s">&#9835;</span><span class="note-float" style="right:12%;top:26%;animation-delay:-2s">&#9834;</span><span class="note-float" style="right:6%;top:40%;animation-delay:-3s">&#9835;</span>
   <div class="container">
-    <blockquote>&ldquo;Some songs are not just songs &mdash; they are <em>doorways home.</em>&rdquo;</blockquote>
-    <span class="swoosh" aria-hidden="true"></span>
-    <p class="script" style="font-size:1.6rem">— from a family who tried it</p>
+    <span class="quote-mark" data-reveal="zoom">&ldquo;</span>
+    <blockquote class="split" data-split>Some songs are not just songs &mdash; they are <em>doorways home.</em></blockquote>
+    <span data-reveal="up"><svg class="swoosh" viewBox="0 0 300 16" aria-hidden="true"><path d="M4 11 C 80 3, 190 2, 296 8"/></svg></span>
+    <p class="script" data-reveal="up" style="font-size:1.4rem">&mdash; from a family who tried it</p>
   </div>
 </section>
 
-<section class="section built">
+<section class="section built scallop-bottom" style="--scallop:var(--burgundy)">
   <div class="container">
-    <p class="script" style="color:var(--gold-light)">under the bonnet</p>
-    <h2>How it&rsquo;s <em>built</em></h2>
-    <p class="note" style="color:var(--cream)">Plain HTML, CSS and JavaScript — no backend. Four browser powers and one open radio directory.</p>
-    <div class="cassettes">
-      <article class="cassette"><div class="label"><header style="background:#7B1E24"><span>SIDE A · 01</span><span>MAIN MDN API</span></header><div><h3>Screen Wake Lock</h3><p>Keeps the screen awake while the radio plays, so nobody has to tap a dark screen.</p></div></div><div class="reels"><span></span><span></span></div></article>
-      <article class="cassette"><div class="label"><header style="background:#B8893E"><span>SIDE A · 02</span><span>MDN API</span></header><div><h3>View Transitions</h3><p>Soft, gentle fades when you turn the dial to a new decade — no sudden jumps.</p></div></div><div class="reels"><span></span><span></span></div></article>
-      <article class="cassette"><div class="label"><header style="background:#C77B7B"><span>SIDE A · 03</span><span>MDN API</span></header><div><h3>Web Audio</h3><p>Powers the glowing visualiser and the slow, calm volume fades.</p></div></div><div class="reels"><span></span><span></span></div></article>
-      <article class="cassette"><div class="label"><header style="background:#5C6638"><span>SIDE A · 04</span><span>EXTERNAL API</span></header><div><h3>Radio Browser</h3><p>Finds real stations by decade and genre from a free, open directory.</p></div></div><div class="reels"><span></span><span></span></div></article>
+    <div class="built-head">
+      <div><p class="script" style="color:var(--gold-light)" data-reveal="up">under the bonnet</p><h2 class="split" data-split>How it&rsquo;s <em>built</em></h2></div>
+      <p class="note" style="color:var(--cream);text-align:right" data-reveal="up">Four tapes, four browser powers.<br>Press play on any of them.</p>
     </div>
-    <p class="note" style="color:var(--cream);text-align:center;margin-top:40px">Plus Web Storage — favourites and diary pages stay saved on this device.</p>
+    <div class="cassettes">
+      <article class="cassette" data-reveal="up" style="--d:.05s"><div class="label"><header style="background:#7B1E24"><span>SIDE A · 01</span><span>MAIN MDN API</span></header><div><h3>Screen Wake Lock</h3><p>Keeps the screen awake while the radio plays, so nobody has to tap a dark screen.</p></div><span class="n">01</span></div><div class="deck"><span class="reel"></span><span class="reel"></span></div></article>
+      <article class="cassette" data-reveal="up" style="--d:.15s"><div class="label"><header style="background:#B8893E"><span>SIDE A · 02</span><span>MDN API</span></header><div><h3>View Transitions</h3><p>Soft, gentle fades when you turn the dial to a new decade &mdash; no sudden jumps.</p></div><span class="n">02</span></div><div class="deck"><span class="reel"></span><span class="reel"></span></div></article>
+      <article class="cassette" data-reveal="up" style="--d:.25s"><div class="label"><header style="background:#C77B7B"><span>SIDE A · 03</span><span>MDN API</span></header><div><h3>Web Audio</h3><p>Powers the glowing visualiser and the slow, calm volume fades.</p></div><span class="n">03</span></div><div class="deck"><span class="reel"></span><span class="reel"></span></div></article>
+      <article class="cassette" data-reveal="up" style="--d:.35s"><div class="label"><header style="background:#5C6638"><span>SIDE A · 04</span><span>EXTERNAL API</span></header><div><h3>Radio Browser</h3><p>Finds real stations by decade and genre from a free, open directory.</p></div><span class="n">04</span></div><div class="deck"><span class="reel"></span><span class="reel"></span></div></article>
+    </div>
+    <p class="note" style="color:var(--cream);text-align:center;margin-top:36px">Plus Web Storage &mdash; favourites and diary pages stay saved on this device.</p>
   </div>
 </section>
 </main>
 <footer class="site-footer">
   <div class="container">
+    <div class="gentle-note" data-reveal="up">
+      <p class="script">A gentle note</p>
+      <p class="note" style="color:#EAD9C2;font-size:.95rem">Memory Lane is for enjoyment and connection &mdash; not a medical treatment. A student proof-of-concept for CCO6010 Tomorrow&rsquo;s Web.</p>
+    </div>
     <div>
       <span class="brand-name">Memory Lane</span>
-      <p class="note" style="color:#EAD9C2;margin:6px 0 0">Every song holds a story.</p>
+      <p class="note" style="color:#EAD9C2;margin:4px 0 0;font-size:.9rem">Turn the dial. Travel back in time.</p>
     </div>
-    <small>&copy; <span data-year>2026</span> Memory Lane · CCO6010 Tomorrow&rsquo;s Web proof of concept · Images AI-generated in Figma · Stations from radio-browser.info</small>
+    <small>Stations via Radio Browser · built with Screen Wake Lock &amp; View Transitions · images AI-generated in Figma · &copy; <span data-year>2026</span></small>
   </div>
 </footer>
 

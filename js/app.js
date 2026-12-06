@@ -31,7 +31,7 @@ const ML = (() => {
   }
 
   /* ---------- Settings ---------- */
-  const DEFAULT_SETTINGS = { wakeLock: true, textSize: "L", transitions: true, softVolume: 70, contrast: false, remember: true };
+  const DEFAULT_SETTINGS = { wakeLock: true, textSize: "M", transitions: true, softVolume: 70, contrast: false, remember: true };
   function settings() { return { ...DEFAULT_SETTINGS, ...get("settings", {}) }; }
   function saveSettings(patch) { const s = { ...settings(), ...patch }; set("settings", s); applySettings(s); return s; }
   function applySettings(s = settings()) {
@@ -117,9 +117,53 @@ const ML = (() => {
     }[state] || state;
   }
 
+  /* ---------- Animation engine ---------- */
+  // Split headings into words so each word can rise in one after another
+  function splitWords(root) {
+    let i = 0;
+    const walk = (node) => {
+      [...node.childNodes].forEach(n => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(part => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(" ")); return; }
+            const w = document.createElement("span"); w.className = "w";
+            const inner = document.createElement("span"); inner.textContent = part; inner.style.setProperty("--i", i++);
+            w.appendChild(inner); frag.appendChild(w);
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1 && !["INPUT", "LABEL", "BUTTON", "SVG"].includes(n.tagName.toUpperCase())) {
+          walk(n);
+        }
+      });
+    };
+    walk(root);
+  }
+  let observer = null;
+  function reveal(scope = document) {
+    const items = scope.querySelectorAll("[data-reveal]:not(.is-in), .split:not(.is-in)");
+    if (!("IntersectionObserver" in window)) { items.forEach(el => el.classList.add("is-in")); return; }
+    observer = observer || new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("is-in"); observer.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    items.forEach(el => observer.observe(el));
+  }
+
   /* ---------- Page setup ---------- */
   applySettings();
   document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll("[data-split]").forEach(splitWords);
+    reveal();
+    // Gold scroll-progress bar at the top of the page
+    const bar = document.querySelector(".scroll-progress");
+    if (bar) {
+      const update = () => {
+        const max = document.documentElement.scrollHeight - innerHeight;
+        bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+      };
+      addEventListener("scroll", update, { passive: true }); update();
+    }
     // Mark the current page in the navigation
     const page = location.pathname.split("/").pop() || "index.html";
     document.querySelectorAll(".main-nav a, .gear-btn").forEach(a => {
@@ -129,5 +173,5 @@ const ML = (() => {
     if (yr) yr.textContent = new Date().getFullYear();
   });
 
-  return { get, set, clearAll, storageOK, settings, saveSettings, applySettings, listeners, saveListeners, currentListener, goldenYears, transition, wake, wakeText };
+  return { reveal, get, set, clearAll, storageOK, settings, saveSettings, applySettings, listeners, saveListeners, currentListener, goldenYears, transition, wake, wakeText };
 })();

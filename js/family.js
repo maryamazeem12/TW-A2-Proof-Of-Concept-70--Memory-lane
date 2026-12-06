@@ -6,33 +6,38 @@
    ========================================================= */
 
 const $ = (s) => document.querySelector(s);
-const GENRES = ["Soul", "Film songs", "Jazz", "Pop", "Rock", "Folk", "Classical"];
+const GENRES = ["Soul", "Film songs", "Jazz", "Pop"];
+const SHAPES = ["oval", "gilt", "pill"];
 let selected = ML.currentListener().id;
 
 function esc(t) { return String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+const CORDS = '<svg class="cords" viewBox="0 0 140 70" fill="none" aria-hidden="true"><path d="M10 70 L70 4 L130 70" stroke="#A88A55" stroke-width="1.6"/><circle cx="70" cy="5" r="5" fill="#D9A93F"/></svg>';
 
 function renderFrames() {
   const list = ML.listeners();
-  $("#frames").innerHTML = list.map(l => {
+  $("#frames").innerHTML = list.map((l, i) => {
     const gy = ML.goldenYears(l.birth);
-    return `<button class="frame-btn" data-id="${esc(l.id)}" aria-pressed="${l.id === selected}">
-      <div class="pic">${l.photo ? `<img src="${esc(l.photo)}" alt="Young photo of ${esc(l.name)}">` : `<span style="display:grid;place-items:center;height:100%;font-family:var(--font-script);font-size:2.4rem;color:var(--burgundy);background:var(--cream);border-radius:inherit">${esc(l.name[0] || "?")}</span>`}</div>
+    const on = l.id === selected;
+    return `<button class="frame-btn ${SHAPES[i % 3]}" data-id="${esc(l.id)}" aria-pressed="${on}" style="animation-delay:${-i * 2}s">
+      ${CORDS}
+      <div class="pic">${l.photo ? `<img src="${esc(l.photo)}" alt="Young photo of ${esc(l.name)}">` : `<span class="init">${esc(l.name[0] || "?")}</span>`}</div>
+      ${on ? '<span class="now-ribbon">&#9834; NOW LISTENING</span>' : ""}
       <span class="plaque"><b>${esc(l.name)}</b><small>BORN ${l.birth} · THE ${gy.decade}S</small></span>
-      ${l.id === selected ? '<p class="tag on" style="margin-top:12px">&#9834; NOW LISTENING</p>' : ""}
     </button>`;
-  }).join("") + `<button class="frame-btn add" id="add"><div class="pic">+ add a listener</div></button>`;
+  }).join("") + `<button class="frame-btn add" id="add">${CORDS}<div class="pic">+<br>add a listener</div></button>`;
 }
 
 function renderCard() {
   const list = ML.listeners();
   const l = list.find(x => x.id === selected) || list[0];
-  const i = list.indexOf(l);
   $("#card-title").textContent = l.name;
-  $("#card-no").textContent = "No. " + String(i + 1).padStart(2, "0");
+  $("#card-no").textContent = "No. " + String(list.indexOf(l) + 1).padStart(2, "0");
   $("#c-name").value = l.name;
   $("#c-birth").value = l.birth;
   $("#c-from").value = l.from || "";
   $("#c-lang").value = l.language || "";
+  $("#clip").hidden = !l.photo;
+  if (l.photo) $("#clip-img").src = l.photo;
   $("#c-loves").innerHTML = GENRES.map(g => `<button type="button" class="chip olive" aria-pressed="${(l.loves || []).includes(g)}" data-g="${g}">${g}</button>`).join("");
   updateStamp();
 }
@@ -44,7 +49,8 @@ function updateStamp() {
   $("#s-range").textContent = `${gy.start} — ${gy.end}`;
   $("#tune").textContent = `Tune to the ${gy.decade}s`;
   $("#tune").href = `radio.html?decade=${gy.decade}`;
-  const st = $("#stamp"); st.classList.add("pop"); setTimeout(() => st.classList.remove("pop"), 250);
+  // Re-stamp animation every time the year changes
+  const st = $("#stamp"); st.classList.remove("pop"); void st.offsetWidth; st.classList.add("pop");
 }
 
 function select(id) {
@@ -60,7 +66,8 @@ $("#frames").addEventListener("click", e => {
     list.push({ id, name: "New listener", birth: 1955, from: "", loves: [], language: "English", photo: "" });
     ML.saveListeners(list);
     select(id);
-    $("#c-name").focus(); $("#c-name").select();
+    $("#card-form").scrollIntoView({ behavior: "smooth", block: "center" });
+    setTimeout(() => { $("#c-name").focus(); $("#c-name").select(); }, 500);
     return;
   }
   const b = e.target.closest("[data-id]");
@@ -71,7 +78,7 @@ $("#c-loves").addEventListener("click", e => {
   const b = e.target.closest("[data-g]");
   if (b) b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true"));
 });
-$("#c-birth").addEventListener("input", updateStamp);
+$("#c-birth").addEventListener("change", updateStamp);
 $("#minus").addEventListener("click", () => { $("#c-birth").value = Number($("#c-birth").value) - 1; updateStamp(); });
 $("#plus").addEventListener("click", () => { $("#c-birth").value = Number($("#c-birth").value) + 1; updateStamp(); });
 

@@ -84,16 +84,21 @@ async function loadStations() {
 const favourites = () => ML.get("favourites", []);
 const isFav = (id) => favourites().some(f => f.id === id);
 
+const LABELS = ["#7B1E24", "#E3B86B", "#C77B7B", "#5C6638", "#B8893E", "#8A3A50"];
 function renderStations() {
   const list = $("#stations");
+  $("#drawer-count").textContent = "· " + state.stations.length + " stations";
   if (!state.stations.length) { list.innerHTML = '<li class="msg">No stations found for this decade yet — try another genre.</li>'; return; }
   list.innerHTML = (list.dataset.note ? `<li class="msg">${list.dataset.note}</li>` : "") +
     state.stations.map((s, i) => `
       <li class="station ${i === state.index ? "is-playing" : ""}">
-        <button class="mini-disc" data-play="${i}" aria-label="Play ${escapeHtml(s.name)}"></button>
-        <div class="info"><strong>${escapeHtml(s.name.trim())}</strong>
-          <small>${escapeHtml((s.country || "Online").toUpperCase())} · ${escapeHtml((s.tags || "").split(",").slice(0, 2).join(" · ") || "radio")}</small></div>
-        <button class="heart" data-fav="${i}" aria-pressed="${isFav(s.stationuuid)}" aria-label="Save ${escapeHtml(s.name)} to favourites">${isFav(s.stationuuid) ? "&#9829;" : "&#9825;"}</button>
+        <button class="disc vinyl" data-play="${i}" style="--c:${LABELS[i % LABELS.length]}" aria-label="Play ${escapeHtml(s.name)}"></button>
+        <strong>${escapeHtml(s.name.trim())}</strong>
+        <small>${escapeHtml(s.country || "Online")}</small>
+        <div class="acts">
+          <button class="p" data-play="${i}" aria-label="${i === state.index && state.playing ? "Pause" : "Play"} ${escapeHtml(s.name)}">${i === state.index && state.playing ? "&#10074;&#10074;" : "&#9654;"}</button>
+          <button class="heart" data-fav="${i}" aria-pressed="${isFav(s.stationuuid)}" aria-label="Save ${escapeHtml(s.name)} to favourites">${isFav(s.stationuuid) ? "&#9829;" : "&#9825;"}</button>
+        </div>
       </li>`).join("");
 }
 
@@ -107,6 +112,8 @@ function setDecade(decade, { load = true } = {}) {
     $("#decade-label").textContent = state.decade + "s";
     $("#drawer-decade").textContent = state.decade + "s";
     $$("[data-decade]").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.decade) === state.decade)));
+    const idx = [1950, 1960, 1970, 1980, 1990].indexOf(state.decade);
+    $("#drawer").style.setProperty("--pointer", (8 + idx * 20) + "%");
   });
   if (load) loadStations();
 }
@@ -204,6 +211,7 @@ async function playIndex(i) {
     $("#turntable").classList.add("playing");
     $("#play").innerHTML = "&#10074;&#10074;"; $("#play").setAttribute("aria-label", "Pause");
     ML.wake.request(); // keep the screen on while music plays
+    renderStations();
   });
   el.addEventListener("pause", () => {
     if (switching) return; // changing station, not a real pause
@@ -211,6 +219,7 @@ async function playIndex(i) {
     $("#turntable").classList.remove("playing");
     $("#play").innerHTML = "&#9654;"; $("#play").setAttribute("aria-label", "Play");
     ML.wake.release();
+    renderStations();
   });
 });
 
@@ -261,7 +270,10 @@ $("#volume").addEventListener("input", () => {
 
 $("#stations").addEventListener("click", (e) => {
   const p = e.target.closest("[data-play]"), f = e.target.closest("[data-fav]");
-  if (p) playIndex(Number(p.dataset.play));
+  if (p) {
+    const i = Number(p.dataset.play);
+    if (i === state.index && state.playing) audio.pause(); else playIndex(i);
+  }
   if (f) toggleFav(state.stations[Number(f.dataset.fav)]);
 });
 $("#fav-now").addEventListener("click", () => state.index >= 0 && toggleFav(state.stations[state.index]));
@@ -293,12 +305,11 @@ function toggleFav(s) {
 
 function renderCrate() {
   const list = favourites();
-  $("#crate").innerHTML = list.length ? list.map((f, i) => `
+  $("#crate-count").textContent = list.length + " favourite station" + (list.length === 1 ? "" : "s");
+  $("#crate").innerHTML = list.map((f, i) => `
     <button class="crate-item" data-crate="${i}" aria-label="Play ${escapeHtml(f.name)}">
-      <small>${f.decade}s · ${escapeHtml((f.tags || "").split(",")[0] || "radio")}</small>
-      <strong>${escapeHtml(f.name)}</strong>
-      <small>&#9654; play</small>
-    </button>`).join("") : '<p class="note">Your crate is empty — tap &#9825; on a station to save it here.</p>';
+      <span>${escapeHtml(f.name)}<small>${f.decade}s · ${escapeHtml((f.tags || "").split(",")[0] || "radio")}</small></span>
+    </button>`).join("") + '<span class="crate-add">+ save a<br>station</span>';
 }
 $("#crate").addEventListener("click", (e) => {
   const b = e.target.closest("[data-crate]");
@@ -314,19 +325,37 @@ $("#crate").addEventListener("click", (e) => {
 /* =========================================================
    4. Golden years timeline (current listener)
    ========================================================= */
-function renderTimeline() {
+function renderTimeline(birthOverride) {
   const l = ML.currentListener();
-  const gy = ML.goldenYears(l.birth);
+  const birth = Number(birthOverride || l.birth);
+  const gy = ML.goldenYears(birth);
   const pct = (y) => Math.max(0, Math.min(100, (y - 1940) / 60 * 100));
-  $("#tl-name").textContent = l.name;
-  $("#tl-text").textContent = `Born in ${l.birth} — the songs from ${gy.start} to ${gy.end} stay with them the most.`;
+  $("#birth").value = birth;
+  $("#gy-range").textContent = `${gy.start} – ${gy.end}.`;
   $("#tl-band").style.left = pct(gy.start) + "%";
   $("#tl-band").style.width = (pct(gy.end) - pct(gy.start)) + "%";
-  $("#tl-pin").style.left = pct(l.birth) + "%";
+  $("#tl-pin").style.left = pct(birth) + "%";
+  $("#tl-born").textContent = "Born · " + birth;
+  if (l.photo) $("#tl-photo").src = l.photo;
+  $("#tl-decade").textContent = gy.decade + "s";
   $("#tl-tune").textContent = `Tune to the ${gy.decade}s`;
   $("#tl-tune").onclick = () => { setDecade(gy.decade); window.scrollTo({ top: 0, behavior: "smooth" }); };
   return gy;
 }
+// Typing a birth year updates the current listener's card (Web Storage)
+$("#birth").addEventListener("change", () => {
+  const y = Number($("#birth").value);
+  if (!y || y < 1920 || y > 2010) return;
+  const cur = ML.currentListener();
+  ML.saveListeners(ML.listeners().map(l => l.id === cur.id ? { ...l, birth: y } : l));
+  renderTimeline(y);
+});
+$("#mute").addEventListener("click", () => {
+  const m = !audioPlain.muted;
+  audioWA.muted = m; audioPlain.muted = m;
+  $("#mute").innerHTML = m ? "&#128263;" : "&#128264;";
+  $("#mute").setAttribute("aria-pressed", String(m));
+});
 
 /* ---------- Start ---------- */
 $("#volume").value = ML.settings().softVolume;
