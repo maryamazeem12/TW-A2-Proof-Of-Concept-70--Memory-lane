@@ -169,6 +169,15 @@ const ML = (() => {
     document.querySelectorAll(".main-nav a, .gear-btn").forEach(a => {
       if (a.getAttribute("href") === page) a.setAttribute("aria-current", "page");
     });
+    // Phone menu: the hamburger button opens and closes the navigation
+    const tg = document.getElementById("nav-toggle"), nav = document.getElementById("main-nav");
+    if (tg && nav) {
+      const set = (open) => { document.body.classList.toggle("nav-open", open); tg.setAttribute("aria-expanded", String(open)); tg.setAttribute("aria-label", open ? "Close the menu" : "Open the menu"); };
+      tg.addEventListener("click", () => set(!document.body.classList.contains("nav-open")));
+      nav.addEventListener("click", (e) => { if (e.target.closest("a")) set(false); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
+      matchMedia("(min-width: 821px)").addEventListener("change", () => set(false));
+    }
     const yr = document.querySelector("[data-year]");
     if (yr) yr.textContent = new Date().getFullYear();
   });

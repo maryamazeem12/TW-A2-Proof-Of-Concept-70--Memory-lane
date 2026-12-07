@@ -32,6 +32,9 @@ The Screen Wake Lock API only works on **https or localhost**, so do not open th
 - VS Code: install **Live Server**, right-click `index.html` → *Open with Live Server*, or
 - Terminal: `python -m http.server 8000` then open http://localhost:8000
 
+## Responsive design
+Every page adapts to desktop, tablet (≤ 900px) and phone (≤ 600px): the menu becomes a hamburger button, grids stack into one or two columns, and the Settings dial, diary book and radio shrink to fit. Tested at 1440×900, 768×1024 (iPad), 390×844 (iPhone) and 360×740 (small Android).
+
 ## Notes
 - Plain HTML, CSS and JavaScript — no frameworks and no backend.
 - Photos were AI-generated in Figma for the wireframes and reused here.
