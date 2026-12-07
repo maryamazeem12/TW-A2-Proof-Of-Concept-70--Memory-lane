@@ -314,7 +314,7 @@ html.no-motion [data-reveal], html.no-motion .split .w > span { opacity: 1 !impo
 .orbit .ring span { position: absolute; width: 64px; height: 64px; border-radius: 50%; background-size: cover; background-position: center; border: 3px solid var(--gold-light); animation: counter-orbit 30s linear infinite; }
 .orbit .ring span:nth-child(1) { right: -20px; top: 40px; } .orbit .ring span:nth-child(2) { left: 30px; bottom: -14px; }
 .orbit img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 6px solid var(--gold-light); }
-.who { background: var(--cream); }
+section.who { background: var(--cream); }
 .who-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; margin-top: 46px; text-align: left; }
 .who-grid figure { margin: 0; } .who-grid figure:nth-child(2) { margin-top: -40px; }
 .who-grid .pic { position: relative; }
@@ -890,8 +890,8 @@ h2 { font-size: clamp(1.8rem, 3.3vw, 2.7rem); }
 .who-grid .num { margin-top: 22px; }
 
 /* "Made for the whole family": heading sits higher, clear of the photos */
-.who { padding-top: 44px; }
-.who .split { margin-bottom: 0; }
+section.who { padding-top: 44px; }
+section.who .split { margin-bottom: 0; }
 .who-grid { margin-top: 64px; }
 .who-grid figure:nth-child(2) { margin-top: -14px; }
 
@@ -1041,3 +1041,13 @@ img, video, canvas, svg { max-width: 100%; }
 .song-field .link-underline { flex: none; font-size: .85rem; }
 .field, textarea.field { max-width: 100%; }
 .scrapbook form > div { min-width: 0; }
+
+/* Diary: the open story card sits right under its polaroid, never behind other rows */
+.memory .note-card { position: relative; top: auto; left: auto; bottom: auto; right: auto; width: 100%; margin: 12px 0 0; z-index: 2; }
+.memory.selected { z-index: 5; }
+.rope-row { align-items: flex-start; }
+@media (max-width: 600px) {
+  .memory { width: 150px; }
+  .memory.selected { width: 190px; }
+  .memory .note-card { width: 100%; left: auto; margin-left: 0; }
+}
