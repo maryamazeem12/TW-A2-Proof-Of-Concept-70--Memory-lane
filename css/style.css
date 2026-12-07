@@ -1008,3 +1008,36 @@ img, video, canvas, svg { max-width: 100%; }
   .steps .arch-card:last-of-type { grid-column: 1 / -1; width: calc(50% - 13px); justify-self: center; }
   .sleeves .sleeve:last-child { grid-column: 2; }
 }
+
+/* =========================================================
+   15. Small-phone fixes + comfortable touch targets
+   ========================================================= */
+.why-card, .scrapbook, .room-grid, .dial-layout, .hero .container { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 901px) { .why-card { grid-template-columns: 320px minmax(0, 1fr); } .scrapbook { grid-template-columns: 1fr 1fr; } .room-grid { grid-template-columns: 1fr auto 1fr; } .dial-layout { grid-template-columns: 1fr auto 1fr; } .hero .container { grid-template-columns: 1fr 1.05fr; } }
+.orbit { width: min(300px, 100%); height: auto; aspect-ratio: 1; }
+.scrapbook form, .scrapbook .preview { min-width: 0; }
+.presets { max-width: 100%; }
+@media (max-width: 600px) { .presets { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; } .preset { width: 100%; justify-content: center; padding: 8px 6px; font-size: .95rem; } }
+@media (max-width: 380px) {
+  .container { width: calc(100% - 24px); }
+  .dial { --R: 138px; } .hole { width: 56px; height: 56px; margin: -28px; transform: rotate(var(--a)) translateY(-98px) rotate(calc(-1 * var(--a))); }
+  .hole svg { width: 17px; height: 17px; } .hole { font-size: .55rem; }
+  .dial-centre { width: 104px; height: 104px; margin: -52px; }
+  .scrapbook > * { padding: 18px 14px; } .scrapbook { margin-inline: 2px; }
+  .big-num { font-size: 4.4rem; }
+  .why-card { padding: 24px 16px; }
+}
+/* fingers are bigger than mouse pointers: every tappable thing gets at least ~44px of hit area */
+@media (pointer: coarse), (max-width: 900px) {
+  .brand, .back-link, .link-underline, .del, .round, .mood, .toggle, .chip, .tabs button, .ctrl, .heart, .station .acts button, .seg button, .search button { position: relative; }
+  .brand::before, .back-link::before, .link-underline::before, .del::before, .round::before, .mood::before, .toggle::before, .heart::before, .seg button::before, .search button::before { content: ""; position: absolute; inset: -9px; }
+  .brand { min-height: 44px; } .back-link, .link-underline, .del { padding-block: 8px; display: inline-block; }
+  .round { width: 40px; height: 40px; } .mood { min-height: 44px; padding-block: 4px; }
+  .chip { min-height: 38px; } .tabs button { min-height: 40px; }
+  .btn { min-height: 46px; } .note-card .btn { min-height: 40px !important; }
+  .station .acts button { width: 40px; height: 40px; } .heart { padding: 8px; }
+}
+.song-field { min-width: 0; } .song-field input { min-width: 0; width: 100%; }
+.song-field .link-underline { flex: none; font-size: .85rem; }
+.field, textarea.field { max-width: 100%; }
+.scrapbook form > div { min-width: 0; }
