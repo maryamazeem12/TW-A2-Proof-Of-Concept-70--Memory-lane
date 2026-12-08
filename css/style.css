@@ -1345,27 +1345,27 @@ html.no-motion .hero-dust, html.no-motion .tv-note, html.no-motion .tv .wave, ht
   background: radial-gradient(ellipse at 40% 45%, rgba(255,138,61,.18), transparent 65%); animation: glow-breathe 5s ease-in-out infinite; }
 @keyframes glow-breathe { 0%, 100% { opacity: .65; } 50% { opacity: 1; } }
 .home .hero h1.neon-title { font-size: 1rem; line-height: 1; letter-spacing: 0; text-shadow: none; margin: 0; display: grid; gap: 0; }
-.neon-title .walk { font-family: var(--f-poster); font-weight: 500; font-size: min(1.75rem, 3.1vw); letter-spacing: .34em; text-transform: uppercase; color: #fff; text-shadow: 0 0 14px rgba(255,200,140,.45); padding-left: .2em; }
-.home .hero h1.neon-title em.neon { display: block; font-family: var(--f-script); font-style: normal; font-weight: 400; font-size: min(10.5rem, 11.6vw); line-height: .95; margin: 0 0 0 -.02em; padding: 0 .1em .08em 0;
+.neon-title .walk { font-family: var(--f-poster); font-weight: 500; font-size: min(1.2rem, 2.1vw); letter-spacing: .3em; text-transform: uppercase; color: #fff; text-shadow: 0 0 14px rgba(255,200,140,.45); padding-left: .2em; }
+.home .hero h1.neon-title em.neon { display: block; font-family: var(--f-script); font-style: normal; font-weight: 400; font-size: min(5.6rem, 6.1vw); line-height: 1; margin: 0 0 0 -.02em; padding: 0 .1em .08em 0;
   color: #FFE9C2; -webkit-text-fill-color: #FFE9C2; background: none; letter-spacing: 0;
   text-shadow: 0 0 5px #fff, 0 0 14px #ffb25a, 0 0 32px #ff8a3d, 0 0 62px #e0562a;
   animation: neon-on 2.4s .5s steps(1) backwards, neon-flicker 7s 3.2s steps(1) infinite; }
 @keyframes neon-on { 0% { opacity: 0; } 10% { opacity: .9; } 14% { opacity: .15; } 22% { opacity: 1; } 28% { opacity: .3; } 36% { opacity: .85; } 42% { opacity: .1; } 55% { opacity: 1; } 62% { opacity: .5; } 100% { opacity: 1; } }
 @keyframes neon-flicker { 0%, 100% { opacity: 1; } 41% { opacity: .84; } 42% { opacity: 1; } 74% { opacity: .72; } 75% { opacity: 1; } }
-.neon-tube { width: min(86%, 440px); height: 6px; border-radius: 6px; margin: 4px 0 26px .35em; background: #FFE9C2; transform-origin: left; box-shadow: 0 0 8px #fff, 0 0 22px #ff8a3d, 0 0 44px #e0562a; animation: tube-draw 1.1s 1.1s var(--ease) backwards; }
+.neon-tube { width: min(80%, 330px); height: 4px; border-radius: 4px; margin: 2px 0 20px .35em; background: #FFE9C2; transform-origin: left; box-shadow: 0 0 8px #fff, 0 0 22px #ff8a3d, 0 0 44px #e0562a; animation: tube-draw 1.1s 1.1s var(--ease) backwards; }
 @keyframes tube-draw { from { transform: scaleX(0); opacity: 0; } }
-.neon-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 10px 28px; border-radius: 99px; border: 1.5px solid #ffb25a; color: #FFE9C2; font-family: var(--f-label); font-size: .92rem; letter-spacing: .16em; text-decoration: none; background: rgba(255,138,61,.06);
+.neon-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 36px; padding: 7px 20px; border-radius: 99px; border: 1.5px solid #ffb25a; color: #FFE9C2; font-family: var(--f-label); font-size: .74rem; letter-spacing: .14em; text-decoration: none; background: rgba(255,138,61,.06);
   box-shadow: 0 0 14px rgba(255,138,61,.55), inset 0 0 14px rgba(255,138,61,.28); text-shadow: 0 0 8px rgba(255,200,140,.8); animation: neon-pulse 2.8s ease-in-out infinite; transition: transform .25s var(--ease), background .25s, color .25s; }
 .neon-btn:hover { background: #FFE9C2; color: var(--burgundy-deep); text-shadow: none; transform: translateY(-2px) scale(1.04); }
 @keyframes neon-pulse { 0%, 100% { box-shadow: 0 0 12px rgba(255,138,61,.45), inset 0 0 12px rgba(255,138,61,.22); } 50% { box-shadow: 0 0 26px rgba(255,138,61,.85), inset 0 0 20px rgba(255,138,61,.4); } }
 .home .hero-cta { display: block; }
 @media (max-width: 900px) {
   .home .hero .hero-copy { justify-items: center; text-align: center; }
-  .neon-title .walk { font-size: min(1.45rem, 5vw); }
-  .home .hero h1.neon-title em.neon { font-size: min(9rem, 26vw); }
-  .neon-tube { margin: 4px auto 24px; width: min(72%, 380px); }
+  .neon-title .walk { font-size: min(1.1rem, 3.6vw); }
+  .home .hero h1.neon-title em.neon { font-size: min(6rem, 11vw); }
+  .neon-tube { margin: 2px auto 18px; width: min(66%, 300px); }
 }
-@media (max-width: 600px) { .neon-title .walk { letter-spacing: .26em; } .home .hero h1.neon-title em.neon { font-size: min(7.5rem, 27vw); } }
+@media (max-width: 600px) { .neon-title .walk { letter-spacing: .24em; } .home .hero h1.neon-title em.neon { font-size: min(5.2rem, 15.5vw); } }
 html.no-motion .neon-title em.neon, html.no-motion .neon-tube, html.no-motion .neon-btn { animation: none; }
 .home .hero h1.neon-title em.neon { padding-top: .2em; margin-top: -.02em; }
 .neon-title .walk { position: relative; z-index: 1; margin-bottom: .1rem; }
