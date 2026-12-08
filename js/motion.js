@@ -46,7 +46,7 @@
     });
 
     /* 4. Parallax: decorative layers drift at different speeds while scrolling */
-    const par = [...document.querySelectorAll(".ghost-decade, .cta-vinyl, .dear, .leaf, .staff")];
+    const par = [...document.querySelectorAll(".ghost-decade, .dear, .leaf, .staff")];
     par.forEach((el, i) => el.dataset.speed = el.dataset.speed || (i % 2 ? 0.05 : -0.04));
     let ticking = false;
     const onScroll = () => {

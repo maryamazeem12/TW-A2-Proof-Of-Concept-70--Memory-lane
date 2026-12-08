@@ -11,8 +11,9 @@
 <link rel="stylesheet" href="css/style.css">
 <script src="js/app.js"></script>
 <script src="js/motion.js"></script>
+<script src="js/home-motion.js"></script>
 </head>
-<body>
+<body class="home">
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="scroll-progress" aria-hidden="true"></div>
 <header class="site-header">
@@ -57,6 +58,7 @@
       <div class="tuned-badge" data-reveal="zoom" style="--d:1.5s" aria-hidden="true"><small>NOW TUNED TO</small><span class="roll"><b>1960s</b></span></div>
     </div>
     <div class="video-card tv" data-reveal="right" style="--d:.3s">
+      <span class="wave" aria-hidden="true"></span><span class="wave w2" aria-hidden="true"></span><span class="wave w3" aria-hidden="true"></span>
       <svg class="tv-antenna" viewBox="0 0 260 120" fill="none" stroke="#C9A877" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M130 120 L40 8"/><path d="M130 120 L220 14"/><circle cx="40" cy="8" r="6" fill="#E3B86B"/><circle cx="220" cy="14" r="6" fill="#E3B86B"/></svg>
       <div class="tv-body">
         <div class="video-frame">
@@ -83,6 +85,7 @@
       <span class="tv-foot left" aria-hidden="true"></span><span class="tv-foot right" aria-hidden="true"></span>
     </div>
   </div>
+  <a class="scroll-cue" href="#how" aria-label="Scroll to how it works"><span>SCROLL</span><i></i></a>
 </section>
 
 <div class="marquee scallop-bottom" aria-hidden="true" style="--scallop:var(--cream)">
@@ -92,7 +95,7 @@
   </div>
 </div>
 
-<section class="section home-cream center">
+<section class="section home-cream center" id="how">
   <div class="container">
     <div class="steps-head">
       <p class="eyebrow" data-reveal="up">How it works</p>
@@ -133,6 +136,7 @@
 </section>
 
 <section class="cta-band scallop-bottom" style="--scallop:var(--burgundy)">
+  <span class="cta-ring" aria-hidden="true"></span><span class="cta-ring r2" aria-hidden="true"></span><span class="cta-ring r3" aria-hidden="true"></span>
   <div class="vinyl cta-vinyl" aria-hidden="true"></div>
   <span class="sparkle light" style="left:46%;top:60px"></span>
   <div class="container">

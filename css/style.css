@@ -1218,3 +1218,94 @@ html.no-motion .hero h1 .w > span, html.no-motion .hero h1 em .w > span { -webki
 .tuned-badge b { font-size: 1.4rem; }
 @media (max-width: 900px) { .tuned-badge { margin: 22px auto 0; } }
 @media (max-width: 600px) { .tuned-badge { width: 76px; height: 76px; } .tuned-badge b { font-size: 1.25rem; } .tuned-badge .roll { height: 1.4rem; } }
+
+/* =========================================================
+   19. Home page only — extra animation (body.home)
+   ========================================================= */
+/* badge lower, so it sits clear of the button */
+.home .tuned-badge { margin-top: 64px; }
+@media (max-width: 900px) { .home .tuned-badge { margin: 46px auto 0; } }
+
+/* --- Hero --- */
+.home .hero::before { content: ""; position: absolute; inset: -25%; z-index: 0; pointer-events: none;
+  background: radial-gradient(38% 38% at 22% 32%, rgba(190,70,40,.28), transparent 70%), radial-gradient(34% 34% at 80% 72%, rgba(227,184,107,.2), transparent 70%), radial-gradient(30% 30% at 55% 15%, rgba(123,30,36,.3), transparent 70%);
+  animation: aurora 20s ease-in-out infinite alternate; }
+@keyframes aurora { from { transform: translate(-4%, -3%) rotate(0deg) scale(1); } to { transform: translate(5%, 4%) rotate(8deg) scale(1.12); } }
+.home .hero > .container { position: relative; z-index: 2; }
+.home .hero .ghost-decade, .home .hero .edge-text { z-index: 1; }
+.hero-dust { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+/* the TV switches on like an old set: a bright line, then the picture opens up */
+.home .tv .video-frame video { animation: tv-on 1.5s .9s cubic-bezier(.3,.9,.3,1) backwards; transform-origin: center; }
+@keyframes tv-on { 0% { transform: scale(.25, .004); filter: brightness(6) contrast(.5); } 35% { transform: scale(1, .004); filter: brightness(5); } 70% { transform: scale(1, 1.04); filter: brightness(1.8); } 100% { transform: none; filter: none; } }
+.home .tv .video-frame::before { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: #fff; opacity: 0; animation: tv-flash 1.5s .9s ease-out; }
+@keyframes tv-flash { 0%, 30% { opacity: .0; } 40% { opacity: .55; } 100% { opacity: 0; } }
+/* radio waves leave the antenna */
+.tv .wave { position: absolute; left: 50%; top: 84px; width: 190px; height: 190px; margin: -95px 0 0 -95px; border-radius: 50%; border: 1.5px solid rgba(227,184,107,.6); z-index: 0; pointer-events: none; opacity: 0; animation: wave 5.4s ease-out infinite; }
+.tv .wave.w2 { animation-delay: 1.8s; } .tv .wave.w3 { animation-delay: 3.6s; }
+@keyframes wave { 0% { transform: scale(.15); opacity: .8; } 100% { transform: scale(2.7); opacity: 0; } }
+.tv-note { position: absolute; z-index: 2; top: 86px; left: var(--x); color: var(--gold-light); opacity: 0; pointer-events: none; text-shadow: 0 0 14px rgba(255,200,110,.9); animation: tv-note 3.4s ease-out forwards; }
+@keyframes tv-note { 0% { transform: translate(0, 0) scale(.5) rotate(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(var(--dx), -150px) scale(1.25) rotate(var(--r)); opacity: 0; } }
+/* headline letters hop when you hover them */
+.home .hero h1 .w > span { transition: translate .35s var(--ease); }
+.home .hero h1 .w:hover > span { translate: 0 -10px; }
+/* scroll cue */
+.scroll-cue { position: absolute; z-index: 3; left: 50%; bottom: 20px; translate: -50% 0; display: grid; justify-items: center; gap: 6px; text-decoration: none; color: var(--gold-light); font-family: var(--f-label); font-size: .55rem; letter-spacing: .3em; opacity: .85; }
+.scroll-cue i { display: block; width: 1.5px; height: 38px; background: linear-gradient(var(--gold-light), transparent); position: relative; overflow: hidden; }
+.scroll-cue i::after { content: ""; position: absolute; left: -1px; top: -10px; width: 3.5px; height: 10px; border-radius: 3px; background: #fff; animation: cue 1.8s ease-in infinite; }
+@keyframes cue { to { top: 100%; } }
+
+/* --- Marquee leans with scroll speed --- */
+.marquee-track span { display: inline-block; transform: skewX(var(--skew, 0deg)); }
+
+/* --- Three steps: a pearl travels the path between the cards --- */
+.steps .arch-card { position: relative; z-index: 1; }
+.steps::before { content: ""; position: absolute; left: 6%; right: 6%; top: 118px; z-index: 0; border-top: 2px dashed rgba(184,137,62,.6); }
+.steps::after { content: ""; position: absolute; top: 111px; left: 6%; z-index: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--burgundy); box-shadow: 0 0 0 4px rgba(123,30,36,.2), 0 0 18px 4px rgba(123,30,36,.45); animation: pearl 7s ease-in-out infinite; }
+@keyframes pearl { 0% { left: 6%; } 50% { left: calc(94% - 14px); } 100% { left: 6%; } }
+.arch-card .num { transition: transform .4s var(--ease), color .3s; display: inline-block; }
+.arch-card:hover .num { transform: scale(1.35) rotate(-6deg); color: var(--burgundy-deep); }
+.arch-card:nth-of-type(2) .icon svg { animation: dial-shake 4s ease-in-out infinite; transform-origin: 50% 80%; }
+@keyframes dial-shake { 0%, 80%, 100% { rotate: 0deg; } 85% { rotate: -6deg; } 90% { rotate: 5deg; } 95% { rotate: -3deg; } }
+.arch-card:nth-of-type(3) .icon .polaroid { animation: flutter 5s ease-in-out infinite; }
+@keyframes flutter { 0%, 100% { rotate: -6deg; translate: 0 0; } 50% { rotate: 5deg; translate: 0 -6px; } }
+
+/* --- Decade sleeves: each record slides out of its sleeve in turn --- */
+@keyframes sleeve-peek { from { translate: -50% 56px; } }
+.home .sleeve.is-in .vinyl { animation: sleeve-peek 1.1s var(--ease) backwards; animation-delay: calc(var(--d, 0s) + .9s); }
+.home .sleeve.is-in.now .vinyl, .home .sleeve.is-in:hover .vinyl { animation: sleeve-peek 1.1s var(--ease) backwards, spin 3s linear infinite; animation-delay: calc(var(--d, 0s) + .9s), 0s; }
+.sleeve.now .cover::after { content: ""; position: absolute; inset: -7px; border: 2px solid var(--gold-light); pointer-events: none; animation: ring-glow 2.2s ease-in-out infinite; }
+@keyframes ring-glow { 0%, 100% { opacity: .15; transform: scale(.98); } 50% { opacity: .95; transform: scale(1.03); } }
+.sleeve .now-tag { animation: pulse 1.6s ease-in-out infinite; }
+.sleeve .cover b { transition: letter-spacing .4s var(--ease), transform .4s var(--ease); }
+.sleeve:hover .cover b { letter-spacing: .08em; transform: scale(1.08); }
+
+/* --- Diary preview: the film strip ripples --- */
+.home .slices.is-in .slice { animation: slice-in .9s var(--ease) backwards, slice-wave 3.6s ease-in-out infinite; animation-delay: calc(var(--i, 0) * 90ms), calc(1.4s + var(--i, 0) * 160ms); }
+@keyframes slice-in { from { scale: 1 0; opacity: 0; } }
+@keyframes slice-wave { 0%, 100% { translate: 0 0; } 50% { translate: 0 -12px; } }
+.home .slices.is-in .polaroid { animation: pol-in 1.1s .5s var(--ease) backwards, bob 6s 1.6s ease-in-out infinite; }
+@keyframes pol-in { from { transform: perspective(900px) rotateY(80deg) scale(.7); opacity: 0; } }
+
+
+/* --- Last band: rings pulse out of the big record, which sits properly now --- */
+.home .cta-vinyl { translate: 0 calc(-50% + var(--py, 0px)); }
+.cta-ring { position: absolute; right: -120px; top: 50%; width: 520px; height: 520px; border-radius: 50%; border: 1.5px solid rgba(227,184,107,.55); translate: 0 -50%; pointer-events: none; opacity: 0; animation: cta-ring 5s ease-out infinite; }
+.cta-ring.r2 { animation-delay: 1.65s; } .cta-ring.r3 { animation-delay: 3.3s; }
+@keyframes cta-ring { 0% { transform: scale(1); opacity: .6; } 100% { transform: scale(1.7); opacity: 0; } }
+.home .cta-band .btn-gold { animation: ring-pulse 2.6s ease-out infinite; }
+.home .cta-band .sparkle { animation-duration: 2.4s; }
+
+/* phones: keep the busy effects light */
+@media (max-width: 900px) {
+  .steps::before, .steps::after, .scroll-cue { display: none; }
+  .tv .wave { width: 140px; height: 140px; margin: -70px 0 0 -70px; }
+}
+@media (max-width: 600px) { .tv-note { display: none; } .cta-ring { right: -200px; } }
+html.no-motion .hero-dust, html.no-motion .tv-note, html.no-motion .tv .wave, html.no-motion .cta-ring { display: none; }
+/* last band on tablet/phone: the record sits in the bottom corner, never behind the text */
+@media (max-width: 900px) {
+  .home .cta-band { padding: 70px 0 150px; }
+  .home .cta-vinyl, .cta-ring { top: auto; bottom: -170px; right: -110px; width: 330px; height: 330px; translate: none; }
+  .home .cta-vinyl { opacity: .9; }
+}
+@media (max-width: 900px) { .home .cta-band .sparkle { left: auto !important; right: 14% !important; top: 34px !important; } }
