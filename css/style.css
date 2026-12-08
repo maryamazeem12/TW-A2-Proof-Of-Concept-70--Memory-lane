@@ -1334,7 +1334,7 @@ html.no-motion .staff-bg .nt, html.no-motion .tv-note, html.no-motion .cta-ring 
   background: radial-gradient(ellipse at 40% 45%, rgba(255,138,61,.18), transparent 65%); animation: glow-breathe 5s ease-in-out infinite; }
 @keyframes glow-breathe { 0%, 100% { opacity: .65; } 50% { opacity: 1; } }
 .home .hero h1.neon-title { font-size: 1rem; line-height: 1; letter-spacing: 0; text-shadow: none; margin: 0; display: grid; gap: 0; }
-.neon-title .walk { font-family: var(--f-poster); font-weight: 500; font-size: min(1.2rem, 2.1vw); letter-spacing: .3em; text-transform: uppercase; color: #fff; text-shadow: 0 0 14px rgba(255,200,140,.45); padding-left: .2em; }
+.neon-title .walk { font-family: var(--f-display); font-weight: 400; font-size: min(1.3rem, 2.3vw); letter-spacing: .24em; text-transform: uppercase; color: #fff; text-shadow: 0 0 14px rgba(255,200,140,.45); padding-left: .2em; }
 .home .hero h1.neon-title em.neon { display: block; font-family: var(--f-script); font-style: normal; font-weight: 400; font-size: min(5.6rem, 6.1vw); line-height: 1; margin: 0 0 0 -.02em; padding: 0 .1em .08em 0;
   color: #FFE9C2; -webkit-text-fill-color: #FFE9C2; background: none; letter-spacing: 0;
   text-shadow: 0 0 5px #fff, 0 0 14px #ffb25a, 0 0 32px #ff8a3d, 0 0 62px #e0562a;
