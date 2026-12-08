@@ -1070,3 +1070,38 @@ img, video, canvas, svg { max-width: 100%; }
 }
 @media (max-width: 380px) { .retro-title { font-size: 1.85rem; } .slices .polaroid { width: 176px; } }
 @media (max-width: 900px) { .retro-title { margin-bottom: 26px; } .slices { margin-top: 30px; } }
+
+/* =========================================================
+   16. Phone/tablet layout audit fixes (nothing hidden, covered or cut off)
+   ========================================================= */
+/* Radio shelf: the rising record may never cover the row above */
+@media (max-width: 1000px) {
+  .shelf { row-gap: 74px; margin-top: 110px; }
+  .album[aria-pressed="true"] .art { transform: translateY(-12px); }
+  .album[aria-pressed="true"] .vinyl { top: -44px; }
+  .album .meta { padding-top: 26px; }
+}
+/* Golden-years box: the year is never cut off */
+.finder h2 input { width: 4.6ch; min-width: 2.6em; padding-inline: 2px; }
+/* Family: paperclipped photo never covers the card header; stamp text has room */
+@media (max-width: 900px) {
+  .library-card header { padding-right: 124px; min-height: 38px; }
+  .clip-photo { top: -34px; right: 10px; width: 100px; }
+}
+.stamp { gap: 2px; }
+.stamp b { line-height: 1.1; margin: 4px 0; }
+.stamp small { line-height: 1.2; position: relative; z-index: 1; }
+/* Settings: the back link's tap area stays off the label below it */
+.back-link { display: inline-block; margin-bottom: 14px; }
+.back-link::before { inset: -4px -9px; }
+/* Home: diary title is legible and the badge sits above it, never on top of it */
+@media (max-width: 900px) {
+  .badge-week { position: static; display: grid; margin: 0 auto 14px; width: 72px; height: 72px; font-size: .58rem; }
+  .retro-title { color: var(--burgundy); -webkit-text-stroke: 0; text-shadow: 2px 2px 0 var(--gold-light), 4px 4px 0 var(--brown-2); margin-top: 0; font-size: clamp(2rem, 8vw, 3rem); }
+  .retro-title em { color: var(--burgundy-deep); }
+}
+@media (max-width: 700px) {
+  .tl-band { font-size: 0; letter-spacing: 0; min-width: 44px; }
+  .tl-band::before { content: "15–30"; font-family: var(--f-label); font-size: .6rem; letter-spacing: .06em; }
+  .tune-line { font-size: 1rem; }
+}
