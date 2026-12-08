@@ -1209,3 +1209,12 @@ img, video, canvas, svg { max-width: 100%; }
 .hero .tuned-badge small { animation: pulse 3s ease-in-out infinite; }
 html.no-motion .hero h1 .w > span, html.no-motion .hero h1 em .w > span { -webkit-text-fill-color: currentColor; background: none; }
 @media (prefers-reduced-motion: reduce) { .hero h1 .w > span { -webkit-text-fill-color: currentColor; background: none; } }
+
+/* "Now tuned to" badge: compact */
+.tuned-badge { width: 84px; height: 84px; margin: 22px 0 0 20px; box-shadow: 0 8px 18px rgba(0,0,0,.4), 0 0 24px rgba(227,184,107,.25); }
+.tuned-badge::before { inset: -7px; }
+.tuned-badge small { font-size: .4rem; letter-spacing: .12em; }
+.tuned-badge .roll { height: 1.5rem; }
+.tuned-badge b { font-size: 1.4rem; }
+@media (max-width: 900px) { .tuned-badge { margin: 22px auto 0; } }
+@media (max-width: 600px) { .tuned-badge { width: 76px; height: 76px; } .tuned-badge b { font-size: 1.25rem; } .tuned-badge .roll { height: 1.4rem; } }
