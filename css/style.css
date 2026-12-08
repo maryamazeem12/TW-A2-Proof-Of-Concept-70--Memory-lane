@@ -1139,12 +1139,6 @@ img, video, canvas, svg { max-width: 100%; }
 .hero .link-arrow span { animation: nudge 2s ease-in-out infinite; }
 @keyframes nudge { 0%, 100% { translate: 0; } 50% { translate: 6px; } }
 
-.tuned-badge { position: relative; width: 132px; height: 132px; margin: 34px 0 0 34px; border-radius: 50%; background: var(--gold-light); color: var(--burgundy-deep); display: grid; place-content: center; text-align: center; box-shadow: 0 14px 30px rgba(0,0,0,.4), 0 0 40px rgba(227,184,107,.3); animation: bob 5s ease-in-out infinite; }
-.tuned-badge::before { content: ""; position: absolute; inset: -12px; border-radius: 50%; border: 1.5px dashed var(--gold-light); animation: spin 26s linear infinite; }
-.tuned-badge small { font-family: var(--f-label); font-size: .56rem; letter-spacing: .16em; }
-.tuned-badge .roll { display: block; overflow: hidden; height: 2.4rem; }
-.tuned-badge b { display: block; font-family: var(--f-accent); font-style: italic; font-weight: 400; font-size: 2.2rem; line-height: 1.1; animation: roll 1.3s var(--ease) 1.8s both; }
-@keyframes roll { from { transform: translateY(110%); } to { transform: none; } }
 
 /* the TV */
 .tv { position: relative; width: min(600px, 100%); margin-inline: auto; padding-top: 86px; }
@@ -1174,7 +1168,6 @@ img, video, canvas, svg { max-width: 100%; }
   .hero .container { grid-template-columns: 1fr; gap: 44px; }
   .hero-copy { text-align: center; } .hero .swoosh, .hero .note { margin-inline: auto; } .hero-cta { justify-content: center; }
   .hero h1 { font-size: clamp(2.6rem, 11vw, 4.2rem); }
-  .tuned-badge { margin: 30px auto 0; }
   .tv { width: min(540px, 94%); padding-top: 76px; }
 }
 @media (max-width: 600px) {
@@ -1187,7 +1180,6 @@ img, video, canvas, svg { max-width: 100%; }
   .tv .video-bar { padding: 40px 12px 10px; gap: 6px; } .tv .video-bar .script { font-size: .95rem; } .tv .video-bar time { font-size: .55rem; }
   .tv .hero-caption { bottom: 64px; font-size: .85rem; } .tv-ch { font-size: .58rem; top: 10px; right: 12px; }
   .tv .sound-btn { width: 36px; height: 36px; top: 8px; left: 10px; }
-  .tuned-badge { width: 108px; height: 108px; } .tuned-badge b { font-size: 1.8rem; } .tuned-badge .roll { height: 2rem; }
 }
 .hero h1 { font-size: clamp(2.6rem, 4.6vw, 4.4rem); }
 @media (max-width: 900px) { .hero h1 { font-size: clamp(2.5rem, 10.5vw, 4rem); } }
@@ -1206,25 +1198,15 @@ img, video, canvas, svg { max-width: 100%; }
 .hero .note .line.is-in { animation: line-glow 4.5s 1.8s ease-in-out infinite; }
 @keyframes line-glow { 0%, 100% { color: #E6D3BB; text-shadow: none; } 50% { color: #FFF1D6; text-shadow: 0 0 16px rgba(255,220,160,.5); } }
 .hero .swoosh path { stroke-dasharray: 400; animation: draw 1.4s .6s var(--ease) both; }
-.hero .tuned-badge small { animation: pulse 3s ease-in-out infinite; }
 html.no-motion .hero h1 .w > span, html.no-motion .hero h1 em .w > span { -webkit-text-fill-color: currentColor; background: none; }
 @media (prefers-reduced-motion: reduce) { .hero h1 .w > span { -webkit-text-fill-color: currentColor; background: none; } }
 
 /* "Now tuned to" badge: compact */
-.tuned-badge { width: 84px; height: 84px; margin: 22px 0 0 20px; box-shadow: 0 8px 18px rgba(0,0,0,.4), 0 0 24px rgba(227,184,107,.25); }
-.tuned-badge::before { inset: -7px; }
-.tuned-badge small { font-size: .4rem; letter-spacing: .12em; }
-.tuned-badge .roll { height: 1.5rem; }
-.tuned-badge b { font-size: 1.4rem; }
-@media (max-width: 900px) { .tuned-badge { margin: 22px auto 0; } }
-@media (max-width: 600px) { .tuned-badge { width: 76px; height: 76px; } .tuned-badge b { font-size: 1.25rem; } .tuned-badge .roll { height: 1.4rem; } }
 
 /* =========================================================
    19. Home page only — extra animation (body.home)
    ========================================================= */
 /* badge lower, so it sits clear of the button */
-.home .tuned-badge { margin-top: 64px; }
-@media (max-width: 900px) { .home .tuned-badge { margin: 46px auto 0; } }
 
 /* --- Hero --- */
 .home .hero::before { content: ""; position: absolute; inset: -25%; z-index: 0; pointer-events: none;
@@ -1320,9 +1302,6 @@ html.no-motion .hero-dust, html.no-motion .tv-note, html.no-motion .tv .wave, ht
 .home .hero .swoosh { width: 190px; margin: 0 0 10px; }
 .home .hero .note { font-size: 1.02rem; margin-bottom: 16px; }
 .home .hero .btn { min-height: 42px; padding: 8px 22px; font-size: .85rem; }
-.home .tuned-badge { width: 72px; height: 72px; margin-top: 40px; }
-.home .tuned-badge small { font-size: .36rem; }
-.home .tuned-badge b { font-size: 1.2rem; } .home .tuned-badge .roll { height: 1.3rem; }
 .home .tv { width: min(470px, 100%); padding-top: 62px; }
 .home .tv-antenna { width: 190px; height: 88px; }
 .home .tv-body { padding: 22px; gap: 14px; grid-template-columns: minmax(0, 1fr) 66px; border-radius: 34px; }
@@ -1343,13 +1322,11 @@ html.no-motion .hero-dust, html.no-motion .tv-note, html.no-motion .tv .wave, ht
   .home .hero .container { gap: 30px; }
   .home .hero h1 { font-size: clamp(2.1rem, 9vw, 3.2rem); }
   .home .tv { width: min(400px, 90%); padding-top: 54px; }
-  .home .tuned-badge { margin: 26px auto 0; }
 }
 @media (max-width: 600px) {
   .home .tv { width: min(330px, 92%); padding-top: 46px; }
   .home .tv-body { grid-template-columns: minmax(0, 1fr) 36px; padding: 14px; gap: 10px; }
   .home .knob { width: 32px; height: 32px; } .home .grille { width: 30px; height: 54px; }
-  .home .tuned-badge { width: 64px; height: 64px; }
 }
 @media (max-width: 900px) { .home .hero .swoosh { margin: 0 auto 10px; } .home .hero .note { margin-inline: auto; } }
 
@@ -1359,3 +1336,36 @@ html.no-motion .hero-dust, html.no-motion .tv-note, html.no-motion .tv .wave, ht
 .sound-btn svg { display: block; width: 52%; height: 52%; }
 .sound-btn[aria-pressed="true"] .waves path { animation: pulse 1.8s ease-in-out infinite; }
 .sound-btn[aria-pressed="true"] .waves path:last-child { animation-delay: .3s; }
+
+/* =========================================================
+   21. Home hero — neon sign headline (replaces the paragraph, badge and big button)
+   ========================================================= */
+.home .hero .hero-copy { position: relative; display: grid; align-content: center; justify-items: start; }
+.home .hero .hero-copy::before { content: ""; position: absolute; left: -12%; top: 8%; width: 110%; height: 90%; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse at 40% 45%, rgba(255,138,61,.18), transparent 65%); animation: glow-breathe 5s ease-in-out infinite; }
+@keyframes glow-breathe { 0%, 100% { opacity: .65; } 50% { opacity: 1; } }
+.home .hero h1.neon-title { font-size: 1rem; line-height: 1; letter-spacing: 0; text-shadow: none; margin: 0; display: grid; gap: 0; }
+.neon-title .walk { font-family: var(--f-poster); font-weight: 500; font-size: min(1.75rem, 3.1vw); letter-spacing: .34em; text-transform: uppercase; color: #fff; text-shadow: 0 0 14px rgba(255,200,140,.45); padding-left: .2em; }
+.home .hero h1.neon-title em.neon { display: block; font-family: var(--f-script); font-style: normal; font-weight: 400; font-size: min(10.5rem, 11.6vw); line-height: .95; margin: 0 0 0 -.02em; padding: 0 .1em .08em 0;
+  color: #FFE9C2; -webkit-text-fill-color: #FFE9C2; background: none; letter-spacing: 0;
+  text-shadow: 0 0 5px #fff, 0 0 14px #ffb25a, 0 0 32px #ff8a3d, 0 0 62px #e0562a;
+  animation: neon-on 2.4s .5s steps(1) backwards, neon-flicker 7s 3.2s steps(1) infinite; }
+@keyframes neon-on { 0% { opacity: 0; } 10% { opacity: .9; } 14% { opacity: .15; } 22% { opacity: 1; } 28% { opacity: .3; } 36% { opacity: .85; } 42% { opacity: .1; } 55% { opacity: 1; } 62% { opacity: .5; } 100% { opacity: 1; } }
+@keyframes neon-flicker { 0%, 100% { opacity: 1; } 41% { opacity: .84; } 42% { opacity: 1; } 74% { opacity: .72; } 75% { opacity: 1; } }
+.neon-tube { width: min(86%, 440px); height: 6px; border-radius: 6px; margin: 4px 0 26px .35em; background: #FFE9C2; transform-origin: left; box-shadow: 0 0 8px #fff, 0 0 22px #ff8a3d, 0 0 44px #e0562a; animation: tube-draw 1.1s 1.1s var(--ease) backwards; }
+@keyframes tube-draw { from { transform: scaleX(0); opacity: 0; } }
+.neon-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 10px 28px; border-radius: 99px; border: 1.5px solid #ffb25a; color: #FFE9C2; font-family: var(--f-label); font-size: .92rem; letter-spacing: .16em; text-decoration: none; background: rgba(255,138,61,.06);
+  box-shadow: 0 0 14px rgba(255,138,61,.55), inset 0 0 14px rgba(255,138,61,.28); text-shadow: 0 0 8px rgba(255,200,140,.8); animation: neon-pulse 2.8s ease-in-out infinite; transition: transform .25s var(--ease), background .25s, color .25s; }
+.neon-btn:hover { background: #FFE9C2; color: var(--burgundy-deep); text-shadow: none; transform: translateY(-2px) scale(1.04); }
+@keyframes neon-pulse { 0%, 100% { box-shadow: 0 0 12px rgba(255,138,61,.45), inset 0 0 12px rgba(255,138,61,.22); } 50% { box-shadow: 0 0 26px rgba(255,138,61,.85), inset 0 0 20px rgba(255,138,61,.4); } }
+.home .hero-cta { display: block; }
+@media (max-width: 900px) {
+  .home .hero .hero-copy { justify-items: center; text-align: center; }
+  .neon-title .walk { font-size: min(1.45rem, 5vw); }
+  .home .hero h1.neon-title em.neon { font-size: min(9rem, 26vw); }
+  .neon-tube { margin: 4px auto 24px; width: min(72%, 380px); }
+}
+@media (max-width: 600px) { .neon-title .walk { letter-spacing: .26em; } .home .hero h1.neon-title em.neon { font-size: min(7.5rem, 27vw); } }
+html.no-motion .neon-title em.neon, html.no-motion .neon-tube, html.no-motion .neon-btn { animation: none; }
+.home .hero h1.neon-title em.neon { padding-top: .2em; margin-top: -.02em; }
+.neon-title .walk { position: relative; z-index: 1; margin-bottom: .1rem; }
