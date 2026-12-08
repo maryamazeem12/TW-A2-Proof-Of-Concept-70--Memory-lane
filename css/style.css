@@ -1105,3 +1105,17 @@ img, video, canvas, svg { max-width: 100%; }
   .tl-band::before { content: "15–30"; font-family: var(--f-label); font-size: .6rem; letter-spacing: .06em; }
   .tune-line { font-size: 1rem; }
 }
+
+/* =========================================================
+   17. Clear, readable badge and diary title
+   ========================================================= */
+/* The starburst turns slowly; the words inside stay upright and sharp */
+.badge-week { animation: none; clip-path: none; background: none; position: relative; display: grid; place-items: center; width: 104px; height: 104px; margin-inline: auto; text-align: center; }
+.badge-week::before { content: ""; position: absolute; inset: 0; background: var(--gold-light); animation: spin 22s linear infinite;
+  clip-path: polygon(50% 0, 61% 8%, 75% 5%, 81% 18%, 95% 25%, 92% 39%, 100% 50%, 92% 61%, 95% 75%, 81% 82%, 75% 95%, 61% 92%, 50% 100%, 39% 92%, 25% 95%, 19% 82%, 5% 75%, 8% 61%, 0 50%, 8% 39%, 5% 25%, 19% 18%, 25% 5%, 39% 8%); filter: drop-shadow(0 4px 6px rgba(80,40,10,.25)); }
+.badge-week b { position: relative; z-index: 1; font-family: var(--f-poster); font-weight: 700; font-size: .95rem; line-height: 1.1; letter-spacing: .04em; color: var(--burgundy-deep); }
+@media (min-width: 901px) { .badge-week { position: absolute; right: 12%; top: 14px; margin: 0; } }
+/* "The Memory Diary": one solid colour with a single clean gold shadow — no stacked outlines */
+.retro-title { color: var(--burgundy); -webkit-text-stroke: 0; letter-spacing: 0; text-shadow: 2px 2px 0 var(--gold-light); }
+.retro-title em { color: var(--burgundy-deep); font-size: 1.1em; -webkit-text-fill-color: currentColor; background: none; text-shadow: 2px 2px 0 var(--gold-light); }
+@media (max-width: 900px) { .badge-week { width: 96px; height: 96px; } .badge-week b { font-size: .85rem; } }
