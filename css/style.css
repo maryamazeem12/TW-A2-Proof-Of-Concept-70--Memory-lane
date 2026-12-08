@@ -1309,3 +1309,46 @@ html.no-motion .hero-dust, html.no-motion .tv-note, html.no-motion .tv .wave, ht
   .home .cta-vinyl { opacity: .9; }
 }
 @media (max-width: 900px) { .home .cta-band .sparkle { left: auto !important; right: 14% !important; top: 34px !important; } }
+
+/* =========================================================
+   20. Home hero — compact (zoomed out, less text)
+   ========================================================= */
+.home .hero { padding: 36px 0 52px; }
+.home .hero .container { gap: 20px; width: min(1060px, 100% - 48px); }
+.home .hero h1 { font-size: clamp(2.2rem, 3.8vw, 3.5rem); line-height: .98; }
+.home .hero .eyebrow { font-size: .66rem; margin-bottom: 8px; }
+.home .hero .swoosh { width: 190px; margin: 0 0 10px; }
+.home .hero .note { font-size: 1.02rem; margin-bottom: 16px; }
+.home .hero .btn { min-height: 42px; padding: 8px 22px; font-size: .85rem; }
+.home .tuned-badge { width: 72px; height: 72px; margin-top: 40px; }
+.home .tuned-badge small { font-size: .36rem; }
+.home .tuned-badge b { font-size: 1.2rem; } .home .tuned-badge .roll { height: 1.3rem; }
+.home .tv { width: min(470px, 100%); padding-top: 62px; }
+.home .tv-antenna { width: 190px; height: 88px; }
+.home .tv-body { padding: 22px; gap: 14px; grid-template-columns: minmax(0, 1fr) 66px; border-radius: 34px; }
+.home .tv .video-frame { box-shadow: inset 0 0 30px rgba(0,0,0,.7), 0 0 0 6px #1b0f08, 0 0 0 8px #C9A877; }
+.home .knob { width: 50px; height: 50px; } .home .knob i { top: 6px; height: 17px; width: 4px; }
+.home .grille { width: 48px; height: 88px; }
+.home .tv-brand { font-size: .46rem; }
+.home .tv-ch { font-size: .6rem; top: 10px; right: 14px; }
+.home .tv .sound-btn { width: 34px; height: 34px; top: 8px; left: 10px; font-size: .85rem; }
+.home .tv .video-bar { padding: 44px 14px 10px; } .home .tv .video-bar .script { font-size: 1.05rem; } .home .tv .video-bar time { font-size: .56rem; }
+.home .tv .hero-caption { bottom: 64px; font-size: 1.05rem; }
+.home .tv-foot { width: 48px; height: 20px; bottom: -12px; }
+.home .hero .ghost-decade { font-size: 9rem; bottom: -46px; }
+.home .tv .wave { top: 62px; width: 150px; height: 150px; margin: -75px 0 0 -75px; }
+.home .tv-note { top: 64px; }
+@media (max-width: 900px) {
+  .home .hero { padding: 28px 0 44px; }
+  .home .hero .container { gap: 30px; }
+  .home .hero h1 { font-size: clamp(2.1rem, 9vw, 3.2rem); }
+  .home .tv { width: min(400px, 90%); padding-top: 54px; }
+  .home .tuned-badge { margin: 26px auto 0; }
+}
+@media (max-width: 600px) {
+  .home .tv { width: min(330px, 92%); padding-top: 46px; }
+  .home .tv-body { grid-template-columns: minmax(0, 1fr) 36px; padding: 14px; gap: 10px; }
+  .home .knob { width: 32px; height: 32px; } .home .grille { width: 30px; height: 54px; }
+  .home .tuned-badge { width: 64px; height: 64px; }
+}
+@media (max-width: 900px) { .home .hero .swoosh { margin: 0 auto 10px; } .home .hero .note { margin-inline: auto; } }
