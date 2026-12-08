@@ -1209,22 +1209,13 @@ html.no-motion .hero h1 .w > span, html.no-motion .hero h1 em .w > span { -webki
 /* badge lower, so it sits clear of the button */
 
 /* --- Hero --- */
-.home .hero::before { content: ""; position: absolute; inset: -25%; z-index: 0; pointer-events: none;
-  background: radial-gradient(38% 38% at 22% 32%, rgba(190,70,40,.28), transparent 70%), radial-gradient(34% 34% at 80% 72%, rgba(227,184,107,.2), transparent 70%), radial-gradient(30% 30% at 55% 15%, rgba(123,30,36,.3), transparent 70%);
-  animation: aurora 20s ease-in-out infinite alternate; }
-@keyframes aurora { from { transform: translate(-4%, -3%) rotate(0deg) scale(1); } to { transform: translate(5%, 4%) rotate(8deg) scale(1.12); } }
 .home .hero > .container { position: relative; z-index: 2; }
 .home .hero .ghost-decade, .home .hero .edge-text { z-index: 1; }
-.hero-dust { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
 /* the TV switches on like an old set: a bright line, then the picture opens up */
 .home .tv .video-frame video { animation: tv-on 1.5s .9s cubic-bezier(.3,.9,.3,1) backwards; transform-origin: center; }
 @keyframes tv-on { 0% { transform: scale(.25, .004); filter: brightness(6) contrast(.5); } 35% { transform: scale(1, .004); filter: brightness(5); } 70% { transform: scale(1, 1.04); filter: brightness(1.8); } 100% { transform: none; filter: none; } }
 .home .tv .video-frame::before { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: #fff; opacity: 0; animation: tv-flash 1.5s .9s ease-out; }
 @keyframes tv-flash { 0%, 30% { opacity: .0; } 40% { opacity: .55; } 100% { opacity: 0; } }
-/* radio waves leave the antenna */
-.tv .wave { position: absolute; left: 50%; top: 84px; width: 190px; height: 190px; margin: -95px 0 0 -95px; border-radius: 50%; border: 1.5px solid rgba(227,184,107,.6); z-index: 0; pointer-events: none; opacity: 0; animation: wave 5.4s ease-out infinite; }
-.tv .wave.w2 { animation-delay: 1.8s; } .tv .wave.w3 { animation-delay: 3.6s; }
-@keyframes wave { 0% { transform: scale(.15); opacity: .8; } 100% { transform: scale(2.7); opacity: 0; } }
 .tv-note { position: absolute; z-index: 2; top: 86px; left: var(--x); color: var(--gold-light); opacity: 0; pointer-events: none; text-shadow: 0 0 14px rgba(255,200,110,.9); animation: tv-note 3.4s ease-out forwards; }
 @keyframes tv-note { 0% { transform: translate(0, 0) scale(.5) rotate(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(var(--dx), -150px) scale(1.25) rotate(var(--r)); opacity: 0; } }
 /* headline letters hop when you hover them */
@@ -1280,10 +1271,9 @@ html.no-motion .hero h1 .w > span, html.no-motion .hero h1 em .w > span { -webki
 /* phones: keep the busy effects light */
 @media (max-width: 900px) {
   .steps::before, .steps::after, .scroll-cue { display: none; }
-  .tv .wave { width: 140px; height: 140px; margin: -70px 0 0 -70px; }
 }
 @media (max-width: 600px) { .tv-note { display: none; } .cta-ring { right: -200px; } }
-html.no-motion .hero-dust, html.no-motion .tv-note, html.no-motion .tv .wave, html.no-motion .cta-ring { display: none; }
+html.no-motion .staff-bg .nt, html.no-motion .tv-note, html.no-motion .cta-ring { display: none; }
 /* last band on tablet/phone: the record sits in the bottom corner, never behind the text */
 @media (max-width: 900px) {
   .home .cta-band { padding: 70px 0 150px; }
@@ -1315,7 +1305,6 @@ html.no-motion .hero-dust, html.no-motion .tv-note, html.no-motion .tv .wave, ht
 .home .tv .hero-caption { bottom: 64px; font-size: 1.05rem; }
 .home .tv-foot { width: 48px; height: 20px; bottom: -12px; }
 .home .hero .ghost-decade { font-size: 9rem; bottom: -46px; }
-.home .tv .wave { top: 62px; width: 150px; height: 150px; margin: -75px 0 0 -75px; }
 .home .tv-note { top: 64px; }
 @media (max-width: 900px) {
   .home .hero { padding: 28px 0 44px; }
@@ -1369,3 +1358,15 @@ html.no-motion .hero-dust, html.no-motion .tv-note, html.no-motion .tv .wave, ht
 html.no-motion .neon-title em.neon, html.no-motion .neon-tube, html.no-motion .neon-btn { animation: none; }
 .home .hero h1.neon-title em.neon { padding-top: .2em; margin-top: -.02em; }
 .neon-title .walk { position: relative; z-index: 1; margin-bottom: .1rem; }
+
+/* =========================================================
+   22. Home hero background — music staff with drifting notes
+   ========================================================= */
+.staff-bg { position: absolute; left: 0; right: 0; top: 50%; height: 120px; margin-top: -60px; z-index: 1; pointer-events: none; overflow: hidden; }
+.staff-bg .ln { position: absolute; left: 0; right: 0; height: 1.5px; background: linear-gradient(90deg, transparent, rgba(227,184,107,.4) 12%, rgba(227,184,107,.4) 88%, transparent); }
+.staff-bg .ln:nth-of-type(1) { top: 0; } .staff-bg .ln:nth-of-type(2) { top: 26px; } .staff-bg .ln:nth-of-type(3) { top: 52px; } .staff-bg .ln:nth-of-type(4) { top: 78px; } .staff-bg .ln:nth-of-type(5) { top: 104px; }
+.staff-bg .clef { position: absolute; left: 14px; top: -14px; font: 8rem/1 serif; color: rgba(227,184,107,.28); }
+.staff-bg .nt { position: absolute; left: -40px; top: var(--t); color: var(--gold-light); font-size: 2.1rem; line-height: 1; opacity: .8; text-shadow: 0 0 12px rgba(255,200,120,.7); animation: staff-nt var(--d) linear var(--o) infinite; }
+@keyframes staff-nt { to { transform: translateX(100vw); } }
+@media (max-width: 900px) { .staff-bg .clef { font-size: 6rem; } .staff-bg .nt { font-size: 1.6rem; } }
+@media (max-width: 600px) { .staff-bg { opacity: .55; } }
