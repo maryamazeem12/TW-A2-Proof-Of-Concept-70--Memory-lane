@@ -1204,3 +1204,4 @@ img, video, canvas, svg { max-width: 100%; }
 @media (max-width: 1200px) { .hero-note { display: none; } .spin-ring, .ring-core { right: -8px; width: 132px; height: 132px; } }
 @media (max-width: 900px) { .spin-ring, .ring-core { right: -26px; width: 112px; height: 112px; } }
 @media (max-width: 1000px) { .extra-stamp { position: static; margin: 16px auto 0; } }
+.library-card header { padding-right: 150px; }
