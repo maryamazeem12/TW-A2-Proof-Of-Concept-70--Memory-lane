@@ -113,13 +113,15 @@ $("#clear").addEventListener("click", () => {
   alert("Everything has been cleared.");
 });
 
-// Curly phone cord drawn with a little maths
+// Curly phone cord: starts at the centre of the dial (hidden behind it) and curls out to the lower left
 (function drawCord() {
-  const pts = [];
-  for (let i = 0; i <= 700; i++) {
-    const t = i / 700, a = t * 40 * Math.PI * 2;
-    const x = 520 - t * 560 + 14 * Math.cos(a), y = 40 + t * 180 + 60 * Math.sin(t * Math.PI) + 9 * Math.sin(a);
-    pts.push(`${x.toFixed(1)} ${y.toFixed(1)}`);
+  const pts = [], N = 900;
+  for (let i = 0; i <= N; i++) {
+    const t = i / N, a = t * 46 * Math.PI * 2;
+    // quadratic curve: centre (500,500) → control (330,820) → end (20,690)
+    const x = (1 - t) ** 2 * 500 + 2 * t * (1 - t) * 330 + t * t * 20;
+    const y = (1 - t) ** 2 * 500 + 2 * t * (1 - t) * 820 + t * t * 690;
+    pts.push(`${(x + 15 * Math.cos(a)).toFixed(1)} ${(y + 9 * Math.sin(a)).toFixed(1)}`);
   }
   document.getElementById("cordpath").setAttribute("d", "M" + pts.join(" L"));
 })();

@@ -42,7 +42,6 @@
 <main id="main">
 
 <section class="settings-page">
-  <svg class="cord" viewBox="0 0 520 260" fill="none" aria-hidden="true"><path id="cordpath" stroke="#C9993F" stroke-width="4" stroke-linecap="round"/></svg>
   <svg class="stripes" viewBox="0 0 1440 200" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M-20 70 C 300 -30, 520 170, 800 90 S 1260 -10, 1470 60" stroke="#7B1E24" stroke-width="20"/><path d="M-20 96 C 300 -4, 520 196, 800 116 S 1260 16, 1470 86" stroke="#E3B86B" stroke-width="20"/><path d="M-20 122 C 300 22, 520 222, 800 142 S 1260 42, 1470 112" stroke="#B8893E" stroke-width="20"/><path d="M-20 148 C 300 48, 520 248, 800 168 S 1260 68, 1470 138" stroke="#5A1418" stroke-width="20"/></svg>
   <span class="sparkle light" style="left:27%;top:260px"></span><span class="sparkle light sm" style="right:24%;top:240px;animation-delay:-1s"></span><span class="sparkle light sm" style="left:22%;top:540px;animation-delay:-2s"></span><span class="sparkle light sm" style="right:21%;top:640px;animation-delay:-.5s"></span>
   <div class="container">
@@ -54,9 +53,12 @@
     </div>
     <div class="dial-layout">
       <div></div>
+      <div class="dial-wrap">
+        <svg class="cord" viewBox="0 0 1000 1000" fill="none" aria-hidden="true"><path id="cordpath" stroke="#C9993F" stroke-width="5" stroke-linecap="round"/></svg>
       <div class="dial" id="dial" role="group" aria-label="Comfort settings dial" data-reveal="zoom">
         <span class="finger-stop" aria-hidden="true"></span>
         <div class="dial-centre" id="centre" aria-live="polite"></div>
+      </div>
       </div>
       <div class="side-notes" data-reveal="right">
         <p>Spin to a setting,<br>tap to switch it on.</p>
