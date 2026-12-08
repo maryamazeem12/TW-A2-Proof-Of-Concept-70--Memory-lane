@@ -14,6 +14,10 @@
   const caption = document.getElementById("hero-caption");
   if (!video || !btn) return;
 
+  // Gold speaker icons (drawn, not emoji, so they match the burgundy and gold theme)
+  const ICON_ON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M3.5 9.5v5h3.8l4.7 4V5.5l-4.7 4H3.5z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><g class="waves" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M15.6 9.2a4 4 0 0 1 0 5.6"/><path d="M18.4 6.6a8 8 0 0 1 0 10.8"/></g></svg>';
+  const ICON_OFF = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M3.5 9.5v5h3.8l4.7 4V5.5l-4.7 4H3.5z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M16 9.5l5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
+
   const music = new Audio();
   music.loop = true;
   music.preload = "auto";
@@ -70,7 +74,7 @@
   });
 
   function render() {
-    btn.innerHTML = on ? "&#128266;" : "&#128263;";
+    btn.innerHTML = on ? ICON_ON : ICON_OFF;
     btn.setAttribute("aria-pressed", String(on));
     btn.setAttribute("aria-label", on ? "Sound on — click to turn the sound off" : "Sound off — click to turn the sound on");
     if (hint) hint.hidden = started || !on;

@@ -1352,3 +1352,10 @@ html.no-motion .hero-dust, html.no-motion .tv-note, html.no-motion .tv .wave, ht
   .home .tuned-badge { width: 64px; height: 64px; }
 }
 @media (max-width: 900px) { .home .hero .swoosh { margin: 0 auto 10px; } .home .hero .note { margin-inline: auto; } }
+
+/* Sound button: burgundy with a gold ring and a gold speaker */
+.sound-btn { background: linear-gradient(145deg, #8F2629, #5A1418); color: var(--gold-light); border: 1.5px solid var(--gold-light); box-shadow: 0 4px 12px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,220,160,.18); display: grid; place-items: center; padding: 0; transition: background .25s, color .25s, transform .25s var(--ease); }
+.sound-btn:hover { background: var(--gold-light); color: var(--burgundy-deep); transform: scale(1.08); }
+.sound-btn svg { display: block; width: 52%; height: 52%; }
+.sound-btn[aria-pressed="true"] .waves path { animation: pulse 1.8s ease-in-out infinite; }
+.sound-btn[aria-pressed="true"] .waves path:last-child { animation-delay: .3s; }
