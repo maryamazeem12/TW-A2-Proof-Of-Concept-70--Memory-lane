@@ -1,0 +1,80 @@
+/* ==========================================================================
+   Home hero launch — "Needle drop"
+   A record spins up in the dark, the tonearm swings over and drops,
+   then the record's centre opens like a camera iris to reveal the living room.
+   The overlay only exists while it plays (js/hero-launch.js adds and removes it).
+   ========================================================================== */
+
+.hl-launch {
+  position: fixed; inset: 0; z-index: 10000;
+  display: grid; place-items: center;
+  background: radial-gradient(120% 90% at 50% 46%, #3d1317 0%, #1e0709 58%, #0d0304 100%);
+  cursor: pointer; overflow: hidden;
+  -webkit-user-select: none; user-select: none;
+}
+/* soft warm glow behind the record, like a lamp just switched on */
+.hl-launch::before {
+  content: ""; position: absolute; left: 50%; top: 50%;
+  width: 120vmin; height: 120vmin; translate: -50% -50%; border-radius: 50%;
+  background: radial-gradient(circle, rgba(227, 184, 107, .2) 0%, rgba(227, 184, 107, .06) 38%, transparent 66%);
+  pointer-events: none;
+}
+
+.hl-stage { position: relative; width: min(58vmin, 440px); aspect-ratio: 1; will-change: transform, opacity; }
+
+/* the disc: grooves + the label spin together */
+.hl-disc {
+  position: absolute; inset: 0; border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 0 31%, rgba(0, 0, 0, .55) 31.5% 33%, transparent 33.5%),
+    repeating-radial-gradient(circle, #121212 0 1.6px, #1d1d1d 1.6px 3.2px);
+  box-shadow: 0 34px 70px rgba(0, 0, 0, .65), 0 0 0 2px #262626 inset, 0 0 0 7px #0b0b0b inset;
+}
+.hl-label {
+  position: absolute; inset: 33.5%; border-radius: 50%;
+  display: grid; place-content: center; text-align: center;
+  background: radial-gradient(circle at 38% 32%, #f1cf8a 0%, #e3b86b 45%, #b98a3d 100%);
+  box-shadow: 0 0 0 3px #7B1E24 inset, 0 0 0 5px rgba(123, 30, 36, .25) inset;
+  color: #7B1E24;
+}
+.hl-label b { font-family: "Pinyon Script", cursive; font-weight: 400; font-size: clamp(16px, 3.4vmin, 27px); line-height: 1; }
+.hl-label small { font-family: "Special Elite", monospace; font-size: clamp(6px, 1.05vmin, 9px); letter-spacing: .22em; margin-top: .45em; }
+.hl-label::after { /* spindle hole */
+  content: ""; position: absolute; left: 50%; top: 50%; width: 7%; height: 7%; translate: -50% -50%;
+  border-radius: 50%; background: #0d0304; box-shadow: 0 0 0 1px #6e4e1f;
+}
+
+/* light catching the grooves: stays still while the disc turns, like on a real record */
+.hl-shine {
+  position: absolute; inset: 0; border-radius: 50%; pointer-events: none; mix-blend-mode: screen;
+  background: conic-gradient(from 20deg, transparent 0 16%, rgba(255, 236, 200, .2) 22%, transparent 28% 66%, rgba(255, 236, 200, .13) 72%, transparent 78%);
+  -webkit-mask: radial-gradient(circle, transparent 0 34%, #000 34.5%);
+          mask: radial-gradient(circle, transparent 0 34%, #000 34.5%);
+}
+
+/* tonearm: pivots from its base at the top right */
+.hl-arm { position: absolute; top: -12%; right: -26%; width: 62%; overflow: visible; transform-origin: 78% 14%; }
+
+.hl-pulse { position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(227, 184, 107, .85); opacity: 0; pointer-events: none; }
+
+.hl-caption {
+  position: absolute; left: 50%; top: calc(100% + 34px); translate: -50% 0; white-space: nowrap;
+  font-family: "Special Elite", monospace; font-size: clamp(11px, 1.6vmin, 14px); letter-spacing: .38em; color: #e3b86b;
+}
+.hl-caption span { display: inline-block; opacity: 0; }
+
+/* the glowing gold ring that runs along the edge of the opening */
+.hl-rim {
+  position: fixed; left: 50%; top: 50%; width: 0; height: 0; translate: -50% -50%; border-radius: 50%;
+  border: 2px solid rgba(240, 205, 140, .95);
+  box-shadow: 0 0 28px 6px rgba(227, 184, 107, .55), inset 0 0 22px 2px rgba(227, 184, 107, .45);
+  opacity: 0; pointer-events: none; z-index: 10001;
+}
+
+.hl-skip {
+  position: absolute; right: 22px; bottom: 20px;
+  font: 600 12px/1 "Manrope", sans-serif; letter-spacing: .14em; text-transform: uppercase;
+  color: rgba(239, 226, 198, .55);
+}
+
+@media (prefers-reduced-motion: reduce) { .hl-launch, .hl-rim { display: none !important; } }
