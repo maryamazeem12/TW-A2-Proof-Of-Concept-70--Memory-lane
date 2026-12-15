@@ -89,12 +89,19 @@
         '<button type="button" class="hl-drop"><span class="hl-drop-dot" aria-hidden="true"></span>or take me back to ' + TO + "</button>" +
       "</div>" +
     "</div>" +
+    '<div class="hl-leader" aria-hidden="true"><div class="hl-leader-sweep"></div>' +
+      '<svg class="hl-leader-marks" viewBox="0 0 200 200"><circle cx="100" cy="100" r="66"/><circle cx="100" cy="100" r="80"/><path d="M0 100H200M100 0V200"/></svg>' +
+      '<b class="hl-leader-num">3</b><i class="hl-grain"></i><span class="hl-scratch"></span><span class="hl-scratch"></span><span class="hl-scratch"></span></div>' +
     '<button type="button" class="hl-quiet">Enter quietly</button>';
   const rim = document.createElement("div");
   rim.className = "hl-rim"; rim.setAttribute("aria-hidden", "true");
   const flash = document.createElement("div"); // sits above the iris so the whole screen glows
   flash.className = "hl-flash"; flash.setAttribute("aria-hidden", "true");
-  document.body.append(ov, rim, flash);
+  // velvet stage curtains, closed over everything, that part to show the room
+  const curtains = document.createElement("div");
+  curtains.className = "hl-curtains"; curtains.setAttribute("aria-hidden", "true");
+  curtains.innerHTML = '<div class="hl-curtain hl-curtain-l"></div><div class="hl-curtain hl-curtain-r"></div><div class="hl-valance"></div><div class="hl-footlight"></div>';
+  document.body.append(ov, rim, flash, curtains);
   const lockScroll = (e) => e.preventDefault();
   ov.addEventListener("wheel", lockScroll, { passive: false });
   ov.addEventListener("touchmove", lockScroll, { passive: false });
@@ -428,7 +435,36 @@
       at = T + DIVE + 0.15;
       tl.to(flash, { opacity: 1, duration: 0.22, ease: "power2.in" }, at - 0.2)                 // a burst of warm light...
         .set([warp, tunnel], { opacity: 0 }, at)
-        .to(flash, { opacity: 0, duration: 0.9, ease: "power2.out" }, at + 0.05);              // ...and the room is there
+        .to(flash, { opacity: 0, duration: 0.9, ease: "power2.out" }, at + 0.05);              // ...out of the light comes...
+
+      /* Act 5: an old cinema film countdown, 3 - 2 - 1, sepia, scratchy, flickering */
+      const leader = q(".hl-leader"), lnum = q(".hl-leader-num"), sweep = q(".hl-leader-sweep"), grain = q(".hl-grain"), scratches = qa(".hl-scratch");
+      const C = at;
+      tl.set(stage, { opacity: 0 }, C)
+        .set(leader, { opacity: 1 }, C)
+        .to(leader, { keyframes: [{ opacity: 0.75, duration: 0.05 }, { opacity: 1, duration: 0.06 }, { opacity: 0.85, duration: 0.05 }, { opacity: 1, duration: 0.08 }], repeat: 6, repeatDelay: 0.25, ease: "none" }, C + 0.2)
+        .to(grain, { backgroundPosition: () => Math.round(rand(0, 200)) + "px " + Math.round(rand(0, 200)) + "px", duration: 0.06, ease: "steps(1)", repeat: 55, repeatRefresh: true }, C)
+        .to(scratches, { x: () => rand(-innerWidth * 0.4, innerWidth * 0.4), opacity: () => rand(0.15, 0.6), duration: 0.12, ease: "steps(1)", repeat: 27, repeatRefresh: true }, C);
+      ["3", "2", "1"].forEach((n, i) => {
+        const c = C + 0.15 + i * 1.0;
+        tl.call(() => { lnum.textContent = n; }, null, c)
+          .fromTo(sweep, { "--sweep": "0deg" }, { "--sweep": "360deg", duration: 1.0, ease: "none", immediateRender: false }, c)
+          .fromTo(lnum, { scale: 1.25, opacity: 0.4 }, { scale: 1, opacity: 1, duration: 0.25, ease: "power2.out", immediateRender: false }, c);
+      });
+      at = C + 3.2;
+
+      /* Act 6: velvet curtains, closed, a warm footlight glow... then they part on the living room */
+      const curL = curtains.querySelector(".hl-curtain-l"), curR = curtains.querySelector(".hl-curtain-r");
+      const valance = curtains.querySelector(".hl-valance"), foot = curtains.querySelector(".hl-footlight");
+      tl.set(curtains, { visibility: "visible" }, at)
+        .set(ov, { autoAlpha: 0 }, at + 0.05)
+        .fromTo(foot, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, at)
+        .to([curL, curR], { scaleX: 1.03, duration: 0.25, ease: "power1.inOut", yoyo: true, repeat: 1 }, at + 0.55)   // a little ripple, someone is behind them
+        .to(curL, { xPercent: -100, skewY: -2, duration: 2.3, ease: "power3.inOut" }, at + 1.1)
+        .to(curR, { xPercent: 100, skewY: 2, duration: 2.3, ease: "power3.inOut" }, at + 1.1)
+        .to(valance, { yPercent: -100, duration: 1.2, ease: "power2.in" }, at + 2.6)
+        .to(foot, { opacity: 0, duration: 1, ease: "power1.out" }, at + 2.2);
+      at += 1.1;   // the room starts settling in as the curtains begin to part
     } else {
       tl.to([when, prog, ghosts, age], { opacity: 0, duration: 0.4 }, 0)
         .to(stage, { scale: 0.93, duration: 0.3, ease: "power2.inOut" }, at - 0.3)
@@ -438,8 +474,8 @@
     }
     // the iris opens and the page intro starts underneath
     tl.add("reveal", at)
-      .call(() => { if (window.__heroLaunchSkip) window.__heroLaunchSkip(); }, null, "reveal")
-      .set(rim, { opacity: 1 }, "reveal")
+      .call(() => { if (window.__heroLaunchSkip) window.__heroLaunchSkip(); }, null, "reveal");
+    if (quick) tl.set(rim, { opacity: 1 }, "reveal")
       .to(iris, { r: () => maxR(), duration: quick ? 1.15 : 1.5, ease: quick ? "power3.inOut" : "power3.out", onUpdate: paintIris }, "reveal")
       .to(rim, { opacity: 0, duration: 0.35, ease: "power1.in" }, quick ? "reveal+=0.8" : "reveal+=0.6");
 
@@ -454,6 +490,6 @@
 
   function finish() {
     spin.kill(); gsap.killTweensOf(motes);
-    ov.remove(); rim.remove(); flash.remove();
+    ov.remove(); rim.remove(); flash.remove(); curtains.remove();
   }
 })();
