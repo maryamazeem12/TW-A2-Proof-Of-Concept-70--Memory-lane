@@ -93,6 +93,27 @@
   opacity: 0; pointer-events: none; z-index: 10001;
 }
 
+/* ---------- the time tunnel ---------- */
+/* gold streaks rushing past, drawn as thin rays that fade out towards the centre */
+.hl-warp {
+  position: absolute; left: 50%; top: 50%; width: 160vmax; height: 160vmax; margin: -80vmax 0 0 -80vmax; border-radius: 50%; pointer-events: none;
+  background: repeating-conic-gradient(from 0deg, transparent 0deg 4.2deg, rgba(246, 214, 150, .55) 4.5deg 4.8deg, transparent 5.1deg 7.3deg, rgba(255, 236, 200, .3) 7.5deg 7.7deg, transparent 8deg 11deg);
+  -webkit-mask: radial-gradient(circle, transparent 0 7%, #000 30%, #000 60%, transparent 72%);
+          mask: radial-gradient(circle, transparent 0 7%, #000 30%, #000 60%, transparent 72%);
+}
+.hl-tunnel { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; z-index: 5; }
+.hl-photo {
+  position: absolute; left: 0; top: 0; translate: -50% -50%; width: clamp(110px, 15vmin, 180px); margin: 0; padding: 7px 7px 26px; background: #fbf5e6;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .55); will-change: transform, opacity;
+}
+.hl-photo img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.hl-photo figcaption { position: absolute; left: 0; right: 0; bottom: 6px; text-align: center; font-family: "Special Elite", monospace; font-size: 12px; letter-spacing: .14em; color: #7B1E24; }
+/* the burst of warm light as we come out of the tunnel */
+.hl-flash {
+  position: fixed; inset: 0; pointer-events: none; z-index: 10002; opacity: 0;
+  background: radial-gradient(circle at 50% 50%, #fffaf0 0%, #ffe9bf 35%, rgba(246, 205, 140, .85) 70%, rgba(227, 184, 107, .6) 100%);
+}
+
 /* ---------- the interactive part: grab the arm, or press the button ---------- */
 .hl-arm { pointer-events: none; z-index: 3; }
 .hl-arm .hl-hit, .hl-arm .hl-grip { pointer-events: auto; cursor: grab; touch-action: none; }

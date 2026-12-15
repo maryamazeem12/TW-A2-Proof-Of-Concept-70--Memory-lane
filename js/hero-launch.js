@@ -29,6 +29,9 @@
 
   const PARKED = -32, ON_RECORD = 16, CATCH = 6; // tonearm angles (degrees)
   const rand = (a, b) => a + Math.random() * (b - a);
+  // photos that fly out of the record in the time tunnel: newest first, travelling back in time
+  const MEMORIES = [["film-1994.jpg", "1994"], ["roadtrip.jpg", "1988"], ["mem-picnic.jpg", "1984"], ["mem-concert.jpg", "1979"], ["mem-dance.jpg", "1972"],
+    ["wedding-dance.jpg", "1968"], ["film-1962.jpg", "1962"], ["portrait-grandma.jpg", "1955"], ["film-1948.jpg", "1948"]];
   const NOTE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V5l11-2v12.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="6.4" cy="17.6" rx="3" ry="2.3" fill="currentColor"/><ellipse cx="17.4" cy="15.6" rx="3" ry="2.3" fill="currentColor"/></svg>';
   const NOTE1 = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18V3.5q4 1 6 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><ellipse cx="9.2" cy="18.2" rx="3.2" ry="2.4" fill="currentColor"/></svg>';
 
@@ -46,6 +49,9 @@
   ov.innerHTML =
     '<div class="hl-glow" aria-hidden="true"></div>' +
     '<div class="hl-dust" aria-hidden="true">' + dust + "</div>" +
+    '<div class="hl-warp" aria-hidden="true"></div>' +
+    '<div class="hl-tunnel" aria-hidden="true">' + MEMORIES.map((m) =>
+      '<figure class="hl-photo"><img src="images/' + m[0] + '" alt="" decoding="async"><figcaption>' + m[1] + "</figcaption></figure>").join("") + "</div>" +
     '<div class="hl-stage">' +
       '<div aria-hidden="true">' + rings + "</div>" +
       '<div class="hl-disc" aria-hidden="true"><div class="hl-label"><b class="hl-name">Memory Lane</b><small>33⅓ · SIDE A</small></div></div>' +
@@ -73,7 +79,9 @@
     '<button type="button" class="hl-quiet">Enter quietly</button>';
   const rim = document.createElement("div");
   rim.className = "hl-rim"; rim.setAttribute("aria-hidden", "true");
-  document.body.append(ov, rim);
+  const flash = document.createElement("div"); // sits above the iris so the whole screen glows
+  flash.className = "hl-flash"; flash.setAttribute("aria-hidden", "true");
+  document.body.append(ov, rim, flash);
   const lockScroll = (e) => e.preventDefault();
   ov.addEventListener("wheel", lockScroll, { passive: false });
   ov.addEventListener("touchmove", lockScroll, { passive: false });
@@ -83,6 +91,47 @@
   const glow = q(".hl-glow"), motes = qa(".hl-mote"), ringEls = qa(".hl-ring"), noteEls = qa(".hl-note");
   const year = q(".hl-year"), name = q(".hl-name"), letters = qa(".hl-caption span");
   const cta = q(".hl-cta"), dropBtn = q(".hl-drop"), quietBtn = q(".hl-quiet"), grip = q(".hl-grip");
+  const warp = q(".hl-warp"), tunnel = q(".hl-tunnel"), photos = qa(".hl-photo");
+
+  /* ---------- vinyl crackle + the soft thump of the needle landing (made in the browser, no sound file) ---------- */
+  // Adapted from: "AudioBuffer - Web APIs | MDN" — https://developer.mozilla.org/en-US/docs/Web/API/AudioBuffer (filling a buffer with noise samples)
+  let actx = null;
+  function wakeAudio() { // called inside the visitor's click, so the browser lets the sound play
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC || actx) return;
+    try { actx = new AC(); actx.resume(); } catch (e) { actx = null; }
+  }
+  function crackle(delay) {
+    if (!actx) return;
+    const t0 = actx.currentTime + delay, sr = actx.sampleRate, len = Math.floor(sr * 1.6);
+    const buf = actx.createBuffer(1, len, sr), d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) {
+      let s = (Math.random() * 2 - 1) * 0.018;                          // the hiss of the groove
+      if (Math.random() < 0.0009) s += (Math.random() < 0.5 ? -1 : 1) * rand(0.25, 0.7); // pops and clicks
+      d[i] = s;
+    }
+    const src = actx.createBufferSource(), lp = actx.createBiquadFilter(), g = actx.createGain();
+    src.buffer = buf; lp.type = "lowpass"; lp.frequency.value = 3800;
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.5, t0 + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.6);
+    src.connect(lp); lp.connect(g); g.connect(actx.destination); src.start(t0); src.stop(t0 + 1.65);
+    const o = actx.createOscillator(), og = actx.createGain();           // thump
+    o.type = "sine"; o.frequency.setValueAtTime(90, t0); o.frequency.exponentialRampToValueAtTime(40, t0 + 0.18);
+    og.gain.setValueAtTime(0.0001, t0); og.gain.exponentialRampToValueAtTime(0.35, t0 + 0.01); og.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.25);
+    o.connect(og); og.connect(actx.destination); o.start(t0); o.stop(t0 + 0.3);
+  }
+
+  /* ---------- while it waits, the record tilts towards the mouse and the light slides over the grooves ---------- */
+  const tiltOK = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const tiltX = gsap.quickTo(stage, "rotationX", { duration: 0.7, ease: "power3.out" });
+  const tiltY = gsap.quickTo(stage, "rotationY", { duration: 0.7, ease: "power3.out" });
+  const shineTurn = gsap.quickTo(q(".hl-shine"), "rotation", { duration: 0.9, ease: "power3.out" });
+  gsap.set(stage, { transformPerspective: 900 });
+  ov.addEventListener("pointermove", (e) => {
+    if (!tiltOK || !ov.classList.contains("is-waiting") || ov.classList.contains("is-dragging")) return;
+    const nx = e.clientX / innerWidth - 0.5, ny = e.clientY / innerHeight - 0.5;
+    tiltY(nx * 22); tiltX(-ny * 22); shineTurn(nx * 70);
+  });
+  const untilt = () => { tiltX(0); tiltY(0); };
 
   /* ---------- the iris: a hole in the overlay that grows from the record's centre ---------- */
   const iris = { r: 0 };
@@ -150,7 +199,7 @@
   arm.addEventListener("pointerdown", (e) => {
     if (dropped || !waiting) return;
     e.preventDefault();
-    dragging = true; piv = pivot();
+    untilt(); gsap.set(stage, { rotationX: 0, rotationY: 0 });
     if (hintLoop) { hintLoop.kill(); hintLoop = null; }
     startAngle = angleAt(e, piv); startRot = gsap.getProperty(arm, "rotation");
     try { arm.setPointerCapture(e.pointerId); } catch (err) { /* keep going without capture */ }
@@ -187,7 +236,7 @@
   function drop(withMusic) {
     if (dropped) return;
     dropped = true; waiting = false;
-    if (withMusic && window.__heroMusicStart) window.__heroMusicStart(); // still inside the visitor's click: sound is allowed
+    if (withMusic) { wakeAudio(); if (window.__heroMusicStart) window.__heroMusicStart(); } // still inside the visitor's click: sound is allowed
     intro.progress(1, true);
     if (hintLoop) hintLoop.kill();
     gsap.killTweensOf([grip, arm]);
@@ -215,18 +264,44 @@
           .to(n, { opacity: 0, y: "-=26", duration: 0.45, ease: "power1.in" }, at + 0.8 + i * 0.03);
       });
       tl.to(letters, { opacity: 1, duration: 0.05, stagger: 0.026, ease: "none" }, at + 0.15);
-      at += 1.25;
+      crackle(at);
+      at += 1.2;
+
+      /* The time tunnel: dive into the spinning label while gold streaks rush past
+         and old family photos fly out of the record towards you, newest to oldest. */
+      const T = at, DIVE = 1.7;
+      tl.to(q(".hl-caption"), { opacity: 0, y: 12, duration: 0.3, ease: "power2.in" }, T)
+        .to(arm, { rotation: -10, opacity: 0, duration: 0.4, ease: "power2.in" }, T)
+        .to(stage, { scale: 0.92, duration: 0.25, ease: "power2.inOut" }, T)                       // a breath in...
+        .to(stage, { scale: 7, rotation: "+=200", duration: DIVE, ease: "power3.in" }, T + 0.25)  // ...then fall into the record
+        .to(spin, { timeScale: 5, duration: DIVE, ease: "power2.in" }, T + 0.25)
+        .to(stage, { opacity: 0, duration: 0.5, ease: "power1.in" }, T + DIVE - 0.25)
+        .fromTo(warp, { opacity: 0, scale: 0.35, rotation: 0 }, { opacity: 1, scale: 2.4, rotation: 70, duration: DIVE + 0.2, ease: "power2.in" }, T + 0.3)
+        .to(glow, { scale: 1.6, opacity: 1, duration: DIVE, ease: "power2.in" }, T + 0.3);
+      photos.forEach((p, i) => {
+        const ang = rand(0, Math.PI * 2), far = Math.max(innerWidth, innerHeight) * rand(0.62, 0.85);
+        tl.fromTo(p,
+          { opacity: 0, scale: 0.06, x: 0, y: 0, rotation: rand(-60, 60), filter: "sepia(1) brightness(1.3)" },
+          { opacity: 1, scale: rand(1.3, 1.9), x: Math.cos(ang) * far, y: Math.sin(ang) * far, rotation: rand(-18, 18), filter: "sepia(.35) brightness(1)",
+            duration: 1.05, ease: "power3.in" }, T + 0.4 + i * 0.12)
+          .to(p, { opacity: 0, duration: 0.25, ease: "power1.in" }, T + 0.4 + i * 0.12 + 0.82);
+      });
+      at = T + DIVE + 0.15;
+      tl.to(flash, { opacity: 1, duration: 0.22, ease: "power2.in" }, at - 0.2)                 // a burst of warm light...
+        .set([warp, tunnel], { opacity: 0 }, at)
+        .to(flash, { opacity: 0, duration: 0.9, ease: "power2.out" }, at + 0.05);              // ...and the room is there
+    } else {
+      tl.to(stage, { scale: 0.93, duration: 0.3, ease: "power2.inOut" }, at - 0.3)
+        .to(q(".hl-caption"), { opacity: 0, duration: 0.3 }, at)
+        .to(arm, { rotation: -20, opacity: 0, duration: 0.45, ease: "power2.in" }, at)
+        .to(stage, { scale: 2.6, rotation: 40, opacity: 0, duration: 0.95, ease: "power2.in" }, at);
     }
-    // a breath in, then the iris opens and the page intro starts underneath
-    tl.to(stage, { scale: 0.93, duration: 0.3, ease: "power2.inOut" }, at - 0.3)
-      .add("reveal", at)
+    // the iris opens and the page intro starts underneath
+    tl.add("reveal", at)
       .call(() => { if (window.__heroLaunchSkip) window.__heroLaunchSkip(); }, null, "reveal")
-      .to(q(".hl-caption"), { opacity: 0, y: 12, duration: 0.35, ease: "power2.in" }, "reveal")
-      .to(arm, { rotation: -20, opacity: 0, duration: 0.45, ease: "power2.in" }, "reveal")
       .set(rim, { opacity: 1 }, "reveal")
-      .to(iris, { r: () => maxR(), duration: 1.15, ease: "power3.inOut", onUpdate: paintIris }, "reveal")
-      .to(stage, { scale: 2.6, rotation: 40, opacity: 0, duration: 0.95, ease: "power2.in" }, "reveal")
-      .to(rim, { opacity: 0, duration: 0.35, ease: "power1.in" }, "reveal+=0.8");
+      .to(iris, { r: () => maxR(), duration: quick ? 1.15 : 0.95, ease: quick ? "power3.inOut" : "power3.out", onUpdate: paintIris }, "reveal")
+      .to(rim, { opacity: 0, duration: 0.35, ease: "power1.in" }, quick ? "reveal+=0.8" : "reveal+=0.6");
 
     // the room settles in as it is revealed
     const scene = document.querySelector(".hero-toon .toon-scene");
@@ -239,6 +314,6 @@
 
   function finish() {
     spin.kill(); gsap.killTweensOf(motes);
-    ov.remove(); rim.remove();
+    ov.remove(); rim.remove(); flash.remove();
   }
 })();
