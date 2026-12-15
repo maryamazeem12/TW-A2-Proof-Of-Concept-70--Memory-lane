@@ -46,7 +46,8 @@
   ov.setAttribute("aria-modal", "true");
   ov.setAttribute("aria-label", "Welcome to Memory Lane. Spin the record back to 1950 to enter.");
   const caption = "SIDE A — NOW PLAYING";
-  let dust = "", rings = "", notes = "";
+  let dust = "", rings = "", notes = "", bars = "";
+  for (let i = 0; i < 56; i++) bars += '<i style="--a:' + (i * 360 / 56).toFixed(2) + 'deg"><b></b></i>'; // a ring of equalizer bars around the record
   for (let i = 0; i < 26; i++) dust += '<i class="hl-mote" style="left:' + rand(8, 92).toFixed(1) + "%;top:" + rand(8, 92).toFixed(1) + "%;--s:" + rand(1.5, 4).toFixed(1) + 'px"></i>';
   for (let i = 0; i < 4; i++) rings += '<span class="hl-ring"></span>';
   for (let i = 0; i < 10; i++) notes += '<span class="hl-note">' + (i % 3 ? NOTE : NOTE1) + "</span>";
@@ -54,6 +55,7 @@
     '<div class="hl-glow" aria-hidden="true"></div>' +
     '<div class="hl-ghosts" aria-hidden="true">' + GHOSTS.map((g) => '<img src="images/' + g + '" alt="" decoding="async">').join("") + "</div>" +
     '<div class="hl-age" aria-hidden="true"></div>' +
+    '<div class="hl-beam" aria-hidden="true"></div>' +
     '<div class="hl-dust" aria-hidden="true">' + dust + "</div>" +
     '<div class="hl-warp" aria-hidden="true"></div>' +
     '<div class="hl-decades" aria-hidden="true">' + ["1990s", "1980s", "1970s", "1960s", "1950s"].map((d) => '<b class="hl-decade">' + d + "</b>").join("") + "</div>" +
@@ -61,6 +63,8 @@
       '<figure class="hl-photo"><img src="images/' + m[0] + '" alt="" decoding="async"><figcaption>' + m[1] + "</figcaption></figure>").join("") + "</div>" +
     '<div class="hl-stage">' +
       '<div class="hl-when" aria-hidden="true"><span class="hl-when-yr">' + FROM + '</span><small>spin back to ' + TO + "</small></div>" +
+      '<div class="hl-title" aria-hidden="true"><b>' + "Memory Lane".split("").map((c) => "<span>" + (c === " " ? "&nbsp;" : c) + "</span>").join("") + "</b><small>a record of us &middot; side a</small></div>" +
+      '<div class="hl-eq" aria-hidden="true">' + bars + "</div>" +
       '<div aria-hidden="true">' + rings + "</div>" +
       '<svg class="hl-prog" viewBox="0 0 100 100" aria-hidden="true"><circle class="hl-prog-track" cx="50" cy="50" r="48"/><circle class="hl-prog-fill" cx="50" cy="50" r="48" pathLength="100"/></svg>' +
       '<div class="hl-disc" aria-hidden="true"><div class="hl-label"><b class="hl-name">Memory Lane</b><small>33⅓ · SIDE A</small></div></div>' +
@@ -104,6 +108,7 @@
   const warp = q(".hl-warp"), tunnel = q(".hl-tunnel"), photos = qa(".hl-photo"), decades = qa(".hl-decade");
   const when = q(".hl-when"), whenYr = q(".hl-when-yr"), prog = q(".hl-prog"), progFill = q(".hl-prog-fill");
   const ghosts = qa(".hl-ghosts img"), age = q(".hl-age"), guidePath = q(".hl-guide-path");
+  const beam = q(".hl-beam"), barEls = qa(".hl-eq b"), title = q(".hl-title"), titleChars = qa(".hl-title b span"), titleSub = q(".hl-title small");
 
   /* ---------- vinyl crackle + the soft thump of the needle landing (made in the browser, no sound file) ---------- */
   // Adapted from: "AudioBuffer - Web APIs | MDN" — https://developer.mozilla.org/en-US/docs/Web/API/AudioBuffer (filling a buffer with noise samples)
@@ -206,12 +211,26 @@
     .to(stage, { x: 0, rotation: 0, scale: 1, duration: 1.9, ease: "back.out(1.15)" }, 0.5)
     .to(stage, { keyframes: [{ y: -14, duration: 0.18, ease: "power2.out" }, { y: 0, duration: 0.5, ease: "bounce.out" }] }, 2.15)
     .to(spin, { timeScale: 1.4, duration: 1.2, ease: "power2.in" }, 0.6)
-    .to(name, { opacity: 1, scale: 1, duration: 0.55, ease: "back.out(2)" }, 2.2)
-    .to(spin, { timeScale: 0.45, duration: 0.9, ease: "power2.out" }, 2.2)   // slows to an idle turn while it waits
-    .to(arm, { opacity: 1, rotation: PARKED, duration: 0.7, ease: "back.out(1.6)" }, 2.5)
-    .fromTo(when, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6 }, 2.7)
-    .to(prog, { opacity: 1, duration: 0.6 }, 2.8)
-    .to(quietBtn, { opacity: 1, duration: 0.5 }, 3);
+    // Act 2: a spotlight snaps on, an equalizer ring blooms round the record and dances to a beat,
+    // and "Memory Lane" writes itself in gold above it, then drops down onto the record label
+    .fromTo(beam, { opacity: 0, scaleY: 0.2 }, { keyframes: [{ opacity: 0.9, scaleY: 1, duration: 0.12 }, { opacity: 0.2, duration: 0.07 }, { opacity: 1, duration: 0.1 }], ease: "none" }, 2.3)
+    .fromTo(barEls, { scaleY: 0 }, { scaleY: () => rand(0.35, 1), duration: 0.45, ease: "back.out(2.5)", stagger: { each: 0.012, from: "start" } }, 2.45)
+    .to(barEls, { scaleY: () => rand(0.12, 1), duration: 0.16, ease: "sine.inOut", repeat: 11, repeatRefresh: true, stagger: { each: 0.004, from: "random" } }, 3.15)
+    .to(stage, { scale: 1.035, duration: 0.16, ease: "power1.out", yoyo: true, repeat: 7 }, 3.15)   // the record "thumps" on the beat
+    .fromTo(titleChars, { opacity: 0, y: -40, rotation: () => rand(-25, 25), scale: 1.6 },
+      { opacity: 1, y: 0, rotation: 0, scale: 1, duration: 0.6, ease: "back.out(2.2)", stagger: 0.07 }, 2.6)
+    .fromTo(titleSub, { opacity: 0, letterSpacing: "0.9em" }, { opacity: 1, letterSpacing: "0.34em", duration: 0.8, ease: "power2.out" }, 3.4)
+    .to(titleChars, { color: "#fffaf0", scale: 1.12, duration: 0.14, ease: "power1.out", yoyo: true, repeat: 1, stagger: 0.05 }, 3.6)   // a shimmer runs along the letters
+    .to(barEls, { scaleY: 0, duration: 0.4, ease: "power2.in", stagger: { each: 0.006, from: "end" } }, 5.1)
+    .to(beam, { opacity: 0.35, duration: 0.8 }, 5.1)
+    .to(title, { y: () => stage.offsetWidth * 0.55, scale: 0.18, opacity: 0, duration: 0.6, ease: "power3.in" }, 5.0)   // the title falls onto the label...
+    .to(name, { opacity: 1, scale: 1, duration: 0.55, ease: "back.out(2)" }, 5.55)                                  // ...and becomes it
+    .fromTo(pulse, { opacity: 1, scale: 1 }, { opacity: 0, scale: 1.5, duration: 0.8, ease: "power2.out" }, 5.55)
+    .to(spin, { timeScale: 0.45, duration: 0.9, ease: "power2.out" }, 5.4)   // slows to an idle turn while it waits
+    .to(arm, { opacity: 1, rotation: PARKED, duration: 0.7, ease: "back.out(1.6)" }, 5.7)
+    .fromTo(when, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6 }, 5.9)
+    .to(prog, { opacity: 1, duration: 0.6 }, 6)
+    .to(quietBtn, { opacity: 1, duration: 0.5 }, 6.2);
 
   // the waiting moment: the arrow under the record flows anticlockwise, the record gives a little backwards wiggle
   let waiting = false, hintLoop = null, flowLoop = null;
@@ -355,7 +374,7 @@
     // force3D:false keeps everything as flat 2D drawing, so the browser redraws it crisp at every size (no blurry stretched bitmap)
     gsap.set(stage, { rotationX: 0, rotationY: 0, transformPerspective: 0 });
     const tl = gsap.timeline({ defaults: { ease: "power3.out", force3D: false }, onComplete: finish });
-    tl.to([cta, guide, quietBtn, q(".hl-dust")], { opacity: 0, duration: 0.3 }, 0)
+    tl.to([cta, guide, quietBtn, q(".hl-dust"), beam, title], { opacity: 0, duration: 0.3 }, 0)
       .to(stage, { rotation: 0, duration: 0.3 }, 0)
       .to(arm, { rotation: ON_RECORD, duration: quick ? 0.3 : 0.45, ease: "power2.inOut" }, 0)
       .to(spin, { timeScale: 1.2, duration: 0.5 }, 0);
