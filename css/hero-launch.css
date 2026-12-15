@@ -125,19 +125,40 @@
 .hl-guide { position: absolute; inset: -9%; width: 118%; height: 118%; overflow: visible; pointer-events: none; z-index: 2; }
 
 .hl-cta { position: absolute; left: 50%; top: calc(109% + 12px); translate: -50% 0; display: grid; justify-items: center; gap: 7px; white-space: nowrap; z-index: 4; }
-.hl-drop {
-  display: inline-flex; align-items: center; gap: 10px; padding: 10px 20px 10px 16px; border-radius: 999px; cursor: pointer;
-  font: 700 13.5px/1 "Manrope", sans-serif; letter-spacing: .06em; color: #2a1810;
-  background: linear-gradient(180deg, #f6dca2, #e3b86b 55%, #c9963f); border: 0;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 236, 200, .5) inset, 0 0 26px rgba(227, 184, 107, .35);
-  transition: transform .2s ease, box-shadow .2s ease;
+/* the button is a vintage ticket: cream paper, notched sides, a dashed tear line and a stub with a tiny spinning record */
+.hl-drop { padding: 0; border: 0; background: none; cursor: pointer; color: #7B1E24; filter: drop-shadow(0 10px 22px rgba(0, 0, 0, .5)) drop-shadow(0 0 18px rgba(240, 205, 140, .22)); transition: transform .35s cubic-bezier(.3, 1.6, .5, 1), filter .3s ease; }
+.hl-drop:hover { transform: translateY(-3px) rotate(-1.5deg); filter: drop-shadow(0 16px 26px rgba(0, 0, 0, .55)) drop-shadow(0 0 26px rgba(240, 205, 140, .45)); }
+.hl-drop:active { transform: translateY(0) scale(.97); }
+.hl-drop:focus-visible { outline: 2px dashed #f0cd8c; outline-offset: 6px; border-radius: 6px; }
+.hl-ticket {
+  position: relative; display: flex; align-items: stretch; overflow: hidden; border-radius: 5px;
+  background: radial-gradient(120% 140% at 30% 0%, #fff6df, #f4dca6 55%, #e6c27c);
+  box-shadow: inset 0 0 0 3px #f6e7c4, inset 0 0 0 4px rgba(123, 30, 36, .55), inset 0 0 0 6px #f6e7c4, inset 0 0 0 6.6px rgba(123, 30, 36, .3);
+  /* the round notches on each side, like a real ticket */
+  -webkit-mask: radial-gradient(circle 7px at 0 50%, #0000 96%, #000) left / 51% 100% no-repeat, radial-gradient(circle 7px at 100% 50%, #0000 96%, #000) right / 51% 100% no-repeat;
+          mask: radial-gradient(circle 7px at 0 50%, #0000 96%, #000) left / 51% 100% no-repeat, radial-gradient(circle 7px at 100% 50%, #0000 96%, #000) right / 51% 100% no-repeat;
 }
-.hl-drop:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(0, 0, 0, .5), 0 0 0 1px rgba(255, 236, 200, .6) inset, 0 0 36px rgba(227, 184, 107, .55); }
-.hl-drop:focus-visible { outline: 3px solid #f6dca2; outline-offset: 4px; }
-.hl-drop-dot { width: 10px; height: 10px; border-radius: 50%; background: #7B1E24; box-shadow: 0 0 0 3px rgba(123, 30, 36, .25); animation: hl-blink 1.4s ease-in-out infinite; }
-@keyframes hl-blink { 50% { box-shadow: 0 0 0 7px rgba(123, 30, 36, 0); } }
-.hl-tip { margin: 0; font-family: "Instrument Serif", serif; font-style: italic; font-size: 15px; color: rgba(239, 226, 198, .75); }
+.hl-ticket-stub { flex: none; display: grid; place-items: center; padding: 0 12px 0 16px; border-right: 1.5px dashed rgba(123, 30, 36, .45); }
+.hl-mini-disc { flex: none; width: 28px; height: 28px; animation: hl-turn 2.4s linear infinite; }
+.hl-drop:hover .hl-mini-disc { animation-duration: .6s; animation-direction: reverse; } /* hover: it rewinds */
+@keyframes hl-turn { to { rotate: 360deg; } }
+.hl-ticket-body { display: grid; gap: 3px; padding: 9px 20px 9px 14px; text-align: left; }
+.hl-ticket-body small { font-family: "Special Elite", monospace; font-size: 9.5px; letter-spacing: .32em; text-transform: uppercase; color: rgba(123, 30, 36, .7); }
+.hl-ticket-main { font: 700 12.5px/1 "Manrope", sans-serif; letter-spacing: .1em; text-transform: uppercase; display: flex; align-items: baseline; gap: 7px; }
+.hl-ticket-main b { font-family: "Oswald", sans-serif; font-size: 21px; letter-spacing: .04em; color: #7B1E24; }
+/* a soft shine that glides across the paper every few seconds */
+.hl-ticket-sheen { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .65) 50%, transparent 65%); translate: -120% 0; animation: hl-sheen 4.2s ease-in-out 1s infinite; }
+@keyframes hl-sheen { 0%, 60% { translate: -120% 0; } 85%, 100% { translate: 120% 0; } }
 
+/* the hint: handwriting with a drawn arrow, "backwards" underlined by a squiggle that draws itself */
+.hl-tip { margin: 0; display: flex; align-items: flex-end; gap: 6px; font-family: "Caveat", "Instrument Serif", cursive; font-size: 21px; line-height: 1; color: rgba(239, 226, 198, .85); rotate: -2deg; }
+.hl-tip em { position: relative; font-style: normal; color: #f0cd8c; }
+.hl-tip em svg { position: absolute; left: 0; right: 0; bottom: -7px; width: 100%; height: 8px; overflow: visible; }
+.hl-tip em path, .hl-tip-arrow path { fill: none; stroke: #f0cd8c; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.hl-tip em path { stroke-width: 2.4; stroke-dasharray: 120; stroke-dashoffset: 120; animation: hl-draw 1.1s ease-out .5s forwards; vector-effect: non-scaling-stroke; }
+.hl-tip-arrow { flex: none; width: 26px; height: 26px; margin-bottom: 6px; opacity: .85; animation: hl-bob 1.8s ease-in-out infinite; }
+@keyframes hl-draw { to { stroke-dashoffset: 0; } }
+@keyframes hl-bob { 50% { translate: -2px -4px; } }
 .hl-quiet {
   position: absolute; right: 22px; bottom: 20px; padding: 8px 4px; background: none; border: 0; cursor: pointer;
   font: 600 12px/1 "Manrope", sans-serif; letter-spacing: .14em; text-transform: uppercase;

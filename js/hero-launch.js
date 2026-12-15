@@ -82,8 +82,17 @@
       "</svg>" +
       '<p class="hl-caption" aria-hidden="true">' + caption.split("").map((c) => "<span>" + (c === " " ? "&nbsp;" : c) + "</span>").join("") + "</p>" +
       '<div class="hl-cta">' +
-        '<p class="hl-tip">Grab the record and spin it backwards</p>' +
-        '<button type="button" class="hl-drop"><span class="hl-drop-dot" aria-hidden="true"></span>or take me back to ' + TO + "</button>" +
+        // a hand-written note with a little drawn arrow curling up to the record
+        '<p class="hl-tip"><svg class="hl-tip-arrow" viewBox="0 0 40 40" aria-hidden="true"><path d="M33 34 C 14 33, 8 22, 11 7" /><path d="M5 12 L11 6 L16 12" /></svg>' +
+          '<span>grab the record &amp; spin it <em>backwards<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 Q 14 1, 26 5 T 50 5 T 74 5 T 98 4" /></svg></em></span></p>' +
+        // ...or a vintage ticket: tear-off stub with a tiny spinning record, "admit one", and the year
+        '<button type="button" class="hl-drop" aria-label="Or take me back to ' + TO + '">' +
+          '<span class="hl-ticket" aria-hidden="true">' +
+            '<span class="hl-ticket-stub"><svg class="hl-mini-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#1d1210"/><circle cx="12" cy="12" r="8" fill="none" stroke="#3a2a24" stroke-width=".6"/><circle cx="12" cy="12" r="6" fill="none" stroke="#3a2a24" stroke-width=".6"/><circle cx="12" cy="12" r="4" fill="#7B1E24"/><path d="M12 8.6 A3.4 3.4 0 0 1 15.4 12" fill="none" stroke="#f0cd8c" stroke-width=".9" stroke-linecap="round"/><circle cx="12" cy="12" r="1" fill="#f6e7c4"/></svg></span>' +
+            '<span class="hl-ticket-body"><small>Admit one &middot; Side A</small><span class="hl-ticket-main">or take me back to <b>' + TO + "</b></span></span>" +
+            '<span class="hl-ticket-sheen"></span>' +
+          "</span>" +
+        "</button>" +
       "</div>" +
     "</div>" +
     '<button type="button" class="hl-quiet">Enter quietly</button>';
