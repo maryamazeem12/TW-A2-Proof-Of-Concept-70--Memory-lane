@@ -101,6 +101,7 @@
   }
 
   function build() {
+    // Adapted from: "ScrollTrigger - GSAP Docs" — https://gsap.com/docs/v3/Plugins/ScrollTrigger/ (plugin setup and ScrollTrigger.create())
     gsap.registerPlugin(...[window.ScrollTrigger, window.SplitText].filter(Boolean));
     const canSplit = !!window.SplitText;
     const small = isSmall();
@@ -121,6 +122,7 @@
         }
         return false;
       };
+      // Adapted from: "GitHub - darkroomengineering/lenis: Smooth scroll as it should be" — https://github.com/darkroomengineering/lenis (Lenis smooth scroll synced with ScrollTrigger)
       const lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9, smoothWheel: true, anchors: true, prevent: scrollable });
       lenis.on("scroll", ScrollTrigger.update);
       gsap.ticker.add((t) => lenis.raf(t * 1000));
@@ -148,6 +150,7 @@
       const walk = $(".walk", title), neon = $("em.neon", title);
       if (walk) {
         walk.removeAttribute("data-reveal"); // GSAP takes over this line's entrance
+        // Adapted from: "SplitText - GSAP Docs" — https://gsap.com/docs/v3/Plugins/SplitText/ (splitting headings into chars/words)
         const s = new SplitText(walk, { type: "chars", mask: "chars" });
         // Each letter rises from behind its mask while it decodes from random characters
         const slots = s.chars.map((c) => c.offsetWidth); // fixed slot widths so the layout doesn't jitter

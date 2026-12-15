@@ -101,6 +101,7 @@
     const read = text.split(" ").length * 420 + 1400;
     const done = () => { if (mine === run) { wrap.classList.remove("hs-talking"); timers.push(setTimeout(hangUp, 1800)); } };
     if (voice && window.SpeechSynthesisUtterance) {
+      // Adapted from: "Using the Web Speech API - Web APIs | MDN" — https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API/Using_the_Web_Speech_API (read-aloud with speechSynthesis)
       const line = new SpeechSynthesisUtterance(text);
       line.rate = .85;
       line.volume = Math.min(1, ML.settings().softVolume / 100);

@@ -8,6 +8,7 @@
 (() => {
   "use strict";
 
+  // Adapted from: "Using the Web Audio API - Web APIs | MDN" — https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Using_Web_Audio_API (oscillator + gain tones)
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return;
 

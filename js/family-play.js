@@ -19,6 +19,7 @@
   document.body.appendChild(bar);
   const toggle = bar.querySelector(".pp-toggle"), title = bar.querySelector("b"), sub = bar.querySelector("small");
 
+  // Adapted from: "API.radio-browser.info docs" — https://api.radio-browser.info/ (station search endpoint and server mirrors)
   const MIRRORS = ["https://de1.api.radio-browser.info", "https://nl1.api.radio-browser.info", "https://at1.api.radio-browser.info"];
   const found = new Map(); // decade → stations
   function stations(decade) {

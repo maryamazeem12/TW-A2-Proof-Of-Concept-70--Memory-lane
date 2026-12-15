@@ -32,6 +32,7 @@ function pill(id, text, cls) {
    Free, open directory — no API key. Several mirror servers,
    so if one fails we try the next.
    ========================================================= */
+// Adapted from: "API.radio-browser.info docs" — https://api.radio-browser.info/ (station search endpoint and server mirrors)
 const MIRRORS = ["https://de1.api.radio-browser.info", "https://nl1.api.radio-browser.info", "https://at1.api.radio-browser.info"];
 
 async function fetchStations({ decade, genre, query }) {
@@ -140,6 +141,7 @@ const decks = new Map();    // url → a station that is loading or ready
 
 function setupWebAudio() {
   if (ctx) return true;
+  // Adapted from: "Visualizations with Web Audio API - Web APIs | MDN" — https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Visualizations_with_Web_Audio_API (AnalyserNode for the live level meter)
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return false;                                   // Detect
   ctx = new AC();                                          // Set up

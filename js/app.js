@@ -9,6 +9,7 @@ const ML = (() => {
   /* ---------- Web Storage (localStorage) ---------- */
   // Detect: localStorage can be blocked (private mode, browser settings)
   const storageOK = (() => {
+    // Adapted from: "Using the Web Storage API - Web APIs | MDN" — https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API/Using_the_Web_Storage_API (storage check + saving settings)
     try { localStorage.setItem("__ml", "1"); localStorage.removeItem("__ml"); return true; }
     catch (e) { return false; }
   })();
@@ -64,10 +65,12 @@ const ML = (() => {
   /* ---------- View Transition API helper ---------- */
   function transition(update) {
     // Detect support + respect the "Gentle fades" setting
+    // Adapted from: "View Transition API - Web APIs | MDN" — https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API (page/theme change wrapped in a view transition)
     if (!document.startViewTransition || !settings().transitions) { update(); return; }
     document.startViewTransition(update);
   }
 
+  // Adapted from: "Screen Wake Lock API - Web APIs | MDN" — https://developer.mozilla.org/en-US/docs/Web/API/Screen_Wake_Lock_API (requesting and re-acquiring the screen wake lock)
   /* ---------- Screen Wake Lock API (main MDN API) ---------- */
   const wake = {
     supported: "wakeLock" in navigator,           // Step 1: Detect
@@ -144,6 +147,7 @@ const ML = (() => {
   function reveal(scope = document) {
     const items = scope.querySelectorAll("[data-reveal]:not(.is-in), .split:not(.is-in)");
     if (!("IntersectionObserver" in window)) { items.forEach(el => el.classList.add("is-in")); return; }
+    // Adapted from: "Intersection Observer API - Web APIs | MDN" — https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API (scroll reveal)
     observer = observer || new IntersectionObserver((entries) => {
       entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("is-in"); observer.unobserve(e.target); } });
     }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });

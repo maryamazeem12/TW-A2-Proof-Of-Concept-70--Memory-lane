@@ -25,6 +25,7 @@
   // runs after app.js and motion.js have set the page up
   document.addEventListener("DOMContentLoaded", () => {
     if (calm() || !window.gsap || !window.ScrollTrigger) { root.classList.remove("am-pre"); return; }
+    // Adapted from: "ScrollTrigger - GSAP Docs" — https://gsap.com/docs/v3/Plugins/ScrollTrigger/ (plugin setup and ScrollTrigger.create())
     gsap.registerPlugin(ScrollTrigger);
     root.classList.add("am-on");
     if (desktop) root.classList.add("am-desktop");
@@ -56,6 +57,7 @@
 
   function smoothScroll() {
     if (!window.Lenis || !desktop) return;
+    // Adapted from: "GitHub - darkroomengineering/lenis: Smooth scroll as it should be" — https://github.com/darkroomengineering/lenis (Lenis smooth scroll synced with ScrollTrigger)
     const lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9, smoothWheel: true, anchors: true });
     lenis.on("scroll", ScrollTrigger.update);
     gsap.ticker.add((t) => lenis.raf(t * 1000));

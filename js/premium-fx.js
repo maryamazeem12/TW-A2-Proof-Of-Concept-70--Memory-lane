@@ -192,6 +192,7 @@
       uZoom: { value: 1 }, uOffY: { value: 0 }, uTime: { value: 0 }, uReveal: { value: opts.reveal ?? 1 },
       uVel: { value: 0 }, uHover: { value: 0 }, uSplit: { value: opts.split ?? 0.004 }, uMouse: { value: new THREE.Vector2(0.5, 0.5) }
     };
+    // Adapted from: "ShaderMaterial - three.js docs" — https://threejs.org/docs/#api/en/materials/ShaderMaterial (full-screen shader on the hero video/images)
     const mat = new THREE.ShaderMaterial({ uniforms: u, vertexShader: VERT, fragmentShader: FRAG, blending: THREE.NoBlending, depthTest: false, depthWrite: false });
     const scene = new THREE.Scene(), cam = new THREE.Camera();
     scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat));

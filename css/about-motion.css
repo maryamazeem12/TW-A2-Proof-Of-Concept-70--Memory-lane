@@ -6,6 +6,7 @@
 html.am-pre body::after {
   content: ""; position: fixed; inset: 0; z-index: 10000; pointer-events: none;
   background:
+    /* Adapted from: "Grainy Gradients | CSS-Tricks" — https://css-tricks.com/grainy-gradients/ (SVG feTurbulence noise used as film grain) */
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E"),
     radial-gradient(circle at 50% 45%, #6B4423, #2A1810 55%, #120A06);
   animation: am-projector 1.6s ease-in-out forwards;

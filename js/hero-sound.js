@@ -49,6 +49,7 @@
     if (caption) { caption.textContent = text; caption.classList.remove("show"); void caption.offsetWidth; caption.classList.add("show"); }
     if (!speechOK || !on) return;
     speechSynthesis.cancel();
+    // Adapted from: "Using the Web Speech API - Web APIs | MDN" — https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API/Using_the_Web_Speech_API (read-aloud with speechSynthesis)
     const u = new SpeechSynthesisUtterance(text);
     if (voice) u.voice = voice;
     u.lang = voice ? voice.lang : "en-GB";
