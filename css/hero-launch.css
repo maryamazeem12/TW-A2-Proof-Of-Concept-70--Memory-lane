@@ -37,7 +37,7 @@
 }
 .hl-note svg { width: 100%; height: 100%; display: block; }
 
-.hl-stage { position: relative; width: min(58vmin, 440px); aspect-ratio: 1; } /* no will-change: the browser must redraw it sharp as it grows in the tunnel */
+.hl-stage { position: relative; width: max(150px, min(52vmin, 420px, calc(100vh - 360px))); aspect-ratio: 1; margin-bottom: 36px; } /* leaves room for the year above and the button below on short screens */ /* no will-change: the browser must redraw it sharp as it grows in the tunnel */
 
 /* the disc: grooves + the label spin together */
 .hl-disc {
@@ -124,10 +124,10 @@
 /* dotted path showing where to swing the arm (same box as the arm) */
 .hl-guide { position: absolute; inset: -9%; width: 118%; height: 118%; overflow: visible; pointer-events: none; z-index: 2; }
 
-.hl-cta { position: absolute; left: 50%; top: calc(109% + 22px); translate: -50% 0; display: grid; justify-items: center; gap: 10px; white-space: nowrap; z-index: 4; }
+.hl-cta { position: absolute; left: 50%; top: calc(109% + 12px); translate: -50% 0; display: grid; justify-items: center; gap: 7px; white-space: nowrap; z-index: 4; }
 .hl-drop {
-  display: inline-flex; align-items: center; gap: 10px; padding: 13px 26px 13px 20px; border-radius: 999px; cursor: pointer;
-  font: 700 15px/1 "Manrope", sans-serif; letter-spacing: .06em; color: #2a1810;
+  display: inline-flex; align-items: center; gap: 10px; padding: 10px 20px 10px 16px; border-radius: 999px; cursor: pointer;
+  font: 700 13.5px/1 "Manrope", sans-serif; letter-spacing: .06em; color: #2a1810;
   background: linear-gradient(180deg, #f6dca2, #e3b86b 55%, #c9963f); border: 0;
   box-shadow: 0 10px 28px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 236, 200, .5) inset, 0 0 26px rgba(227, 184, 107, .35);
   transition: transform .2s ease, box-shadow .2s ease;
@@ -136,7 +136,7 @@
 .hl-drop:focus-visible { outline: 3px solid #f6dca2; outline-offset: 4px; }
 .hl-drop-dot { width: 10px; height: 10px; border-radius: 50%; background: #7B1E24; box-shadow: 0 0 0 3px rgba(123, 30, 36, .25); animation: hl-blink 1.4s ease-in-out infinite; }
 @keyframes hl-blink { 50% { box-shadow: 0 0 0 7px rgba(123, 30, 36, 0); } }
-.hl-tip { margin: 0; font-family: "Instrument Serif", serif; font-style: italic; font-size: 17px; color: rgba(239, 226, 198, .75); }
+.hl-tip { margin: 0; font-family: "Instrument Serif", serif; font-style: italic; font-size: 15px; color: rgba(239, 226, 198, .75); }
 
 .hl-quiet {
   position: absolute; right: 22px; bottom: 20px; padding: 8px 4px; background: none; border: 0; cursor: pointer;
@@ -149,8 +149,8 @@
 
 /* ---------- travelling back in time ---------- */
 /* the year above the record, counting down as you spin */
-.hl-when { position: absolute; left: 50%; bottom: calc(100% + 22px); translate: -50% 0; display: grid; justify-items: center; gap: 4px; white-space: nowrap; pointer-events: none; }
-.hl-when-yr { font-family: "Oswald", sans-serif; font-weight: 700; font-size: clamp(38px, 8vmin, 72px); line-height: 1; letter-spacing: .04em; color: #f0cd8c; font-variant-numeric: tabular-nums; display: inline-block; }
+.hl-when { position: absolute; left: 50%; bottom: calc(100% + 14px); translate: -50% 0; display: grid; justify-items: center; gap: 4px; white-space: nowrap; pointer-events: none; }
+.hl-when-yr { font-family: "Oswald", sans-serif; font-weight: 700; font-size: clamp(32px, 6.5vmin, 60px); line-height: 1; letter-spacing: .04em; color: #f0cd8c; font-variant-numeric: tabular-nums; display: inline-block; }
 .hl-when small { font-family: "Special Elite", monospace; font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: rgba(239, 226, 198, .7); }
 /* the gold ring that fills as you get closer to 1950 */
 .hl-prog { position: absolute; inset: -3.5%; width: 107%; height: 107%; rotate: -90deg; scale: 1 -1; pointer-events: none; overflow: visible; }
