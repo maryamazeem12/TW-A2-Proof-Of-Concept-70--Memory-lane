@@ -317,13 +317,7 @@ html.no-motion [data-reveal], html.no-motion .split .w > span { opacity: 1 !impo
 .orbit .ring span { position: absolute; width: 64px; height: 64px; border-radius: 50%; background-size: cover; background-position: center; border: 3px solid var(--gold-light); animation: counter-orbit 30s linear infinite; }
 .orbit .ring span:nth-child(1) { right: -20px; top: 40px; } .orbit .ring span:nth-child(2) { left: 30px; bottom: -14px; }
 .orbit img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 6px solid var(--gold-light); }
-<<<<<<< Updated upstream
 section.who { background: var(--cream); }
-=======
-.who { background: var(--cream); }
-.who .eyebrow { position: relative; top: -20px; }
-.who h2 { transform: translateY(-20px); }
->>>>>>> Stashed changes
 .who-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; margin-top: 46px; text-align: left; }
 .who-grid figure { margin: 0; } .who-grid figure:nth-child(2) { margin-top: -40px; }
 .who-grid .pic { position: relative; }
@@ -441,7 +435,7 @@ section.who { background: var(--cream); }
 .finder .eyebrow { color: var(--gold-light); }
 .finder-head { display: flex; justify-content: space-between; gap: 30px; flex-wrap: wrap; }
 .finder h2 { color: var(--white); font-size: clamp(2.2rem, 4.5vw, 3.4rem); margin: 0; }
-.finder h2 input { width: 4.3ch; min-width: 4.3ch; line-height: 1.05; vertical-align: baseline; border: 0; border-bottom: 2px solid var(--gold-light); background: none; color: var(--gold-light); font-family: var(--f-accent); font-style: italic; font-size: 1.12em; text-align: center; -moz-appearance: textfield; }
+.finder h2 input { width: 3.3ch; border: 0; border-bottom: 2px solid var(--gold-light); background: none; color: var(--gold-light); font-family: var(--f-accent); font-style: italic; font-size: 1.12em; text-align: center; -moz-appearance: textfield; }
 .finder h2 input::-webkit-inner-spin-button { display: none; }
 .finder h3 { color: var(--white); font-size: 1.6rem; margin: 10px 0 18px; } .finder h3 em { color: var(--gold-light); }
 .finder .script { color: var(--gold-light); font-size: 1.3rem; rotate: -4deg; max-width: 240px; text-align: right; }
@@ -891,7 +885,6 @@ h2 { font-size: clamp(1.8rem, 3.3vw, 2.7rem); }
 .site-header .btn { min-height: 38px; padding: 7px 16px; font-size: .8rem; }
 .diary-filters { top: auto; }
 
-<<<<<<< Updated upstream
 /* "Made for the whole family": smaller photos */
 .who-grid { gap: 44px; max-width: 920px; margin-inline: auto; }
 .who-grid .pic img { aspect-ratio: 4 / 5; }
@@ -1380,171 +1373,3 @@ html.no-motion .neon-title em.neon, html.no-motion .neon-tube, html.no-motion .n
 @keyframes staff-nt { to { transform: translateX(100vw); } }
 @media (max-width: 900px) { .staff-bg .clef { font-size: 6rem; } .staff-bg .nt { font-size: 1.6rem; } }
 @media (max-width: 600px) { .staff-bg { opacity: .55; } }
-=======
-/* ---------- Tablet and phone layouts ---------- */
-@media (max-width: 900px) {
-  .container { width: calc(100% - 40px); }
-  .site-header .container {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 8px 12px;
-    padding-block: 8px;
-  }
-  .brand { grid-column: 1; grid-row: 1; min-width: 0; }
-  .main-nav { grid-column: 1 / -1; grid-row: 2; width: 100%; }
-  .main-nav ul { justify-content: center; flex-wrap: wrap; gap: 2px 6px; border-radius: 16px; }
-  .main-nav a { padding-inline: 10px; }
-  .header-actions { grid-column: 2; grid-row: 1; gap: 8px; }
-  .hero .container { gap: 34px; }
-  .film-frames figure { width: min(220px, 30vw); }
-  .steps { gap: 18px; }
-  .slices { flex-wrap: wrap; gap: 8px; }
-  .slice { width: 28px; height: 170px; }
-  .slices .polaroid { width: min(220px, 70vw); margin-inline: 6px; }
-  .cta-vinyl { width: 360px; height: 360px; right: -170px; opacity: .5; }
-  .gazette { padding: 18px 22px 24px; }
-  .crate-sleeves { flex-wrap: wrap; justify-content: center; gap: 8px; }
-  .crate-item { width: clamp(110px, 22vw, 150px); margin-bottom: 0; }
-  .crate-box { margin-top: 20px; }
-  .scrapbook > * { padding: 24px; }
-  .preview .polaroid { width: min(215px, 100%); }
-  .dial-layout > div:first-child { display: none; }
-  .dial-layout > .dial { justify-self: center; }
-  .side-notes { text-align: center; }
-}
-
-@media (max-width: 640px) {
-  .container { width: calc(100% - 32px); }
-  .section { padding: 50px 0; }
-  .site-header .container { gap: 6px 8px; }
-  .brand { gap: 7px; }
-  .brand-mark { width: 30px; height: 30px; }
-  .brand-name { font-size: 1.45rem; }
-  .header-actions { gap: 6px; }
-  .gear-btn { width: 34px; height: 34px; }
-  .site-header .btn { min-height: 34px; padding: 5px 9px; font-size: .72rem; white-space: nowrap; }
-  .main-nav ul { border-radius: 14px; padding: 3px; gap: 2px; }
-  .main-nav a { padding: 6px 8px; font-size: .95rem; }
-
-  h1 { font-size: clamp(2rem, 8vw, 2.8rem); }
-  h2 { font-size: clamp(1.7rem, 7vw, 2.35rem); }
-  .hero { padding: 46px 0 56px; }
-  .hero .container { gap: 28px; }
-  .ghost-decade { font-size: 7rem; bottom: -34px; }
-  .edge-text, .start-here { display: none; }
-  .arch-card { border-radius: 90px 90px 20px 20px; padding: 34px 22px 26px; }
-  .arch-card:nth-child(n) { margin-top: 0; }
-  .sleeves, .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
-  .sleeves { margin-top: 34px; }
-  .sleeves .sleeve:last-child { grid-column: 1 / -1; width: min(58%, 180px); justify-self: center; }
-  .shelf { padding-inline: 6px; margin-top: 38px; }
-  .sleeve .cover { padding: 10px; }
-  .sleeve .cover b { font-size: 2.5rem; }
-  .cta-band { padding: 72px 0; }
-  .cta-vinyl { display: none; }
-
-  .head-split { align-items: flex-start; }
-  .head-split .note, .gallery .head-split .note { text-align: left; }
-  .gallery { padding-top: 42px; }
-  .frames { gap: 24px; }
-  .frame-btn { padding-top: 48px; }
-  .frame-btn .pic { width: min(180px, 58vw); }
-  .frame-btn.pill .pic { width: min(168px, 54vw); }
-  .frame-btn.add .pic { width: min(140px, 46vw); }
-  .library-card { padding: 18px 18px 30px; }
-  .library-card header { flex-wrap: wrap; gap: 4px 12px; letter-spacing: .14em; }
-  .card-row { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 9px 0; }
-  .card-row > :first-child { min-height: 20px; height: auto; border-right: 0; }
-  .card-row input { min-width: 0; }
-  .stamp { width: 120px; height: 120px; }
-  .pocket { margin-inline: -14px; }
-
-  .room { padding: 42px 0 36px; }
-  .room-grid { gap: 26px; }
-  .turntable { width: min(340px, 78vw); }
-  .presets { grid-template-columns: repeat(2, minmax(0, 1fr)); justify-items: stretch; width: 100%; }
-  .presets h4 { grid-column: 1 / -1; text-align: center; }
-  .preset { width: 100%; justify-content: center; padding-inline: 8px; }
-  .controls { gap: clamp(6px, 2.5vw, 12px); }
-  .ctrl { width: 40px; height: 40px; }
-  .ctrl.play { width: 58px; height: 58px; }
-  .volume input { width: min(150px, 38vw); }
-  .shelf-sec .script { max-width: 100%; }
-  .drawer { padding: 20px 14px 24px; border-radius: 18px; }
-  .drawer-head { align-items: flex-start; }
-  .drawer-head > div:last-child { width: 100%; }
-  .drawer-head .chips { gap: 6px; }
-  .search { max-width: 100%; }
-  .search input { min-width: 0; flex: 1; }
-  .stations { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
-  .finder-head { gap: 18px; }
-  .finder-head > div { width: 100%; min-width: 0; }
-  .finder h2 { font-size: clamp(1.8rem, 7.5vw, 2.5rem); }
-  .finder h3 { font-size: clamp(1.2rem, 5vw, 1.5rem); line-height: 1.2; }
-  .finder .script { max-width: 100%; text-align: left; }
-  .tl { height: 108px; margin-top: 34px; margin-inline: 0; }
-  .tl .ticks span b { font-size: .62rem; letter-spacing: -.04em; }
-  .tl-band { overflow: hidden; font-size: .42rem; letter-spacing: 0; padding-inline: 3px; }
-  .tl-pin img { width: 32px; height: 32px; }
-  .tl-pin span { font-size: .8rem; }
-  .crate-wrap { margin-top: 42px; }
-  .crate-sleeves { gap: 8px; }
-  .crate-item { width: min(140px, calc(50% - 4px)); }
-  .crate-add { width: min(140px, calc(50% - 4px)); margin-left: 0; }
-  .crate-box { height: 130px; }
-  .crate-box span { font-size: .55rem; letter-spacing: .14em; text-align: center; }
-
-  .diary-hero { padding-bottom: 52px; }
-  .book { border-width: 8px; rotate: 0deg; }
-  .book > div { padding: 14px; }
-  .book > div:first-child { border-right: 0; border-bottom: 1px solid rgba(58,38,24,.15); }
-  .diary-filters .container { gap: 8px; }
-  .diary-filters .search { width: 100%; margin-left: 0; }
-  .rope-row { gap: 22px 14px; }
-  .memory { width: min(200px, calc(50% - 8px)); }
-  .pin-new { width: min(180px, calc(50% - 8px)); }
-  .scrapbook { margin: 30px 0 0; border-radius: 12px; box-shadow: 0 0 0 6px var(--burgundy), var(--shadow-lg); }
-  .scrapbook::after { display: none; }
-  .scrapbook > * { min-width: 0; padding: 18px 16px; }
-  .step-label { align-items: flex-start; font-size: 1.1rem; }
-  .tabs { flex-wrap: wrap; }
-  .tabs button { flex: 1 1 4em; padding-inline: 8px; }
-  .song-field { flex-wrap: wrap; }
-  .song-field input { min-width: 0; }
-  .preview .polaroid { width: min(215px, 100%); }
-  .mood-sticker { right: 6px; top: 28px; width: 54px; height: 54px; }
-  .song-ticket { margin: 18px 0 0; max-width: 100%; }
-  .seal-row { flex-wrap: wrap; }
-  .seal-row .btn { width: 100%; }
-
-  .settings-page { padding: 30px 0 100px; min-height: calc(100vh - 64px); }
-  .dial-layout { gap: 22px; }
-  .dial { --R: 155px; }
-  .hole { transform: rotate(var(--a)) translateY(-104px) rotate(calc(-1 * var(--a))); }
-  .dial-centre { width: 120px; height: 120px; margin: -60px; padding: 8px; }
-  .dial-centre h2 { font-size: .95rem; line-height: 1.05; }
-  .dial-centre .api { font-size: .78rem; }
-  .dial-centre .support { font-size: .48rem; }
-  .dial-centre input[type="range"] { width: min(120px, 34vw); }
-  .settings-actions { gap: 16px; margin-top: 34px; }
-}
-
-@media (max-width: 380px) {
-  .container { width: calc(100% - 24px); }
-  .site-header .container { column-gap: 6px; }
-  .brand { gap: 5px; }
-  .brand-mark { width: 28px; height: 28px; }
-  .brand-name { font-size: 1.3rem; }
-  .header-actions { gap: 5px; }
-  .gear-btn { width: 32px; height: 32px; }
-  .site-header .btn { min-height: 32px; padding: 4px 7px; font-size: .66rem; }
-  .main-nav a { padding-inline: 7px; font-size: .88rem; }
-  .dial { --R: 130px; }
-  .hole { width: 56px; height: 56px; margin: -28px; transform: rotate(var(--a)) translateY(-90px) rotate(calc(-1 * var(--a))); }
-  .dial-centre { width: 100px; height: 100px; margin: -50px; padding: 6px; }
-  .dial-centre h2 { font-size: .78rem; }
-  .dial-centre .api { font-size: .62rem; }
-  .dial-centre .support { display: none; }
-  .dial-centre input[type="range"] { width: 72px; }
-}
->>>>>>> Stashed changes
