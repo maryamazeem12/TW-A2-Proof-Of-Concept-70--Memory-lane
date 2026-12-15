@@ -118,13 +118,13 @@
 .hl-arm { pointer-events: none; z-index: 3; }
 .hl-arm .hl-hit, .hl-arm .hl-grip { pointer-events: auto; cursor: grab; touch-action: none; }
 .hl-launch.is-dragging, .hl-launch.is-dragging .hl-hit, .hl-launch.is-dragging .hl-grip { cursor: grabbing; }
-.hl-launch.is-waiting .hl-disc { cursor: pointer; }
+.hl-launch.is-waiting .hl-disc { cursor: grab; touch-action: none; }
 .hl-grip { opacity: 0; }
-.hl-launch.is-waiting .hl-grip { opacity: 1; }
+.hl-hit, .hl-grip { pointer-events: none !important; } /* the arm is just for show now: you spin the record */
 /* dotted path showing where to swing the arm (same box as the arm) */
-.hl-guide { position: absolute; top: -12%; right: -26%; width: 62%; overflow: visible; pointer-events: none; z-index: 2; }
+.hl-guide { position: absolute; inset: -9%; width: 118%; height: 118%; overflow: visible; pointer-events: none; z-index: 2; }
 
-.hl-cta { position: absolute; left: 50%; top: calc(100% + 26px); translate: -50% 0; display: grid; justify-items: center; gap: 10px; white-space: nowrap; z-index: 4; }
+.hl-cta { position: absolute; left: 50%; top: calc(109% + 22px); translate: -50% 0; display: grid; justify-items: center; gap: 10px; white-space: nowrap; z-index: 4; }
 .hl-drop {
   display: inline-flex; align-items: center; gap: 10px; padding: 13px 26px 13px 20px; border-radius: 999px; cursor: pointer;
   font: 700 15px/1 "Manrope", sans-serif; letter-spacing: .06em; color: #2a1810;
@@ -146,3 +146,21 @@
 .hl-quiet:hover, .hl-quiet:focus-visible { color: #f6dca2; outline: none; }
 
 @media (prefers-reduced-motion: reduce) { .hl-launch, .hl-rim { display: none !important; } }
+
+/* ---------- travelling back in time ---------- */
+/* the year above the record, counting down as you spin */
+.hl-when { position: absolute; left: 50%; bottom: calc(100% + 22px); translate: -50% 0; display: grid; justify-items: center; gap: 4px; white-space: nowrap; pointer-events: none; }
+.hl-when-yr { font-family: "Oswald", sans-serif; font-weight: 700; font-size: clamp(38px, 8vmin, 72px); line-height: 1; letter-spacing: .04em; color: #f0cd8c; font-variant-numeric: tabular-nums; display: inline-block; }
+.hl-when small { font-family: "Special Elite", monospace; font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: rgba(239, 226, 198, .7); }
+/* the gold ring that fills as you get closer to 1950 */
+.hl-prog { position: absolute; inset: -3.5%; width: 107%; height: 107%; rotate: -90deg; scale: 1 -1; pointer-events: none; overflow: visible; }
+.hl-prog circle { fill: none; stroke-width: .9; }
+.hl-prog-track { stroke: rgba(240, 205, 140, .14); }
+.hl-prog-fill { stroke: #f0cd8c; stroke-linecap: round; stroke-dasharray: 100 100; filter: drop-shadow(0 0 3px rgba(255, 210, 130, .8)); }
+/* a faint photo of each decade behind the record, and a sepia wash that deepens the further back you go */
+.hl-ghosts { position: absolute; inset: 0; pointer-events: none; }
+.hl-ghosts img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: sepia(.8) blur(3px) contrast(.9); mix-blend-mode: luminosity; }
+.hl-age { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 50% 50%, rgba(196, 140, 70, .35), rgba(60, 30, 10, .75) 80%); mix-blend-mode: multiply; }
+/* the decade titles that rush past in the tunnel */
+.hl-decades { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; z-index: 6; }
+.hl-decade { grid-area: 1 / 1; font-family: "Oswald", sans-serif; font-weight: 700; font-size: clamp(56px, 14vmin, 150px); letter-spacing: .06em; color: #fff1d0; text-shadow: 0 0 40px rgba(255, 200, 110, .8); }

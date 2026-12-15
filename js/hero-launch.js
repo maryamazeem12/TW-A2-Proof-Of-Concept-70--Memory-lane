@@ -30,8 +30,12 @@
   const PARKED = -32, ON_RECORD = 16, CATCH = 6; // tonearm angles (degrees)
   const rand = (a, b) => a + Math.random() * (b - a);
   // photos that fly out of the record in the time tunnel: newest first, travelling back in time
-  const MEMORIES = [["film-1994.jpg", "1994"], ["roadtrip.jpg", "1988"], ["mem-picnic.jpg", "1984"], ["mem-concert.jpg", "1979"], ["mem-dance.jpg", "1972"],
-    ["wedding-dance.jpg", "1968"], ["film-1962.jpg", "1962"], ["portrait-grandma.jpg", "1955"], ["film-1948.jpg", "1948"]];
+  const MEMORIES = [["film-1994.jpg", 1994], ["mem-living.jpg", 1991], ["roadtrip.jpg", 1988], ["mem-baking.jpg", 1985], ["mem-picnic.jpg", 1983], ["mem-concert.jpg", 1979],
+    ["mem-bonfire.jpg", 1976], ["mem-dance.jpg", 1972], ["sunburst.jpg", 1969], ["wedding-dance.jpg", 1967], ["film-1962.jpg", 1962], ["mem-wedding.jpg", 1959],
+    ["portrait-grandma.jpg", 1955], ["gazette.jpg", 1952], ["film-1948.jpg", 1948]];
+  // the faint photo behind the record for each decade you spin through (1990s ... 1950s)
+  const GHOSTS = ["film-1994.jpg", "roadtrip.jpg", "mem-dance.jpg", "film-1962.jpg", "portrait-grandma.jpg"];
+  const FROM = new Date().getFullYear(), TO = 1950, TURNS = 720; // two full turns backwards takes you all the way back
   const NOTE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V5l11-2v12.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="6.4" cy="17.6" rx="3" ry="2.3" fill="currentColor"/><ellipse cx="17.4" cy="15.6" rx="3" ry="2.3" fill="currentColor"/></svg>';
   const NOTE1 = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18V3.5q4 1 6 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><ellipse cx="9.2" cy="18.2" rx="3.2" ry="2.4" fill="currentColor"/></svg>';
 
@@ -48,18 +52,24 @@
   for (let i = 0; i < 10; i++) notes += '<span class="hl-note">' + (i % 3 ? NOTE : NOTE1) + "</span>";
   ov.innerHTML =
     '<div class="hl-glow" aria-hidden="true"></div>' +
+    '<div class="hl-ghosts" aria-hidden="true">' + GHOSTS.map((g) => '<img src="images/' + g + '" alt="" decoding="async">').join("") + "</div>" +
+    '<div class="hl-age" aria-hidden="true"></div>' +
     '<div class="hl-dust" aria-hidden="true">' + dust + "</div>" +
     '<div class="hl-warp" aria-hidden="true"></div>' +
+    '<div class="hl-decades" aria-hidden="true">' + ["1990s", "1980s", "1970s", "1960s", "1950s"].map((d) => '<b class="hl-decade">' + d + "</b>").join("") + "</div>" +
     '<div class="hl-tunnel" aria-hidden="true">' + MEMORIES.map((m) =>
       '<figure class="hl-photo"><img src="images/' + m[0] + '" alt="" decoding="async"><figcaption>' + m[1] + "</figcaption></figure>").join("") + "</div>" +
     '<div class="hl-stage">' +
+      '<div class="hl-when" aria-hidden="true"><span class="hl-when-yr">' + FROM + '</span><small>spin back to ' + TO + "</small></div>" +
       '<div aria-hidden="true">' + rings + "</div>" +
+      '<svg class="hl-prog" viewBox="0 0 100 100" aria-hidden="true"><circle class="hl-prog-track" cx="50" cy="50" r="48"/><circle class="hl-prog-fill" cx="50" cy="50" r="48" pathLength="100"/></svg>' +
       '<div class="hl-disc" aria-hidden="true"><div class="hl-label"><b class="hl-name">Memory Lane</b><small>33⅓ · SIDE A</small></div></div>' +
       '<div class="hl-shine" aria-hidden="true"></div>' +
       '<div class="hl-yearbox" aria-hidden="true"><span class="hl-year">1990</span></div>' +
       '<div class="hl-pulse" aria-hidden="true"></div>' +
       '<div class="hl-notes" aria-hidden="true">' + notes + "</div>" +
-      '<svg class="hl-guide" viewBox="0 0 200 200" aria-hidden="true"><path d="M182 175 A 149 149 0 0 1 86 160" fill="none" stroke="#f0cd8c" stroke-width="2.2" stroke-dasharray="3 7" stroke-linecap="round"/><path d="M97 150 L86 160 L100 166" fill="none" stroke="#f0cd8c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+      // a dotted arrow curving anticlockwise under the record: "spin me backwards"
+      '<svg class="hl-guide" viewBox="0 0 100 100" aria-hidden="true"><path class="hl-guide-path" d="M20 84 A 46 46 0 0 0 80 84" fill="none" stroke="#f0cd8c" stroke-width="1.1" stroke-dasharray="1.6 3.4" stroke-linecap="round"/><path d="M73 86.5 L80.5 83.5 L80 91.5" fill="none" stroke="#f0cd8c" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
       '<svg class="hl-arm" viewBox="0 0 200 200" aria-hidden="true">' +
         '<defs><linearGradient id="hl-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2d594"/><stop offset=".5" stop-color="#b58a42"/><stop offset="1" stop-color="#6e4e1f"/></linearGradient></defs>' +
         '<circle cx="156" cy="28" r="20" fill="#2a1810" stroke="url(#hl-brass)" stroke-width="3"/>' +
@@ -72,8 +82,8 @@
       "</svg>" +
       '<p class="hl-caption" aria-hidden="true">' + caption.split("").map((c) => "<span>" + (c === " " ? "&nbsp;" : c) + "</span>").join("") + "</p>" +
       '<div class="hl-cta">' +
-        '<button type="button" class="hl-drop"><span class="hl-drop-dot" aria-hidden="true"></span>Drop the needle</button>' +
-        '<p class="hl-tip">or drag the brass arm onto the record</p>' +
+        '<p class="hl-tip">Grab the record and spin it backwards</p>' +
+        '<button type="button" class="hl-drop"><span class="hl-drop-dot" aria-hidden="true"></span>or take me back to ' + TO + "</button>" +
       "</div>" +
     "</div>" +
     '<button type="button" class="hl-quiet">Enter quietly</button>';
@@ -91,7 +101,9 @@
   const glow = q(".hl-glow"), motes = qa(".hl-mote"), ringEls = qa(".hl-ring"), noteEls = qa(".hl-note");
   const year = q(".hl-year"), name = q(".hl-name"), letters = qa(".hl-caption span");
   const cta = q(".hl-cta"), dropBtn = q(".hl-drop"), quietBtn = q(".hl-quiet"), grip = q(".hl-grip");
-  const warp = q(".hl-warp"), tunnel = q(".hl-tunnel"), photos = qa(".hl-photo");
+  const warp = q(".hl-warp"), tunnel = q(".hl-tunnel"), photos = qa(".hl-photo"), decades = qa(".hl-decade");
+  const when = q(".hl-when"), whenYr = q(".hl-when-yr"), prog = q(".hl-prog"), progFill = q(".hl-prog-fill");
+  const ghosts = qa(".hl-ghosts img"), age = q(".hl-age"), guidePath = q(".hl-guide-path");
 
   /* ---------- vinyl crackle + the soft thump of the needle landing (made in the browser, no sound file) ---------- */
   // Adapted from: "AudioBuffer - Web APIs | MDN" — https://developer.mozilla.org/en-US/docs/Web/API/AudioBuffer (filling a buffer with noise samples)
@@ -119,6 +131,30 @@
     og.gain.setValueAtTime(0.0001, t0); og.gain.exponentialRampToValueAtTime(0.35, t0 + 0.01); og.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.25);
     o.connect(og); og.connect(actx.destination); o.start(t0); o.stop(t0 + 0.3);
   }
+  // the "rewinding tape" scratch while you spin the record: looping noise whose loudness and pitch follow your hand
+  let scr = null;
+  function scratchStart() {
+    if (!actx || scr) return;
+    const len = actx.sampleRate * 2, buf = actx.createBuffer(1, len, actx.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    const src = actx.createBufferSource(), bp = actx.createBiquadFilter(), g = actx.createGain();
+    src.buffer = buf; src.loop = true; bp.type = "bandpass"; bp.Q.value = 2.2; bp.frequency.value = 500; g.gain.value = 0;
+    src.connect(bp); bp.connect(g); g.connect(actx.destination); src.start();
+    scr = { src, bp, g };
+  }
+  function scratch(speed) { // speed in degrees per millisecond
+    if (!scr) return;
+    const t = actx.currentTime, s = Math.min(1, speed / 1.2);
+    scr.g.gain.setTargetAtTime(s * 0.16, t, 0.03);
+    scr.bp.frequency.setTargetAtTime(300 + s * 1900, t, 0.04);
+  }
+  function tick() { // a soft click each time you pass into a new decade
+    if (!actx) return;
+    const t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
+    o.type = "triangle"; o.frequency.setValueAtTime(1500, t); o.frequency.exponentialRampToValueAtTime(600, t + 0.06);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.18, t + 0.005); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+    o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + 0.1);
+  }
 
   /* ---------- while it waits, the record tilts towards the mouse and the light slides over the grooves ---------- */
   const tiltOK = matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -143,92 +179,161 @@
   };
 
   /* ---------- set the scene ---------- */
-  const spin = gsap.to(disc, { rotation: "+=360", duration: 1.8, ease: "none", repeat: -1 });
+  let spin = gsap.to(disc, { rotation: "+=360", duration: 1.8, ease: "none", repeat: -1 });
   spin.timeScale(0.15);
+  function respin(ts) { // restart the idle spin from wherever the record is now
+    spin.kill();
+    spin = gsap.to(disc, { rotation: "+=360", duration: 1.8, ease: "none", repeat: -1 });
+    spin.timeScale(ts);
+  }
   gsap.set(glow, { opacity: 0 });
   gsap.set(motes, { opacity: 0 });
-  gsap.set(stage, { scale: 0.5, opacity: 0, rotation: -18, y: 30 });
+  gsap.set(stage, { x: () => -innerWidth * 0.75, rotation: -620, scale: 0.85, opacity: 1 }); // off-screen, ready to roll in
   gsap.set(arm, { rotation: PARKED - 14, opacity: 0 });
-  gsap.set([name, cta, guide, quietBtn], { opacity: 0 });
+  gsap.set([name, cta, guide, quietBtn, when, prog, year], { opacity: 0 });
   gsap.set(name, { scale: 0.7 });
   gsap.set(ringEls, { opacity: 0 });
   gsap.set(noteEls, { opacity: 0, scale: 0.3 });
+  gsap.set([warp, flash, ghosts, age, decades], { opacity: 0 }); gsap.set(photos, { opacity: 0 });
+  gsap.set(progFill, { strokeDashoffset: 100 });
   motes.forEach((m) => gsap.to(m, { x: rand(-40, 40), y: rand(-60, -10), duration: rand(3, 5), ease: "sine.inOut", repeat: -1, yoyo: true }));
 
-  /* ---------- Acts 1 + 2: plays by itself, then waits for the visitor ---------- */
+  /* ---------- Acts 1 + 2: the lamp flickers on, the record rolls in like a wheel, then it waits ---------- */
   const intro = gsap.timeline({ defaults: { ease: "power3.out" }, onComplete: invite });
   intro.to(glow, { keyframes: [{ opacity: 0.55, duration: 0.07 }, { opacity: 0.08, duration: 0.09 }, { opacity: 0.8, duration: 0.06 }, { opacity: 0.3, duration: 0.12 }, { opacity: 1, duration: 0.3 }], ease: "none" }, 0.1)
     .to(motes, { opacity: () => rand(0.35, 0.9), duration: 0.8, stagger: 0.02 }, 0.35)
-    .to(stage, { scale: 1, opacity: 1, rotation: 0, y: 0, duration: 1.1, ease: "expo.out" }, 0.6)
-    .to(spin, { timeScale: 1.6, duration: 0.9, ease: "power2.in" }, 0.6);
-  ["1990", "1980", "1970", "1960", "1950"].forEach((yr, i) => {
-    const at = 0.85 + i * 0.2;
-    intro.call(() => { year.textContent = yr; }, null, at)
-      .fromTo(year, { yPercent: -60, opacity: 0, filter: "blur(3px)" }, { yPercent: 0, opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power2.out", immediateRender: false }, at);
-  });
-  intro.to(year, { scale: 1.5, opacity: 0, duration: 0.35, ease: "power2.in" }, 1.95)
-    .to(name, { opacity: 1, scale: 1, duration: 0.55, ease: "back.out(2)" }, 2.05)
-    .to(spin, { timeScale: 0.55, duration: 0.8, ease: "power2.out" }, 1.9)   // slows to an idle turn while it waits
-    .to(arm, { opacity: 1, rotation: PARKED, duration: 0.7, ease: "back.out(1.6)" }, 2.1)
-    .to(quietBtn, { opacity: 1, duration: 0.5 }, 2.4);
+    // rolls in from the left, overshoots a touch, rocks back and settles
+    .to(stage, { x: 0, rotation: 0, scale: 1, duration: 1.9, ease: "back.out(1.15)" }, 0.5)
+    .to(stage, { keyframes: [{ y: -14, duration: 0.18, ease: "power2.out" }, { y: 0, duration: 0.5, ease: "bounce.out" }] }, 2.15)
+    .to(spin, { timeScale: 1.4, duration: 1.2, ease: "power2.in" }, 0.6)
+    .to(name, { opacity: 1, scale: 1, duration: 0.55, ease: "back.out(2)" }, 2.2)
+    .to(spin, { timeScale: 0.45, duration: 0.9, ease: "power2.out" }, 2.2)   // slows to an idle turn while it waits
+    .to(arm, { opacity: 1, rotation: PARKED, duration: 0.7, ease: "back.out(1.6)" }, 2.5)
+    .fromTo(when, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6 }, 2.7)
+    .to(prog, { opacity: 1, duration: 0.6 }, 2.8)
+    .to(quietBtn, { opacity: 1, duration: 0.5 }, 3);
 
-  // the waiting moment: the grip glows, the dotted path shows where to drag, the button appears
-  let waiting = false, hintLoop = null;
+  // the waiting moment: the arrow under the record flows anticlockwise, the record gives a little backwards wiggle
+  let waiting = false, hintLoop = null, flowLoop = null;
   function invite() {
     if (dropped) return;
     waiting = true;
     ov.classList.add("is-waiting");
-    gsap.to(cta, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" });
-    gsap.to(guide, { opacity: 0.85, duration: 0.6 });
-    hintLoop = gsap.timeline({ repeat: -1, repeatDelay: 1.1 })
-      .to(arm, { rotation: PARKED + 9, duration: 0.45, ease: "power2.out" })            // a little nudge: "move me"
-      .to(arm, { rotation: PARKED, duration: 0.7, ease: "elastic.out(1, 0.45)" });
-    gsap.fromTo(grip, { scale: 0.8, transformOrigin: "50% 50%" }, { scale: 1.25, opacity: 0.25, duration: 1, repeat: -1, yoyo: true, ease: "sine.inOut" });
+    gsap.fromTo(cta, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" });
+    gsap.to(guide, { opacity: 0.9, duration: 0.6 });
+    flowLoop = gsap.to(guidePath, { strokeDashoffset: -10, duration: 0.9, ease: "none", repeat: -1 });
+    hintLoop = gsap.timeline({ repeat: -1, repeatDelay: 1.6, delay: 0.8 })
+      .to(guide, { rotation: -16, transformOrigin: "50% 50%", duration: 0.4, ease: "power2.out" })   // the arrow swings round: "spin me this way"
+      .to(guide, { rotation: 0, duration: 0.9, ease: "elastic.out(1, 0.4)" });
     dropBtn.focus({ preventScroll: true });
   }
-
-  /* ---------- dragging the tonearm ---------- */
-  // The arm turns around its base (78% across, 14% down its own box). Work that point out
-  // from the stage's layout, not the rotated box, so the maths stays steady while it turns.
-  function pivot() {
-    const r = stage.getBoundingClientRect(), w = r.width, armW = w * 0.62;
-    return { x: r.left + w * 0.12 + armW * 0.78, y: r.top - w * 0.12 + armW * 0.14 };
+  function stopHint() {
+    if (hintLoop) { hintLoop.kill(); hintLoop = null; gsap.to(guide, { rotation: 0, duration: 0.2 }); }
   }
-  const angleAt = (e, p) => Math.atan2(e.clientY - p.y, e.clientX - p.x) * 180 / Math.PI;
-  let dragging = false, startAngle = 0, startRot = 0, piv = null;
-  arm.addEventListener("pointerdown", (e) => {
+
+  /* ---------- the interaction: spin the record backwards to travel back in time ---------- */
+  // Every degree you turn it anticlockwise moves the year back. Two full turns = today to 1950.
+  let travel = 0, lastYr = FROM, lastGhost = -1, arrivedAt1950 = false;
+  function setTravel(v) {
+    if (arrivedAt1950) return;
+    travel = Math.max(0, Math.min(1, v));
+    const yr = Math.round(FROM - travel * (FROM - TO));
+    if (yr !== lastYr) {
+      whenYr.textContent = yr;
+      if (Math.floor(yr / 10) !== Math.floor(lastYr / 10)) { // a new decade: click, pop, new photo behind
+        tick();
+        gsap.fromTo(whenYr, { scale: 1.22, color: "#fff4dc" }, { scale: 1, color: "#f0cd8c", duration: 0.45, ease: "back.out(3)", overwrite: true });
+      }
+      lastYr = yr;
+    }
+    gsap.set(progFill, { strokeDashoffset: 100 - travel * 100 });
+    gsap.set(age, { opacity: travel * 0.85 });                         // the room turns sepia as you go back
+    const gi = yr > 1999 ? -1 : Math.min(GHOSTS.length - 1, Math.floor((1999 - yr) / 10));
+    if (gi !== lastGhost) {
+      ghosts.forEach((g, i) => gsap.to(g, { opacity: i === gi ? 0.34 : 0, scale: i === gi ? 1 : 1.08, duration: 0.6, overwrite: true }));
+      lastGhost = gi;
+    }
+    if (travel >= 1) arrive();
+  }
+  function arrive() { // 1950: the year flares, then the needle drops by itself
+    arrivedAt1950 = true; spinning = false;
+    if (scr) scr.g.gain.setTargetAtTime(0, actx.currentTime, 0.05);
+    gsap.fromTo(whenYr, { scale: 1.6, textShadow: "0 0 30px rgba(255,214,140,.9)" }, { scale: 1, textShadow: "0 0 0 rgba(0,0,0,0)", duration: 0.7, ease: "expo.out" });
+    drop(true);
+  }
+
+  const centre = () => { const r = stage.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
+  const angleAt = (e, c) => Math.atan2(e.clientY - c.y, e.clientX - c.x) * 180 / Math.PI;
+  let spinning = false, lastAng = 0, lastT = 0, c0 = null;
+  disc.addEventListener("pointerdown", (e) => {
     if (dropped || !waiting) return;
     e.preventDefault();
-    untilt(); gsap.set(stage, { rotationX: 0, rotationY: 0 });
-    if (hintLoop) { hintLoop.kill(); hintLoop = null; }
-    startAngle = angleAt(e, piv); startRot = gsap.getProperty(arm, "rotation");
-    try { arm.setPointerCapture(e.pointerId); } catch (err) { /* keep going without capture */ }
-    ov.classList.add("is-dragging");
+    wakeAudio(); scratchStart();
+    stopHint(); untilt(); gsap.set(stage, { rotationX: 0, rotationY: 0 });
+    spin.pause();
+    c0 = centre(); lastAng = angleAt(e, c0); lastT = performance.now();
+    spinning = true; ov.classList.add("is-dragging");
     gsap.to(guide, { opacity: 0.35, duration: 0.3 });
+    try { disc.setPointerCapture(e.pointerId); } catch (err) { /* keep going without capture */ }
   });
-  arm.addEventListener("pointermove", (e) => {
-    if (!dragging) return;
-    let rot = startRot + (angleAt(e, piv) - startAngle);
-    rot = Math.max(PARKED - 6, Math.min(ON_RECORD + 2, rot));
-    gsap.set(arm, { rotation: rot });
-    if (rot >= CATCH) { dragging = false; drop(true); }   // it's over the grooves: let it fall
+  disc.addEventListener("pointermove", (e) => {
+    if (!spinning) return;
+    const a = angleAt(e, c0);
+    let d = a - lastAng;
+    if (d > 180) d -= 360; if (d < -180) d += 360;
+    lastAng = a;
+    const now = performance.now(), dt = Math.max(8, now - lastT); lastT = now;
+    gsap.set(disc, { rotation: "+=" + d });
+    scratch(Math.abs(d) / dt);
+    setTravel(travel - d / TURNS);   // anticlockwise (negative) = back in time; clockwise brings you forward again
   });
-  const release = () => {
-    if (!dragging) return;
-    dragging = false; ov.classList.remove("is-dragging");
-    gsap.to(arm, { rotation: PARKED, duration: 0.8, ease: "elastic.out(1, 0.5)" }); // not far enough: it springs back
-    gsap.to(guide, { opacity: 0.85, duration: 0.3 });
+  const letGo = () => {
+    if (scr) scr.g.gain.setTargetAtTime(0, actx.currentTime, 0.06);
+    if (dropped) { if (window.__heroMusicStart) window.__heroMusicStart(); return; } // a second chance for strict browsers: pointerup counts as a click
+    if (!spinning) return;
+    spinning = false; ov.classList.remove("is-dragging");
+    respin(0.45);
+    gsap.to(guide, { opacity: 0.9, duration: 0.3 });
   };
-  arm.addEventListener("pointerup", release);
-  arm.addEventListener("pointercancel", release);
+  disc.addEventListener("pointerup", letGo);
+  disc.addEventListener("pointercancel", letGo);
 
-  // tapping the record or the button swings the arm over for you
-  disc.addEventListener("click", () => { if (waiting) drop(true); });
-  dropBtn.addEventListener("click", () => drop(true));
+  // the button / Enter: the record rewinds itself all the way back to 1950
+  let autoTw = null;
+  function autoRewind() {
+    if (dropped || autoTw) return;
+    wakeAudio(); scratchStart();
+    stopHint(); untilt(); spin.pause();
+    const from = travel, startRot = gsap.getProperty(disc, "rotation"), px = { v: from };
+    let prevRot = startRot;
+    autoTw = gsap.to(px, { v: 1, duration: 0.6 + 2.6 * (1 - from), ease: "power2.inOut",
+      onUpdate() {
+        const rot = startRot - (px.v - from) * TURNS * 1.5;
+        scratch(Math.abs(rot - prevRot) / 16); prevRot = rot;
+        gsap.set(disc, { rotation: rot });
+        setTravel(px.v);
+      } });
+  }
+  // mouse wheel / trackpad also turns it
+  ov.addEventListener("wheel", (e) => {
+    if (dropped || !waiting || autoTw) return;
+    stopHint(); spin.pause();
+    const d = Math.max(-40, Math.min(40, e.deltaY)) * 0.6;
+    gsap.set(disc, { rotation: "-=" + d });
+    setTravel(travel + d / TURNS);
+    clearTimeout(ov._wheelRest); ov._wheelRest = setTimeout(() => { if (!dropped) respin(0.45); }, 400);
+  }, { passive: true });
+
+  dropBtn.addEventListener("click", autoRewind);
   quietBtn.addEventListener("click", () => drop(false));
   ov.addEventListener("keydown", (e) => {
     if (e.key === "Escape") { e.preventDefault(); drop(false); }
-    if ((e.key === "Enter" || e.key === " ") && e.target === ov) { e.preventDefault(); drop(true); }
+    if ((e.key === "ArrowLeft" || e.key === "ArrowDown") && waiting && !dropped) { // keyboard: each press goes back a few years
+      e.preventDefault(); wakeAudio(); stopHint(); spin.pause();
+      gsap.to(disc, { rotation: "-=" + TURNS * 0.08, duration: 0.3, ease: "power2.out" });
+      setTravel(travel + 0.08);
+    }
+    if ((e.key === "Enter" || e.key === " ") && e.target === ov) { e.preventDefault(); autoRewind(); }
   });
 
   /* ---------- Acts 3 + 4: the needle drops, then the room opens up ---------- */
@@ -239,13 +344,17 @@
     if (withMusic) { wakeAudio(); if (window.__heroMusicStart) window.__heroMusicStart(); } // still inside the visitor's click: sound is allowed
     intro.progress(1, true);
     if (hintLoop) hintLoop.kill();
+    if (flowLoop) flowLoop.kill();
+    if (autoTw && !arrivedAt1950) autoTw.kill();
     gsap.killTweensOf([grip, arm]);
     ov.classList.remove("is-waiting", "is-dragging");
     gsap.set(year, { opacity: 0 }); gsap.set(name, { opacity: 1, scale: 1 });
+    if (spin.paused()) respin(0.6);
 
     const quick = !withMusic;
     const tl = gsap.timeline({ defaults: { ease: "power3.out" }, onComplete: finish });
     tl.to([cta, guide, quietBtn, q(".hl-dust")], { opacity: 0, duration: 0.3 }, 0)
+      .to(stage, { rotation: 0, duration: 0.3 }, 0)
       .to(arm, { rotation: ON_RECORD, duration: quick ? 0.3 : 0.45, ease: "power2.inOut" }, 0)
       .to(spin, { timeScale: 1.2, duration: 0.5 }, 0);
     let at = quick ? 0.3 : 0.45;
@@ -269,29 +378,40 @@
 
       /* The time tunnel: dive into the spinning label while gold streaks rush past
          and old family photos fly out of the record towards you, newest to oldest. */
-      const T = at, DIVE = 1.7;
-      tl.to(q(".hl-caption"), { opacity: 0, y: 12, duration: 0.3, ease: "power2.in" }, T)
+      const T = at, DIVE = 3.6;
+      tl.to([when, prog, ghosts, age], { opacity: 0, duration: 0.5, ease: "power1.in" }, T)
+        .to(q(".hl-caption"), { opacity: 0, y: 12, duration: 0.3, ease: "power2.in" }, T)
         .to(arm, { rotation: -10, opacity: 0, duration: 0.4, ease: "power2.in" }, T)
         .to(stage, { scale: 0.92, duration: 0.25, ease: "power2.inOut" }, T)                       // a breath in...
-        .to(stage, { scale: 7, rotation: "+=200", duration: DIVE, ease: "power3.in" }, T + 0.25)  // ...then fall into the record
-        .to(spin, { timeScale: 5, duration: DIVE, ease: "power2.in" }, T + 0.25)
-        .to(stage, { opacity: 0, duration: 0.5, ease: "power1.in" }, T + DIVE - 0.25)
-        .fromTo(warp, { opacity: 0, scale: 0.35, rotation: 0 }, { opacity: 1, scale: 2.4, rotation: 70, duration: DIVE + 0.2, ease: "power2.in" }, T + 0.3)
-        .to(glow, { scale: 1.6, opacity: 1, duration: DIVE, ease: "power2.in" }, T + 0.3);
+        // ...then a long fall into the record: slow at first, faster and faster
+        .to(stage, { scale: 8, rotation: "+=420", duration: DIVE, ease: "power2.in" }, T + 0.25)
+        .to(spin, { timeScale: 6, duration: DIVE, ease: "power2.in" }, T + 0.25)
+        .to(stage, { opacity: 0, duration: 0.6, ease: "power1.in" }, T + DIVE - 0.35)
+        .fromTo(warp, { opacity: 0, scale: 0.3, rotation: 0 }, { opacity: 1, scale: 2.6, rotation: 160, duration: DIVE + 0.2, ease: "power1.in" }, T + 0.3)
+        .to(glow, { scale: 1.7, opacity: 1, duration: DIVE, ease: "power2.in" }, T + 0.3);
+      // each photo leaves the record when the tunnel passes its year, so you travel 1994 -> 1948
+      const timeFor = (yr) => T + 0.5 + ((1996 - yr) / (1996 - 1946)) * (DIVE - 0.9);
       photos.forEach((p, i) => {
-        const ang = rand(0, Math.PI * 2), far = Math.max(innerWidth, innerHeight) * rand(0.62, 0.85);
+        const ang = (i * 2.4) + rand(-0.4, 0.4), far = Math.max(innerWidth, innerHeight) * rand(0.6, 0.85), t = timeFor(MEMORIES[i][1]);
         tl.fromTo(p,
-          { opacity: 0, scale: 0.06, x: 0, y: 0, rotation: rand(-60, 60), filter: "sepia(1) brightness(1.3)" },
-          { opacity: 1, scale: rand(1.3, 1.9), x: Math.cos(ang) * far, y: Math.sin(ang) * far, rotation: rand(-18, 18), filter: "sepia(.35) brightness(1)",
-            duration: 1.05, ease: "power3.in" }, T + 0.4 + i * 0.12)
-          .to(p, { opacity: 0, duration: 0.25, ease: "power1.in" }, T + 0.4 + i * 0.12 + 0.82);
+          { opacity: 0, scale: 0.05, x: 0, y: 0, rotation: rand(-70, 70), filter: "sepia(1) brightness(1.3)" },
+          { opacity: 1, scale: rand(1.3, 2), x: Math.cos(ang) * far, y: Math.sin(ang) * far, rotation: rand(-18, 18), filter: "sepia(.3) brightness(1)",
+            duration: 1.25, ease: "power3.in" }, t)
+          .to(p, { opacity: 0, duration: 0.3, ease: "power1.in" }, t + 0.95);
+      });
+      // big gold decade titles rush past in the middle: 1990s, 1980s ... 1950s
+      decades.forEach((d, i) => {
+        const t = timeFor(1995 - i * 10);
+        tl.fromTo(d, { opacity: 0, scale: 0.25, filter: "blur(6px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.35, ease: "power2.out" }, t)
+          .to(d, { opacity: 0, scale: 3.2, filter: "blur(8px)", duration: 0.4, ease: "power2.in" }, t + 0.38);
       });
       at = T + DIVE + 0.15;
       tl.to(flash, { opacity: 1, duration: 0.22, ease: "power2.in" }, at - 0.2)                 // a burst of warm light...
         .set([warp, tunnel], { opacity: 0 }, at)
         .to(flash, { opacity: 0, duration: 0.9, ease: "power2.out" }, at + 0.05);              // ...and the room is there
     } else {
-      tl.to(stage, { scale: 0.93, duration: 0.3, ease: "power2.inOut" }, at - 0.3)
+      tl.to([when, prog, ghosts, age], { opacity: 0, duration: 0.4 }, 0)
+        .to(stage, { scale: 0.93, duration: 0.3, ease: "power2.inOut" }, at - 0.3)
         .to(q(".hl-caption"), { opacity: 0, duration: 0.3 }, at)
         .to(arm, { rotation: -20, opacity: 0, duration: 0.45, ease: "power2.in" }, at)
         .to(stage, { scale: 2.6, rotation: 40, opacity: 0, duration: 0.95, ease: "power2.in" }, at);
