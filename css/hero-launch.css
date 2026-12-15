@@ -165,21 +165,15 @@
 .hl-decades { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; z-index: 6; }
 .hl-decade { grid-area: 1 / 1; font-family: "Oswald", sans-serif; font-weight: 700; font-size: clamp(64px, min(22vmin, 21vw), 240px); letter-spacing: .06em; color: #fff1d0; text-shadow: 0 0 40px rgba(255, 200, 110, .8); }
 /* ---------- Act 2: spotlight, equalizer ring, gold title ---------- */
-/* a soft cone of stage light falling on the record */
-.hl-beam {
-  position: absolute; left: 50%; top: -6%; width: min(110vmin, 900px); height: 80vh; translate: -50% 0; transform-origin: 50% 0; pointer-events: none; opacity: 0;
-  background: linear-gradient(to bottom, rgba(255, 232, 190, .38), rgba(255, 214, 150, .12) 55%, transparent 85%);
-  clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%); mix-blend-mode: screen; filter: blur(8px);
-}
 /* 56 thin gold bars standing round the record's edge (each tilted to its angle, the bar inside grows outwards) */
 .hl-eq { position: absolute; inset: 0; pointer-events: none; }
 .hl-eq i { position: absolute; left: 50%; top: 50%; width: 3px; height: 11cqw; margin-left: -1.5px; transform-origin: 50% 0; transform: rotate(var(--a)) translateY(52cqw); }
 .hl-eq b { display: block; width: 100%; height: 100%; border-radius: 2px; transform-origin: 50% 0; transform: scaleY(0);
   background: linear-gradient(to bottom, #fff1cf, #f0cd8c 40%, rgba(201, 150, 63, .15)); box-shadow: 0 0 6px rgba(255, 210, 130, .7); }
 /* the title that writes itself above the record, then drops onto the label */
-.hl-title { position: absolute; left: 50%; bottom: calc(100% + 10px); translate: -50% 0; display: grid; justify-items: center; gap: 4px; white-space: nowrap; pointer-events: none; transform-origin: 50% 100%; }
+.hl-title { position: absolute; left: 50%; bottom: calc(100% + 13cqw + 6px); translate: -50% 0; display: grid; justify-items: center; gap: 4px; white-space: nowrap; pointer-events: none; transform-origin: 50% 100%; }
 .hl-title b {
-  font-family: "Pinyon Script", cursive; font-weight: 400; font-size: clamp(40px, 9vmin, 84px); line-height: 1.05;
+  font-family: "Pinyon Script", cursive; font-weight: 400; font-size: clamp(34px, min(9vmin, 8vh), 80px); line-height: 1.1; padding: 0 .12em;
   color: #f3d595; text-shadow: 0 0 2px rgba(255, 246, 220, .6), 0 0 18px rgba(255, 200, 120, .55), 0 0 40px rgba(255, 170, 80, .3);
 
 }

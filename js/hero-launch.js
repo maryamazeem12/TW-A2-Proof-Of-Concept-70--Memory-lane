@@ -55,7 +55,6 @@
     '<div class="hl-glow" aria-hidden="true"></div>' +
     '<div class="hl-ghosts" aria-hidden="true">' + GHOSTS.map((g) => '<img src="images/' + g + '" alt="" decoding="async">').join("") + "</div>" +
     '<div class="hl-age" aria-hidden="true"></div>' +
-    '<div class="hl-beam" aria-hidden="true"></div>' +
     '<div class="hl-dust" aria-hidden="true">' + dust + "</div>" +
     '<div class="hl-warp" aria-hidden="true"></div>' +
     '<div class="hl-decades" aria-hidden="true">' + ["1990s", "1980s", "1970s", "1960s", "1950s"].map((d) => '<b class="hl-decade">' + d + "</b>").join("") + "</div>" +
@@ -108,7 +107,7 @@
   const warp = q(".hl-warp"), tunnel = q(".hl-tunnel"), photos = qa(".hl-photo"), decades = qa(".hl-decade");
   const when = q(".hl-when"), whenYr = q(".hl-when-yr"), prog = q(".hl-prog"), progFill = q(".hl-prog-fill");
   const ghosts = qa(".hl-ghosts img"), age = q(".hl-age"), guidePath = q(".hl-guide-path");
-  const beam = q(".hl-beam"), barEls = qa(".hl-eq b"), title = q(".hl-title"), titleChars = qa(".hl-title b span"), titleSub = q(".hl-title small");
+  const barEls = qa(".hl-eq b"), title = q(".hl-title"), titleChars = qa(".hl-title b span"), titleSub = q(".hl-title small");
 
   /* ---------- vinyl crackle + the soft thump of the needle landing (made in the browser, no sound file) ---------- */
   // Adapted from: "AudioBuffer - Web APIs | MDN" — https://developer.mozilla.org/en-US/docs/Web/API/AudioBuffer (filling a buffer with noise samples)
@@ -207,30 +206,30 @@
   const intro = gsap.timeline({ defaults: { ease: "power3.out", force3D: false }, onComplete: invite });
   intro.to(glow, { keyframes: [{ opacity: 0.55, duration: 0.07 }, { opacity: 0.08, duration: 0.09 }, { opacity: 0.8, duration: 0.06 }, { opacity: 0.3, duration: 0.12 }, { opacity: 1, duration: 0.3 }], ease: "none" }, 0.1)
     .to(motes, { opacity: () => rand(0.35, 0.9), duration: 0.8, stagger: 0.02 }, 0.35)
-    // rolls in from the left, overshoots a touch, rocks back and settles
-    .to(stage, { x: 0, rotation: 0, scale: 1, duration: 1.9, ease: "back.out(1.15)" }, 0.5)
-    .to(stage, { keyframes: [{ y: -14, duration: 0.18, ease: "power2.out" }, { y: 0, duration: 0.5, ease: "bounce.out" }] }, 2.15)
-    .to(spin, { timeScale: 1.4, duration: 1.2, ease: "power2.in" }, 0.6)
-    // Act 2: a spotlight snaps on, an equalizer ring blooms round the record and dances to a beat,
-    // and "Memory Lane" writes itself in gold above it, then drops down onto the record label
-    .fromTo(beam, { opacity: 0, scaleY: 0.2 }, { keyframes: [{ opacity: 0.9, scaleY: 1, duration: 0.12 }, { opacity: 0.2, duration: 0.07 }, { opacity: 1, duration: 0.1 }], ease: "none" }, 2.3)
-    .fromTo(barEls, { scaleY: 0 }, { scaleY: () => rand(0.35, 1), duration: 0.45, ease: "back.out(2.5)", stagger: { each: 0.012, from: "start" } }, 2.45)
-    .to(barEls, { scaleY: () => rand(0.12, 1), duration: 0.16, ease: "sine.inOut", repeat: 11, repeatRefresh: true, stagger: { each: 0.004, from: "random" } }, 3.15)
-    .to(stage, { scale: 1.035, duration: 0.16, ease: "power1.out", yoyo: true, repeat: 7 }, 3.15)   // the record "thumps" on the beat
+    .to(quietBtn, { opacity: 1, duration: 0.5 }, 1.2)                                    // "Enter quietly" is there early, for anyone in a hurry
+    // Act 1: a long roll in from the left, overshooting, rocking back, two little bounces
+    .to(stage, { x: 0, rotation: 0, scale: 1, duration: 2.6, ease: "back.out(1.2)" }, 0.5)
+    .to(stage, { keyframes: [{ y: -18, duration: 0.2, ease: "power2.out" }, { y: 0, duration: 0.55, ease: "bounce.out" }] }, 2.85)
+    .to(spin, { timeScale: 1.4, duration: 1.4, ease: "power2.in" }, 0.6)
+    // Act 2: the gold ring of bars blooms round the record and dances to a beat while the record thumps,
+    // and "Memory Lane" writes itself in gold above it, letter by letter
+    .fromTo(barEls, { scaleY: 0 }, { scaleY: () => rand(0.35, 1), duration: 0.5, ease: "back.out(2.5)", stagger: { each: 0.016, from: "start" } }, 3.2)
+    .to(barEls, { scaleY: () => rand(0.12, 1), duration: 0.18, ease: "sine.inOut", repeat: 17, repeatRefresh: true }, 4.1)   // ends at 7.34, just before the ring sinks
+    .to(stage, { scale: 1.035, duration: 0.18, ease: "power1.out", yoyo: true, repeat: 15 }, 4.1)
     .fromTo(titleChars, { opacity: 0, y: -40, rotation: () => rand(-25, 25), scale: 1.6 },
-      { opacity: 1, y: 0, rotation: 0, scale: 1, duration: 0.6, ease: "back.out(2.2)", stagger: 0.07 }, 2.6)
-    .fromTo(titleSub, { opacity: 0, letterSpacing: "0.9em" }, { opacity: 1, letterSpacing: "0.34em", duration: 0.8, ease: "power2.out" }, 3.4)
-    .to(titleChars, { color: "#fffaf0", scale: 1.12, duration: 0.14, ease: "power1.out", yoyo: true, repeat: 1, stagger: 0.05 }, 3.6)   // a shimmer runs along the letters
-    .to(barEls, { scaleY: 0, duration: 0.4, ease: "power2.in", stagger: { each: 0.006, from: "end" } }, 5.1)
-    .to(beam, { opacity: 0.35, duration: 0.8 }, 5.1)
-    .to(title, { y: () => stage.offsetWidth * 0.55, scale: 0.18, opacity: 0, duration: 0.6, ease: "power3.in" }, 5.0)   // the title falls onto the label...
-    .to(name, { opacity: 1, scale: 1, duration: 0.55, ease: "back.out(2)" }, 5.55)                                  // ...and becomes it
-    .fromTo(pulse, { opacity: 1, scale: 1 }, { opacity: 0, scale: 1.5, duration: 0.8, ease: "power2.out" }, 5.55)
-    .to(spin, { timeScale: 0.45, duration: 0.9, ease: "power2.out" }, 5.4)   // slows to an idle turn while it waits
-    .to(arm, { opacity: 1, rotation: PARKED, duration: 0.7, ease: "back.out(1.6)" }, 5.7)
-    .fromTo(when, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6 }, 5.9)
-    .to(prog, { opacity: 1, duration: 0.6 }, 6)
-    .to(quietBtn, { opacity: 1, duration: 0.5 }, 6.2);
+      { opacity: 1, y: 0, rotation: 0, scale: 1, duration: 0.7, ease: "back.out(2.2)", stagger: 0.1 }, 3.5)
+    .fromTo(titleSub, { opacity: 0, letterSpacing: "0.9em" }, { opacity: 1, letterSpacing: "0.34em", duration: 1, ease: "power2.out" }, 4.8)
+    .to(titleChars, { color: "#fffaf0", scale: 1.12, duration: 0.16, ease: "power1.out", yoyo: true, repeat: 1, stagger: 0.06 }, 5.3)   // a shimmer runs along the letters
+    .to(titleChars, { color: "#fffaf0", scale: 1.12, duration: 0.16, ease: "power1.out", yoyo: true, repeat: 1, stagger: 0.06 }, 6.4)   // ...and again
+    // Act 3: the ring sinks back, the title falls onto the label and becomes it
+    .to(barEls, { scaleY: 0, duration: 0.45, ease: "power2.in", stagger: { each: 0.006, from: "end" } }, 7.4)
+    .to(title, { y: () => stage.offsetWidth * 0.55, scale: 0.18, opacity: 0, duration: 0.7, ease: "power3.in" }, 7.4)
+    .to(name, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(2)" }, 8.05)
+    .fromTo(pulse, { opacity: 1, scale: 1 }, { opacity: 0, scale: 1.5, duration: 0.9, ease: "power2.out" }, 8.05)
+    .to(spin, { timeScale: 0.45, duration: 1, ease: "power2.out" }, 7.9)   // slows to an idle turn while it waits
+    .to(arm, { opacity: 1, rotation: PARKED, duration: 0.8, ease: "back.out(1.6)" }, 8.2)
+    .fromTo(when, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.7 }, 8.4)
+    .to(prog, { opacity: 1, duration: 0.7 }, 8.5);
 
   // the waiting moment: the arrow under the record flows anticlockwise, the record gives a little backwards wiggle
   let waiting = false, hintLoop = null, flowLoop = null;
@@ -374,7 +373,7 @@
     // force3D:false keeps everything as flat 2D drawing, so the browser redraws it crisp at every size (no blurry stretched bitmap)
     gsap.set(stage, { rotationX: 0, rotationY: 0, transformPerspective: 0 });
     const tl = gsap.timeline({ defaults: { ease: "power3.out", force3D: false }, onComplete: finish });
-    tl.to([cta, guide, quietBtn, q(".hl-dust"), beam, title], { opacity: 0, duration: 0.3 }, 0)
+    tl.to([cta, guide, quietBtn, q(".hl-dust"), title], { opacity: 0, duration: 0.3 }, 0)
       .to(stage, { rotation: 0, duration: 0.3 }, 0)
       .to(arm, { rotation: ON_RECORD, duration: quick ? 0.3 : 0.45, ease: "power2.inOut" }, 0)
       .to(spin, { timeScale: 1.2, duration: 0.5 }, 0);
@@ -395,11 +394,11 @@
       });
       tl.to(letters, { opacity: 1, duration: 0.05, stagger: 0.026, ease: "none" }, at + 0.15);
       crackle(at);
-      at += 1.2;
+      at += 1.7;   // let the rings, notes and "now playing" breathe a little longer
 
       /* The time tunnel: dive into the spinning label while gold streaks rush past
          and old family photos fly out of the record towards you, newest to oldest. */
-      const T = at, DIVE = 3.6;
+      const T = at, DIVE = 5;   // a longer fall through the decades
       tl.to([when, prog, ghosts, age], { opacity: 0, duration: 0.5, ease: "power1.in" }, T)
         .to(q(".hl-caption"), { opacity: 0, y: 12, duration: 0.3, ease: "power2.in" }, T)
         .to(arm, { rotation: -10, opacity: 0, duration: 0.4, ease: "power2.in" }, T)
@@ -417,14 +416,14 @@
         tl.fromTo(p,
           { opacity: 0, scale: 0.05, x: 0, y: 0, rotation: rand(-70, 70), filter: "sepia(1) brightness(1.2)" },
           { opacity: 1, scale: rand(0.95, 1.25), x: Math.cos(ang) * far, y: Math.sin(ang) * far, rotation: rand(-18, 18), filter: "sepia(.3) brightness(1)",
-            duration: 1.25, ease: "power3.in" }, t)
-          .to(p, { opacity: 0, duration: 0.3, ease: "power1.in" }, t + 0.95);
+            duration: 1.6, ease: "power3.in" }, t)
+          .to(p, { opacity: 0, duration: 0.35, ease: "power1.in" }, t + 1.25);
       });
       // big gold decade titles rush past in the middle: 1990s, 1980s ... 1950s
       decades.forEach((d, i) => {
         const t = timeFor(1995 - i * 10);
-        tl.fromTo(d, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.24, ease: "power2.out" }, t)   // one title at a time
-          .to(d, { opacity: 0, scale: 1.6, duration: 0.24, ease: "power2.in" }, t + 0.27);
+        tl.fromTo(d, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power2.out" }, t)   // one title at a time
+          .to(d, { opacity: 0, scale: 1.6, duration: 0.3, ease: "power2.in" }, t + 0.45);
       });
       at = T + DIVE + 0.15;
       tl.to(flash, { opacity: 1, duration: 0.22, ease: "power2.in" }, at - 0.2)                 // a burst of warm light...
@@ -441,7 +440,7 @@
     tl.add("reveal", at)
       .call(() => { if (window.__heroLaunchSkip) window.__heroLaunchSkip(); }, null, "reveal")
       .set(rim, { opacity: 1 }, "reveal")
-      .to(iris, { r: () => maxR(), duration: quick ? 1.15 : 0.95, ease: quick ? "power3.inOut" : "power3.out", onUpdate: paintIris }, "reveal")
+      .to(iris, { r: () => maxR(), duration: quick ? 1.15 : 1.5, ease: quick ? "power3.inOut" : "power3.out", onUpdate: paintIris }, "reveal")
       .to(rim, { opacity: 0, duration: 0.35, ease: "power1.in" }, quick ? "reveal+=0.8" : "reveal+=0.6");
 
     // the room settles in as it is revealed
