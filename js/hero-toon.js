@@ -170,12 +170,18 @@
     });
 
     const first = (e) => {
-      if (e.target && e.target.closest && e.target.closest(".toon-actions, .tn-phone, a")) return;
+      if (e.target && e.target.closest && e.target.closest(".toon-actions, .tn-phone, a, .hl-launch")) return; // the needle-drop opening starts the music itself
       removeEventListener("pointerdown", first); removeEventListener("keydown", first);
       if (wanted && !playing && visible) play(true);
     };
     addEventListener("pointerdown", first); addEventListener("keydown", first);
-    if (wanted) play(false); // starts straight away where the browser allows it
+    // hero-launch.js calls this the moment the visitor drops the needle (a real click, so sound is allowed)
+    window.__heroMusicStart = () => {
+      removeEventListener("pointerdown", first); removeEventListener("keydown", first);
+      wanted = true; if (store) store.set("sound", true); // dropping the needle = "play me music" ("Enter quietly" is the no-music choice)
+      if (!playing) { songSince = storyAt = performance.now(); play(true); }
+    };
+    if (wanted && !document.querySelector(".hl-launch")) play(false); // starts straight away where the browser allows it
     render();
 
     let resume = false;

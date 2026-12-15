@@ -139,10 +139,12 @@
     // hero-launch.js (the needle-drop opening) sets __heroLaunch: wait for the record to open first
     const intro = gsap.timeline({ defaults: { ease: "power3.out" }, paused: !!window.__heroLaunch });
     if (window.__heroLaunch) {
-      const go = gsap.delayedCall(window.__heroLaunch, () => intro.play());
-      window.__heroLaunchSkip = () => { go.kill(); intro.play(); };
+      // a number = start after that many seconds; "wait" = start when the visitor drops the needle
+      const go = typeof window.__heroLaunch === "number" ? gsap.delayedCall(window.__heroLaunch, () => intro.play()) : null;
+      window.__heroLaunchSkip = () => { if (go) go.kill(); intro.play(); };
     }
     intro.to(main, { opacity: 1, duration: window.__heroLaunch ? 0.05 : 0.8, clearProps: "opacity" }, 0); // after the needle drop the iris does the reveal
+    if (window.__heroLaunch) gsap.set(main, { opacity: 1 }); // the opening covers the page, so it can sit ready underneath
     if (header) intro.to(header, { opacity: 1, y: 0, duration: 0.8, clearProps: "opacity,transform" }, 0.1);
     if (heroInner) intro.to(heroInner, { y: 0, duration: 1.1, ease: "expo.out", clearProps: "transform" }, 0.1);
 

@@ -93,10 +93,35 @@
   opacity: 0; pointer-events: none; z-index: 10001;
 }
 
-.hl-skip {
-  position: absolute; right: 22px; bottom: 20px;
-  font: 600 12px/1 "Manrope", sans-serif; letter-spacing: .14em; text-transform: uppercase;
-  color: rgba(239, 226, 198, .55);
+/* ---------- the interactive part: grab the arm, or press the button ---------- */
+.hl-arm { pointer-events: none; z-index: 3; }
+.hl-arm .hl-hit, .hl-arm .hl-grip { pointer-events: auto; cursor: grab; touch-action: none; }
+.hl-launch.is-dragging, .hl-launch.is-dragging .hl-hit, .hl-launch.is-dragging .hl-grip { cursor: grabbing; }
+.hl-launch.is-waiting .hl-disc { cursor: pointer; }
+.hl-grip { opacity: 0; }
+.hl-launch.is-waiting .hl-grip { opacity: 1; }
+/* dotted path showing where to swing the arm (same box as the arm) */
+.hl-guide { position: absolute; top: -12%; right: -26%; width: 62%; overflow: visible; pointer-events: none; z-index: 2; }
+
+.hl-cta { position: absolute; left: 50%; top: calc(100% + 26px); translate: -50% 0; display: grid; justify-items: center; gap: 10px; white-space: nowrap; z-index: 4; }
+.hl-drop {
+  display: inline-flex; align-items: center; gap: 10px; padding: 13px 26px 13px 20px; border-radius: 999px; cursor: pointer;
+  font: 700 15px/1 "Manrope", sans-serif; letter-spacing: .06em; color: #2a1810;
+  background: linear-gradient(180deg, #f6dca2, #e3b86b 55%, #c9963f); border: 0;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 236, 200, .5) inset, 0 0 26px rgba(227, 184, 107, .35);
+  transition: transform .2s ease, box-shadow .2s ease;
 }
+.hl-drop:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(0, 0, 0, .5), 0 0 0 1px rgba(255, 236, 200, .6) inset, 0 0 36px rgba(227, 184, 107, .55); }
+.hl-drop:focus-visible { outline: 3px solid #f6dca2; outline-offset: 4px; }
+.hl-drop-dot { width: 10px; height: 10px; border-radius: 50%; background: #7B1E24; box-shadow: 0 0 0 3px rgba(123, 30, 36, .25); animation: hl-blink 1.4s ease-in-out infinite; }
+@keyframes hl-blink { 50% { box-shadow: 0 0 0 7px rgba(123, 30, 36, 0); } }
+.hl-tip { margin: 0; font-family: "Instrument Serif", serif; font-style: italic; font-size: 17px; color: rgba(239, 226, 198, .75); }
+
+.hl-quiet {
+  position: absolute; right: 22px; bottom: 20px; padding: 8px 4px; background: none; border: 0; cursor: pointer;
+  font: 600 12px/1 "Manrope", sans-serif; letter-spacing: .14em; text-transform: uppercase;
+  color: rgba(239, 226, 198, .6); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(239, 226, 198, .3);
+}
+.hl-quiet:hover, .hl-quiet:focus-visible { color: #f6dca2; outline: none; }
 
 @media (prefers-reduced-motion: reduce) { .hl-launch, .hl-rim { display: none !important; } }
