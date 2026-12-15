@@ -83,16 +83,11 @@
       '<p class="hl-caption" aria-hidden="true">' + caption.split("").map((c) => "<span>" + (c === " " ? "&nbsp;" : c) + "</span>").join("") + "</p>" +
       '<div class="hl-cta">' +
         // a quiet line between two fine gold rules
-        '<p class="hl-tip"><span>spin the record backwards</span><i>or turn the dial</i></p>' +
-        // ...or a brass rewind dial, like the knob on an old radio, with words circling its edge
+        '<p class="hl-tip"><span>spin the record backwards</span><i>or tap the sign</i></p>' +
+        // ...or a retro neon sign that flickers on: tap it to go back
         '<button type="button" class="hl-drop" aria-label="Or take me back to ' + TO + '">' +
-          '<svg class="hl-dial-words" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="hl-circ" d="M60 60 m-49 0 a49 49 0 1 1 98 0 a49 49 0 1 1 -98 0"/></defs>' +
-            '<text><textPath href="#hl-circ" textLength="305" lengthAdjust="spacing">TAKE ME BACK \u00B7 TAKE ME BACK \u00B7 TAKE ME BACK \u00B7</textPath></text></svg>' +
-          '<span class="hl-knob" aria-hidden="true"><span class="hl-face">' +
-            '<svg viewBox="0 0 24 24"><path d="M8.5 6.5 A7 7 0 1 1 5.4 13" /><path d="M4.6 4.8 L8.7 6.6 L6.9 10.6" /></svg>' +
-            "<b>" + TO + "</b></span></span>" +
-        "</button>" +      "</div>" +
-    "</div>" +
+          '<span class="hl-neon" aria-hidden="true"><span class="hl-neon-script">Take me back</span><span class="hl-neon-year">to <b>' + TO + "</b></span></span>" +
+        "</button>" +    "</div>" +
     '<button type="button" class="hl-quiet">Enter quietly</button>';
   const rim = document.createElement("div");
   rim.className = "hl-rim"; rim.setAttribute("aria-hidden", "true");

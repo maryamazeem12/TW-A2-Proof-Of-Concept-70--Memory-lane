@@ -37,7 +37,7 @@
 }
 .hl-note svg { width: 100%; height: 100%; display: block; }
 
-.hl-stage { position: relative; width: max(150px, min(52vmin, 420px, calc(100vh - 450px))); aspect-ratio: 1; margin-bottom: 36px; } /* leaves room for the year above and the button below on short screens */ /* no will-change: the browser must redraw it sharp as it grows in the tunnel */
+.hl-stage { position: relative; width: max(150px, min(52vmin, 420px, calc(100vh - 420px))); aspect-ratio: 1; margin-bottom: 36px; } /* leaves room for the year above and the button below on short screens */ /* no will-change: the browser must redraw it sharp as it grows in the tunnel */
 
 /* the disc: grooves + the label spin together */
 .hl-disc {
@@ -132,43 +132,35 @@
 .hl-tip span::after { background: linear-gradient(270deg, transparent, #f0cd8c); }
 .hl-tip i { font-family: "Special Elite", monospace; font-style: normal; font-size: 10px; letter-spacing: .32em; text-transform: uppercase; color: rgba(240, 205, 140, .6); }
 
-/* the brass rewind dial */
-.hl-drop { position: relative; width: 112px; height: 112px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; display: grid; place-items: center; }
-.hl-drop:focus-visible { outline: 2px solid #f0cd8c; outline-offset: 4px; }
-/* the words circling the knob, turning slowly anticlockwise */
-.hl-dial-words { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; animation: hl-turn-back 18s linear infinite; }
-.hl-dial-words text { font: 600 8.4px "Manrope", sans-serif; letter-spacing: .2em; fill: #f0cd8c; }
-@keyframes hl-turn-back { to { rotate: -360deg; } }
-/* the knob: knurled brass edge, polished brass ring, a warm glowing glass face */
-.hl-knob {
-  position: relative; width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center;
-  background:
-    radial-gradient(circle, transparent 0 62%, rgba(0, 0, 0, .25) 63%, transparent 66%),
-    repeating-conic-gradient(#e9c983 0 4deg, #8a6226 5deg 8deg),
-    #c9963f;
-  box-shadow: 0 10px 22px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 236, 200, .35), 0 0 30px rgba(240, 190, 110, .35);
-  transition: rotate .6s cubic-bezier(.3, 1.5, .5, 1), box-shadow .3s ease;
+/* the retro neon sign: a glass tube frame on a dark backplate, coral script and an amber year */
+.hl-drop {
+  position: relative; padding: 9px 28px 11px; border: 2px solid #ffe3b8; border-radius: 16px; cursor: pointer;
+  background: radial-gradient(120% 140% at 50% 0%, rgba(60, 18, 20, .75), rgba(18, 6, 8, .85));
+  box-shadow: 0 0 4px #fff2dc, 0 0 10px #ffc070, 0 0 22px rgba(255, 170, 80, .7), inset 0 0 10px rgba(255, 170, 80, .45), 0 14px 30px rgba(0, 0, 0, .55);
+  animation: hl-neon-on 1.4s steps(1, end) both;
+  transition: transform .3s cubic-bezier(.3, 1.5, .5, 1), box-shadow .3s ease;
 }
-.hl-knob::before { /* the polished ring */
-  content: ""; position: absolute; inset: 7px; border-radius: 50%;
-  background: conic-gradient(from 210deg, #fff0c8, #b8893d 25%, #f6dca2 50%, #8a6226 75%, #fff0c8);
-  box-shadow: inset 0 1px 2px rgba(255, 255, 255, .6), inset 0 -2px 3px rgba(0, 0, 0, .35);
+.hl-drop::before, .hl-drop::after { /* the little mounting screws */
+  content: ""; position: absolute; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f6dca2, #6e4e1f); box-shadow: 0 0 0 1px rgba(0, 0, 0, .4);
 }
-.hl-face {
-  position: relative; width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; align-content: center; gap: 1px;
-  background: radial-gradient(circle at 50% 38%, #fff3d0, #f3c46e 45%, #b6651f 100%);
-  box-shadow: inset 0 2px 6px rgba(0, 0, 0, .45), 0 0 14px rgba(255, 196, 100, .7);
-  color: #5a1418; animation: hl-glow 2.6s ease-in-out infinite;
+.hl-drop::before { left: 9px; } .hl-drop::after { right: 9px; }
+.hl-drop:focus-visible { outline: 2px dashed #ffe3b8; outline-offset: 6px; }
+.hl-neon { display: grid; justify-items: center; line-height: 1; }
+.hl-neon-script {
+  font-family: "Pinyon Script", cursive; font-size: 32px; color: #fff0ec; padding: 0 4px;
+  text-shadow: 0 0 2px #fff, 0 0 7px #ff8a8a, 0 0 16px #ff5a6e, 0 0 32px #ff3d5e, 0 0 50px rgba(255, 61, 94, .6);
+  animation: hl-flicker 6s linear 2s infinite;
 }
-.hl-face svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.hl-face b { font: 700 15px/1 "Oswald", sans-serif; letter-spacing: .04em; }
-@keyframes hl-glow { 50% { box-shadow: inset 0 2px 6px rgba(0, 0, 0, .45), 0 0 24px rgba(255, 200, 110, 1); } }
-/* hover: the knob turns back, the words race round */
-.hl-drop:hover .hl-knob { rotate: -50deg; box-shadow: 0 12px 26px rgba(0, 0, 0, .6), 0 0 0 1px rgba(255, 236, 200, .5), 0 0 44px rgba(240, 190, 110, .6); }
-.hl-drop:hover .hl-face { rotate: 50deg; transition: rotate .6s cubic-bezier(.3, 1.5, .5, 1); } /* keep "1950" upright */
-.hl-face { transition: rotate .6s cubic-bezier(.3, 1.5, .5, 1); }
-.hl-drop:hover .hl-dial-words { animation-duration: 3s; }
-.hl-drop:active .hl-knob { scale: .94; }
+.hl-neon-year { margin-top: 2px; font: 600 11px/1 "Manrope", sans-serif; letter-spacing: .34em; text-transform: uppercase; color: #ffe7c2; display: flex; align-items: baseline; gap: 8px; text-shadow: 0 0 6px rgba(255, 190, 100, .9); }
+.hl-neon-year b { font: 700 22px/1 "Oswald", sans-serif; letter-spacing: .08em; color: #fff4dd; text-shadow: 0 0 3px #fff, 0 0 9px #ffc46e, 0 0 20px #ff9f3a, 0 0 36px rgba(255, 140, 40, .7); }
+.hl-drop:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 0 6px #fff2dc, 0 0 16px #ffc070, 0 0 36px rgba(255, 170, 80, .9), inset 0 0 14px rgba(255, 170, 80, .6), 0 16px 34px rgba(0, 0, 0, .6); }
+.hl-drop:hover .hl-neon-script { text-shadow: 0 0 3px #fff, 0 0 10px #ff9a9a, 0 0 22px #ff5a6e, 0 0 44px #ff3d5e, 0 0 70px rgba(255, 61, 94, .8); }
+.hl-drop:active { transform: scale(.97); }
+/* switching on: a couple of stuttering flashes, then it holds */
+@keyframes hl-neon-on { 0% { opacity: .15; } 12% { opacity: 1; } 18% { opacity: .2; } 30% { opacity: 1; } 34% { opacity: .35; } 46%, 100% { opacity: 1; } }
+/* now and then the script tube buzzes and dips, like an old sign */
+@keyframes hl-flicker { 0%, 90%, 93%, 96%, 100% { opacity: 1; } 91.5% { opacity: .35; } 94.5% { opacity: .6; } }
 .hl-quiet {
   position: absolute; right: 22px; bottom: 20px; padding: 8px 4px; background: none; border: 0; cursor: pointer;
   font: 600 12px/1 "Manrope", sans-serif; letter-spacing: .14em; text-transform: uppercase;
