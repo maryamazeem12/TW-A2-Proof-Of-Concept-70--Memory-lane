@@ -131,7 +131,7 @@
     if (pen) pen.animate([{ translate: "0 0", rotate: "0deg" }, { translate: "-14px -7px", rotate: "-4deg" }, { translate: "8px 0", rotate: "2deg" }, { translate: "0 0", rotate: "0deg" }], { duration: 300 });
   });
 
-  const FEEL = { Joyful: ["☀", "✦"], Tearful: ["💧"], Peaceful: ["❀", "✿"], Laughing: ["😄", "✦"] };
+  const FEEL = { Joyful: ["☀", "✦"], Tearful: ["✧"], Peaceful: ["❀", "✿"], Laughing: ["♪", "✦"] };
   $("#f-feel").addEventListener("click", (e) => {
     const b = e.target.closest("[data-v]");
     if (!b) return;

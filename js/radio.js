@@ -301,7 +301,7 @@ async function playIndex(i) {
       setTuning(false);
       showPlaying(false);
       $("#now-name").textContent = "This station isn't broadcasting right now";
-      $("#now-meta").textContent = "Try the next one ⏭";
+      $("#now-meta").textContent = "Try the next one →";
       return;
     }
   }
@@ -479,7 +479,10 @@ $("#birth").addEventListener("change", () => {
 $("#mute").addEventListener("click", () => {
   const m = muted = !muted;
   if (audio) audio.muted = m;
-  $("#mute").innerHTML = m ? "&#128263;" : "&#128264;";
+  /* speaker line icon; when muted the sound waves become a small cross */
+  $("#mute").innerHTML = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor"/>' +
+    (m ? '<path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'
+       : '<path d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>') + "</svg>";
   $("#mute").setAttribute("aria-pressed", String(m));
 });
 

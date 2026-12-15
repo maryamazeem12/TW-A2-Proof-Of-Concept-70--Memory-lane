@@ -152,7 +152,7 @@ $("#memory-form").addEventListener("submit", e => {
   const ok = save([...entries(), entry]);
   if (!ok) { $("#form-msg").textContent = "This device's storage is full — try a smaller photo."; return; }
   $("#memory-form").reset(); form.photo = null;
-  $("#p-photo").innerHTML = "&#128247;<br>+ add an old photo";
+  $("#p-photo").innerHTML = '<span><svg class="ico cam" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h3.2L9 6h6l1.8 2.5H20V18H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><br>+ add an old photo</span>';
   $("#form-msg").textContent = "Sealed! Your memory is pinned on the wall.";
   if (window.MLCelebrate) { const r = document.querySelector(".wax").getBoundingClientRect(); MLCelebrate(r.left + r.width / 2, r.top); }
   filters.who = "All"; filters.decade = 0; filters.q = ""; selected = entry.id;
