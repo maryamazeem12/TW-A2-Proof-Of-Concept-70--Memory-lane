@@ -1,0 +1,15 @@
+/* =========================================================
+   Memory Lane — FAMILY page top banner: the memory carousel.
+   Goes with js/family-wheel.js. To switch off, remove both
+   lines from family.html.
+   ========================================================= */
+#frames.fcw { display: block; position: relative; }
+#frames.fcw .frame-btn { position: absolute; margin: 0; animation: none !important; transform-origin: 50% 100% !important; }
+#frames.fcw .cords { visibility: hidden; } /* nothing hangs on a turning ring */
+
+/* the gold ring the portraits ride on */
+.fcw-ring { position: absolute; z-index: 0; border-radius: 50%; border: 3px solid #C9973F; box-shadow: inset 0 0 0 5px rgba(201, 151, 63, .18), 0 10px 22px rgba(58, 38, 24, .12); pointer-events: none; }
+
+/* whoever is at the front stands out */
+#frames.fcw .frame-btn .plaque { transition: box-shadow .4s; }
+#frames.fcw .frame-btn.fcw-front .plaque { box-shadow: 0 0 0 3px #7B1E24, 0 8px 18px rgba(58, 38, 24, .25); }

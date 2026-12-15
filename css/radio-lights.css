@@ -1,0 +1,36 @@
+/* =========================================================
+   Memory Lane — RADIO banner, fairy lights.
+   Goes with js/radio-lights.js.
+   ========================================================= */
+.room.rl-on { position: relative; overflow: hidden; isolation: isolate; }
+.rm-on .room.rl-on { padding-top: 84px; }
+.rl-on > .container { position: relative; z-index: 2; }
+
+/* evening sky */
+.rl-dusk { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .45; transition: opacity 1.6s ease;
+  background: linear-gradient(#24123A, rgba(74, 31, 61, .75) 55%, rgba(36, 18, 58, .9)); }
+.rl-live .rl-dusk { opacity: .85; }
+
+.rl-lights { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.rl-lights svg { position: absolute; left: 0; top: 0; width: 100%; height: 130px; overflow: visible; fill: none; stroke: rgba(255, 236, 200, .45); stroke-width: 1.4; }
+
+/* side strands sway like they're in a breeze */
+.rl-strand { position: absolute; top: 0; width: 1px; background: rgba(255, 236, 200, .35); transform-origin: top; animation: rl-sway 6s ease-in-out infinite; }
+@keyframes rl-sway { 0%, 100% { rotate: -1.8deg; } 50% { rotate: 1.8deg; } }
+
+/* the bulbs: they switch on one by one, then twinkle */
+.rl-bulb { position: absolute; width: 10px; height: 13px; margin: 0 0 0 -5px; border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%; background: var(--c);
+  box-shadow: 0 0 8px 2px var(--c), 0 0 22px 7px color-mix(in srgb, var(--c) 45%, transparent);
+  animation: rl-on .6s ease-out calc(var(--n) * 35ms) both, rl-twinkle 2.8s ease-in-out calc(var(--n) * -.37s) infinite; }
+@keyframes rl-on { from { opacity: 0; scale: .2; } }
+@keyframes rl-twinkle { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(.6); } }
+
+/* while music plays, the light runs along the string */
+.rl-live .rl-bulb { animation: rl-chase .9s ease-in-out calc(var(--k) * -.3s) infinite; }
+@keyframes rl-chase { 0%, 100% { filter: brightness(.55); scale: .85; } 35% { filter: brightness(1.35); scale: 1.35; } }
+
+/* warm glow around the cassette */
+.rl-on .room-grid::before { transition: box-shadow 1.2s; }
+.rl-live .room-grid::before { box-shadow: inset 0 2px 0 rgba(255, 255, 255, .18), 0 0 70px 10px rgba(255, 190, 100, .5); }
+
+.rl-still .rl-bulb, .rl-still .rl-strand { animation: none; }

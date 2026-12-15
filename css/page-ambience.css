@@ -1,0 +1,24 @@
+/* =========================================================
+   Memory Lane — section ambience used on several pages.
+     .pa-sweep  cream sections: a slow, soft sweep of light
+     .pa-rings  burgundy sections: faint sound-wave rings pulse out
+   Both are light overlays that never cover text strongly.
+   Animation only. Goes with js/page-ambience.js.
+   ========================================================= */
+.pa-sweep, .pa-rings { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+
+.pa-sweep { mix-blend-mode: soft-light; }
+.pa-sweep::before { content: ""; position: absolute; top: -20%; bottom: -20%; left: -45%; width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(255, 250, 235, .55) 45%, rgba(255, 255, 245, .75) 50%, rgba(255, 250, 235, .55) 55%, transparent);
+  transform: skewX(-16deg); animation: pa-sweep 14s ease-in-out infinite; }
+@keyframes pa-sweep { 0% { translate: 0 0; } 55%, 100% { translate: 330% 0; } }
+
+.pa-rings i { position: absolute; left: 50%; top: 50%; width: 260px; height: 260px; margin: -130px 0 0 -130px; border-radius: 50%;
+  border: 1.5px solid rgba(240, 201, 122, .16); opacity: 0; animation: pa-ring 9s cubic-bezier(.25, .6, .35, 1) infinite; }
+.pa-rings i:nth-child(2) { animation-delay: 3s; }
+.pa-rings i:nth-child(3) { animation-delay: 6s; }
+@keyframes pa-ring { 0% { transform: scale(.4); opacity: 0; } 15% { opacity: 1; } 100% { transform: scale(5.5); opacity: 0; } }
+
+.pa-sweep.is-paused::before, .pa-rings.is-paused i { animation-play-state: paused; }
+html.no-motion .pa-sweep, html.no-motion .pa-rings { display: none; }
+@media (prefers-reduced-motion: reduce) { .pa-sweep, .pa-rings { display: none; } }

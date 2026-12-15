@@ -1,0 +1,24 @@
+/* =========================================================
+   Memory Lane — FAMILY page: the little player that appears
+   when a portrait is clicked. Goes with js/family-play.js.
+   ========================================================= */
+.pp-bar { position: fixed; z-index: 60; left: 50%; bottom: 18px; translate: -50% 0; display: flex; align-items: center; gap: 14px; width: min(430px, calc(100% - 28px)); box-sizing: border-box; padding: 8px 12px 8px 8px; border-radius: 50px; background: #123F44; border: 1px solid #E9BE62; box-shadow: 0 10px 26px rgba(6, 30, 34, .4); color: #FBF0D8; animation: pp-up .5s cubic-bezier(.3, 1.5, .4, 1); }
+.pp-bar[hidden] { display: none; }
+@keyframes pp-up { from { translate: -50% 120%; opacity: 0; } }
+.pp-bar button { flex: 0 0 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer; font-size: 1rem; }
+.pp-bar .pp-toggle { background: #E9BE62; color: #123F44; }
+.pp-bar .pp-close { flex-basis: 32px; height: 32px; background: transparent; color: #FBF0D8; font-size: 1.3rem; line-height: 1; }
+.pp-bar button:focus-visible { outline: 3px solid #FBF0D8; outline-offset: 2px; }
+.pp-text { flex: 1; min-width: 0; }
+.pp-text b, .pp-text small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pp-text b { font-family: var(--f-display); font-weight: 400; font-size: 1.02rem; }
+.pp-text small { color: #B9D2CC; font-size: .74rem; }
+.pp-beat { display: flex; align-items: flex-end; gap: 3px; height: 22px; }
+.pp-beat i { width: 4px; height: 100%; border-radius: 3px; background: #E9BE62; transform-origin: bottom; scale: 1 .2; }
+.pp-on .pp-beat i { animation: pp-beat .6s ease-in-out infinite alternate; }
+.pp-on .pp-beat i:nth-child(2) { animation-delay: -.45s; }
+.pp-on .pp-beat i:nth-child(3) { animation-delay: -.2s; }
+.pp-on .pp-beat i:nth-child(4) { animation-delay: -.5s; }
+@keyframes pp-beat { to { scale: 1 1; } }
+html.no-motion .pp-bar, html.no-motion .pp-on .pp-beat i { animation: none; }
+@media (prefers-reduced-motion: reduce) { .pp-bar, .pp-on .pp-beat i { animation: none; } }

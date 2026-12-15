@@ -1,0 +1,17 @@
+/* =========================================================
+   Memory Lane — HOME, ambience for "Three steps back in time".
+   Three soft spots of warm light drift and breathe behind the
+   steps. Animation only. Goes with js/home-ambience.js.
+   ========================================================= */
+.ha-glow { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.ha-glow i { position: absolute; border-radius: 50%; filter: blur(50px); opacity: .55; }
+.ha-glow i:nth-child(1) { width: 420px; height: 420px; left: 4%;  top: 18%; background: rgba(240, 190, 120, .55); animation: ha-a 19s ease-in-out infinite; }
+.ha-glow i:nth-child(2) { width: 360px; height: 360px; left: 40%; top: 40%; background: rgba(230, 150, 140, .38); animation: ha-b 23s ease-in-out infinite; }
+.ha-glow i:nth-child(3) { width: 460px; height: 460px; right: 2%; top: 8%;  background: rgba(245, 205, 130, .5);  animation: ha-c 27s ease-in-out infinite; }
+@keyframes ha-a { 50% { transform: translate(90px, -40px) scale(1.18); opacity: .8; } }
+@keyframes ha-b { 50% { transform: translate(-80px, 50px) scale(.85); opacity: .35; } }
+@keyframes ha-c { 50% { transform: translate(-60px, 70px) scale(1.12); opacity: .75; } }
+.ha-glow.is-paused i { animation-play-state: paused; }
+@media (max-width: 700px) { .ha-glow i { filter: blur(36px); scale: .6; } }
+html.no-motion .ha-glow i { animation: none; }
+@media (prefers-reduced-motion: reduce) { .ha-glow i { animation: none; } }

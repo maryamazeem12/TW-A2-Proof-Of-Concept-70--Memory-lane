@@ -1,0 +1,9 @@
+/* =========================================================
+   Memory Lane — SETTINGS page, slight extra zoom-out.
+   (css/settings-layout.css set .88 / .96 before.)
+   To switch off, remove this file's line from settings.html.
+   ========================================================= */
+.settings-page > .container { zoom: .8; }
+@media (max-width: 640px) {
+  .settings-page > .container { zoom: .92; }
+}

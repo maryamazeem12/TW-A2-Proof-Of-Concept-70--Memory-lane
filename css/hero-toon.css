@@ -1,0 +1,78 @@
+/* =========================================================
+   Home hero — cartoon Grandma and her girl. Pairs with js/hero-toon.js.
+   ========================================================= */
+.home .hero.hero-toon { position: relative; display: block; margin: 0; padding: 0; overflow: hidden; isolation: isolate;
+  height: calc(100vh - 76px); height: calc(100svh - 76px); min-height: 560px; max-height: 820px;
+  background:
+    radial-gradient(ellipse 55% 75% at 28% 45%, rgba(255, 184, 105, .26), transparent 70%),
+    radial-gradient(ellipse 120% 100% at 35% 40%, transparent 45%, rgba(14, 5, 3, .65) 100%),
+    linear-gradient(0deg, #24100a 0, #3d1e13 11%, #170905 11% 11.5%, transparent 11.5%),
+    repeating-linear-gradient(90deg, #4d201e 0 38px, #522321 38px 40px, #4d201e 40px 76px); }
+
+.toon-scene { position: absolute; left: 0; bottom: 0; width: 58%; height: 96%; z-index: 1; }
+.toon-svg { width: 100%; height: 100%; display: block; overflow: visible; }
+
+.tn-phone { cursor: pointer; outline: none; }
+.tn-phone:hover .tn-screen, .tn-phone:focus-visible .tn-screen { filter: brightness(1.25); }
+.tn-phone:focus-visible rect:first-child { stroke: #fff; stroke-width: 4; }
+.tn-notes text { opacity: 0; animation: tn-note 3.4s ease-out forwards; filter: drop-shadow(0 0 5px rgba(255, 190, 100, .8)); }
+@keyframes tn-note { 0% { opacity: 0; transform: translate(0, 0); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), -190px); } }
+
+.home .hero-toon .pm-dust { z-index: 2; }
+.home .hero-toon .pm-trail { display: none; }
+
+.home .hero-toon > .container { position: relative; z-index: 3; height: 100%; display: flex; align-items: center; justify-content: flex-end; pointer-events: none; }
+.home .hero-toon .hero-copy { width: min(440px, 42%); text-align: left; pointer-events: auto; }
+@media (min-width: 1000px) { .home .hero-toon .neon-title em.neon { white-space: nowrap; } }
+@media (min-width: 801px) { .home .hero-toon .hero-copy { margin-right: calc(-1 * clamp(0px, 3vw, 48px)); } } /* sits a little further right, clear of the radio */
+.home .hero-toon .neon-title { margin: 0; }
+.home .hero-toon .neon-title em.neon { display: block; }
+.home .hero-toon .neon-tube { margin: 6px 0 16px .2em; }
+.toon-line { color: #F9EBD0; font-size: 1.15rem; line-height: 1.6; margin: 0 0 18px; }
+
+/* "now playing" ticket */
+.toon-now { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 18px; padding: 7px 18px 7px 7px; border-radius: 30px;
+  background: rgba(20, 8, 5, .45); border: 1px solid rgba(227, 184, 107, .5); color: #FFE9C2; font-weight: 700; }
+.toon-era { background: #E3B86B; color: #3a1410; border-radius: 20px; padding: 3px 10px; font-size: .82rem; }
+.toon-now.pop { animation: tn-pop .6s cubic-bezier(.2, 1.6, .4, 1); }
+@keyframes tn-pop { from { transform: scale(.7) rotate(-4deg); opacity: 0; } }
+
+.toon-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.toon-play, .toon-next { font: inherit; font-weight: 700; cursor: pointer; border-radius: 40px; padding: 12px 22px; transition: transform .3s ease, box-shadow .3s ease; }
+.toon-play { background: linear-gradient(180deg, #FFE3AE, #E3B86B); color: #3a1410; border: 2px solid #E3B86B; box-shadow: 0 8px 24px rgba(227, 160, 70, .4); }
+.toon-next { background: transparent; color: #FFE9C2; border: 2px solid #E3B86B; }
+.toon-play:hover, .toon-next:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(255, 180, 80, .5); }
+.toon-play:focus-visible, .toon-next:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+@media (max-width: 800px) {
+  .home .hero.hero-toon { height: auto; max-height: none; min-height: 0; }
+  .toon-scene { position: relative; width: 100%; height: auto; aspect-ratio: 900 / 640; }
+  .home .hero-toon > .container { display: block; height: auto; padding-top: 14px; padding-bottom: 34px; }
+  .home .hero-toon .hero-copy { width: 100%; text-align: center; }
+  .home .hero-toon .neon-tube { margin: 6px auto 14px; }
+  .toon-actions { justify-content: center; }
+  .home .hero.hero-toon { background: repeating-linear-gradient(90deg, #5a2522 0 34px, #632a26 34px 68px); }
+}
+
+html.no-motion .toon-now.pop { animation: none; }
+@media (prefers-reduced-motion: reduce) { .toon-now.pop { animation: none; } }
+
+/* ---------- Grandma and her girl on the sofa ---------- */
+.pair image { filter: saturate(1.02) brightness(.97); }
+.pair-breathe { transform-origin: 455px 505px; animation: pair-breathe 5.5s ease-in-out infinite; }
+@keyframes pair-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.012); } }
+.pair-notes text { opacity: 0; text-shadow: 0 0 10px rgba(255, 170, 70, .9); }
+.is-playing .pair-notes text { animation: pair-note 4.8s ease-out infinite; }
+.pair-notes text:nth-child(2) { animation-delay: 1.2s !important; }
+.pair-notes text:nth-child(3) { animation-delay: 2.4s !important; }
+.pair-notes text:nth-child(4) { animation-delay: 3.6s !important; }
+@keyframes pair-note { 0% { opacity: 0; transform: translateY(0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-110px); } }
+html.no-motion .pair-breathe, html.no-motion .pair-notes text { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .pair-breathe, .pair-notes text { animation: none !important; } }
+/* the words sit further to the right on wide screens */
+@media (min-width: 801px) {
+  .home .hero-toon > .container { max-width: none; width: 100%; padding-right: 2.5vw; }
+  .home .hero-toon .hero-copy { margin-right: 0; width: min(440px, 40%); }
+}
+/* brought slightly in from the right-hand edge */
+@media (min-width: 1100px) { .home .hero-toon > .container { padding-right: 7vw; } }

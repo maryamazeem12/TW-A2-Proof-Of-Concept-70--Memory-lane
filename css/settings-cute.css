@@ -1,0 +1,5 @@
+/* =========================================================
+   Memory Lane — SETTINGS page: room for the line-drawn face
+   on narrow screens. Goes with js/settings-cute.js.
+   ========================================================= */
+.settings-page.has-cute.sg-below { padding-bottom: 300px; }

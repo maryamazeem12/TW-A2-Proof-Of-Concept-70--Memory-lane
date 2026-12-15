@@ -1,0 +1,79 @@
+/* =========================================================
+   Memory Lane — DIARY page turners, keepsake restyle.
+     Earlier / Next  torn-from-the-diary paper tabs: ruled lines,
+                     a margin rule, and a dog-eared corner that
+                     lifts further when you point at it
+     page count      a small bookplate with notched corners and
+                     a double gold frame
+     New memory      a gold ribbon with a swallowtail end, held
+                     by a burgundy wax seal
+   Pure CSS. To switch off, remove this file's line from
+   diary.html.
+   ========================================================= */
+
+/* ---- paper page tabs ---- */
+.write .pg-nav button[data-go] { --fold: 13px; border-radius: 4px; color: #5A1418; gap: 8px;
+  font-family: var(--f-accent); font-style: italic; font-weight: 500; font-size: 1.02rem; letter-spacing: 0;
+  background:
+    linear-gradient(90deg, transparent 30px, rgba(201, 80, 80, .35) 30px 31px, transparent 31px),
+    repeating-linear-gradient(180deg, transparent 0 10px, rgba(120, 150, 175, .16) 10px 11px),
+    linear-gradient(170deg, #FFFBF0, #F4E6C8);
+  box-shadow: inset 0 0 0 1px rgba(201, 151, 63, .55), inset 0 -6px 10px rgba(180, 140, 80, .14);
+  transition: translate .3s cubic-bezier(.3, 1.6, .5, 1), clip-path .45s cubic-bezier(.3, 1.4, .5, 1); }
+.write .pg-nav button[data-go="-1"] { padding: 5px 18px 5px 8px;
+  clip-path: polygon(var(--fold) 0, 100% 0, 100% 100%, 0 100%, 0 var(--fold)); }
+.write .pg-nav button[data-go="1"] { padding: 5px 8px 5px 18px;
+  clip-path: polygon(0 0, calc(100% - var(--fold)) 0, 100% var(--fold), 100% 100%, 0 100%); }
+.write .pg-nav button[data-go="1"] { background:
+    linear-gradient(90deg, transparent calc(100% - 31px), rgba(201, 80, 80, .35) calc(100% - 31px) calc(100% - 30px), transparent calc(100% - 30px)),
+    repeating-linear-gradient(180deg, transparent 0 10px, rgba(120, 150, 175, .16) 10px 11px),
+    linear-gradient(190deg, #FFFBF0, #F4E6C8); }
+/* the folded-over corner (the back of the page) */
+.write .pg-nav button[data-go]::before { content: ""; position: absolute; top: 0; width: var(--fold); height: var(--fold); pointer-events: none;
+  transition: width .45s cubic-bezier(.3, 1.4, .5, 1), height .45s cubic-bezier(.3, 1.4, .5, 1); }
+.write .pg-nav button[data-go="-1"]::before { left: 0; background: linear-gradient(135deg, transparent 50%, #E7D2A6 50%, #D9BE86); box-shadow: 2px 2px 3px rgba(90, 50, 20, .18); }
+.write .pg-nav button[data-go="1"]::before { right: 0; background: linear-gradient(225deg, transparent 50%, #E7D2A6 50%, #D9BE86); box-shadow: -2px 2px 3px rgba(90, 50, 20, .18); }
+.write .pg-nav button[data-go]:hover:not(:disabled) { --fold: 20px; }
+/* the arrows become inked, hand-drawn marks */
+.write .pg-nav button[data-go] i { width: 24px; height: 24px; background: none; color: #7B1E24; font-size: 1.25rem; font-family: var(--f-accent); }
+/* waiting (first or last page): faded paper, corner flat */
+.write .pg-nav button[data-go]:disabled { --fold: 0px; outline: 0; opacity: .5; color: #7B4A4E; animation: none;
+  box-shadow: inset 0 0 0 1px rgba(123, 30, 36, .3); }
+.write .pg-nav button[data-go]:disabled i { background: none; color: #7B4A4E; }
+.write .pg-nav button[data-go]::after { background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .55), transparent); }
+
+/* ---- the page count: a small bookplate ---- */
+.write .pg-nav .pg-count { position: relative; border-block: 0; border-radius: 0; padding: 7px 20px; color: #5A1418;
+  background: #FFF8E8;
+  box-shadow: inset 0 0 0 1px #C9973F, inset 0 0 0 4px #FFF8E8, inset 0 0 0 5px rgba(201, 151, 63, .45);
+  -webkit-mask: radial-gradient(circle 6px at 0 0, #0000 95%, #000) top left / 51% 51% no-repeat, radial-gradient(circle 6px at 100% 0, #0000 95%, #000) top right / 51% 51% no-repeat,
+                radial-gradient(circle 6px at 0 100%, #0000 95%, #000) bottom left / 51% 51% no-repeat, radial-gradient(circle 6px at 100% 100%, #0000 95%, #000) bottom right / 51% 51% no-repeat;
+          mask: radial-gradient(circle 6px at 0 0, #0000 95%, #000) top left / 51% 51% no-repeat, radial-gradient(circle 6px at 100% 0, #0000 95%, #000) top right / 51% 51% no-repeat,
+                radial-gradient(circle 6px at 0 100%, #0000 95%, #000) bottom left / 51% 51% no-repeat, radial-gradient(circle 6px at 100% 100%, #0000 95%, #000) bottom right / 51% 51% no-repeat; }
+.write .pg-nav .pg-count::before, .write .pg-nav .pg-count::after { display: none; }
+
+/* ---- New memory: a gold ribbon held by a wax seal ---- */
+.write .pg-nav .pg-new { border-radius: 4px 0 0 4px; padding: 4px 30px 4px 5px; gap: 10px; color: #4A0F15;
+  font-family: var(--f-accent); font-style: italic; font-weight: 600; font-size: 1.05rem; letter-spacing: 0;
+  background: linear-gradient(180deg, #F9E2A8, #E4B860 50%, #CFA04A);
+  box-shadow: inset 0 2px 0 rgba(255, 245, 210, .7), inset 0 -2px 0 rgba(140, 95, 30, .35), inset 0 0 0 1px #B9863A;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 13px) 50%, 100% 100%, 0 100%); animation: none; }
+/* stitched edge along the ribbon */
+.write .pg-nav .pg-new::before { content: ""; position: absolute; left: 4px; right: 18px; top: 4px; bottom: 4px; pointer-events: none;
+  border-block: 1px dashed rgba(106, 20, 27, .35); }
+/* the wax seal */
+.write .pg-nav .pg-new i { width: 34px; height: 34px; font-size: 1.25rem; font-family: var(--f-display); color: #F3D28C;
+  border-radius: 47% 53% 50% 50% / 52% 46% 54% 48%;
+  background: radial-gradient(circle at 35% 30%, #B23A48, #7B1E24 55%, #4F0E14);
+  box-shadow: inset 0 0 0 3px rgba(0, 0, 0, .14), inset 0 0 0 4px rgba(255, 210, 170, .12), inset 0 0 0 7px rgba(0, 0, 0, .08), 0 2px 4px rgba(60, 10, 14, .35);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, .4), 0 -1px 0 rgba(255, 220, 170, .25);
+  animation: dt-seal 3.8s ease-in-out infinite; }
+@keyframes dt-seal { 50% { box-shadow: inset 0 0 0 3px rgba(0, 0, 0, .14), inset 0 0 0 4px rgba(255, 210, 170, .12), inset 0 0 0 7px rgba(0, 0, 0, .08), 0 2px 4px rgba(60, 10, 14, .35), 0 0 12px 3px rgba(227, 184, 107, .55); } }
+.write .pg-nav .pg-new:hover i { rotate: 0deg; animation: dt-press .5s ease; }
+@keyframes dt-press { 40% { scale: .86; } 100% { scale: 1; } }
+
+@media (max-width: 600px) {
+  .write .pg-nav button[data-go], .write .pg-nav .pg-new { font-size: .95rem; }
+}
+html.no-motion .write .pg-nav .pg-new i { animation: none; }
+@media (prefers-reduced-motion: reduce) { .write .pg-nav .pg-new i { animation: none; } .write .pg-nav button[data-go] { transition: none; } }

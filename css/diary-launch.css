@@ -1,0 +1,52 @@
+/* =========================================================
+   Memory Lane — MEMORY DIARY launch animations: the diary
+   cover opens the page, velvet drapes part on the memory
+   wall, and the writing book opens. Goes with
+   js/diary-launch.js. To switch off, remove both lines from
+   diary.html.
+   ========================================================= */
+
+/* ---------- 1. The page opens like a book cover ---------- */
+.ln-cover { position: fixed; inset: 0; z-index: 9999; perspective: 1800px; cursor: pointer; overflow: hidden; }
+.ln-board { position: absolute; inset: 0; transform-origin: 0 50%; display: grid; place-content: center; justify-items: center; gap: 14px; text-align: center; padding: 24px;
+  background: radial-gradient(ellipse at 50% 45%, rgba(233, 191, 110, .08), transparent 60%), repeating-linear-gradient(90deg, #4A0F15 0 46px, #571219 46px 70px, #420C12 70px 104px);
+  animation: ln-open 1.3s cubic-bezier(.6, 0, .3, 1) 2.1s forwards; }
+.ln-board::before { content: ""; position: absolute; inset: 22px; border: 2px solid #C9973F; outline: 1px solid rgba(201, 151, 63, .55); outline-offset: -10px; border-radius: 10px; }
+.ln-board::after { content: ""; position: absolute; top: 0; bottom: 0; left: 46px; width: 3px; background: linear-gradient(#8A6428, #F3D28C, #8A6428); }
+@keyframes ln-open { to { transform: rotateY(-105deg); opacity: 0; } }
+.ln-gone { animation: ln-fade .3s forwards; }
+@keyframes ln-fade { to { opacity: 0; visibility: hidden; } }
+
+/* gold record medallion that draws itself */
+.ln-seal { width: 132px; height: 132px; overflow: visible; }
+.ln-seal circle, .ln-seal path { fill: none; stroke: #E9BF6E; stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: ln-draw 1.1s ease-in-out forwards; }
+.ln-seal circle + circle { animation-delay: .15s; }
+.ln-seal path { animation-delay: .45s; stroke-width: 3; }
+@keyframes ln-draw { to { stroke-dashoffset: 0; } }
+.ln-title { margin: 0; font-family: var(--f-script); font-size: clamp(2.8rem, 9vw, 5.2rem); line-height: 1.2; color: #F3D28C; clip-path: inset(-20% 100% -20% 0); animation: ln-write 1.2s cubic-bezier(.45, .05, .4, 1) .5s forwards; }
+@keyframes ln-write { to { clip-path: inset(-20% -5% -20% 0); } }
+.ln-sub { margin: 0; font-family: var(--f-label); font-size: .72rem; letter-spacing: .28em; text-transform: uppercase; color: #F5ECD9; opacity: 0; animation: ln-in .7s ease 1.3s forwards; }
+@keyframes ln-in { from { opacity: 0; translate: 0 10px; } to { opacity: .85; translate: 0 0; } }
+
+/* petals and notes that burst out as the cover opens */
+.ln-bit { position: absolute; left: 50%; top: 50%; line-height: 1; font-size: 1.5rem; color: #E9BF6E; opacity: 0; pointer-events: none; animation: ln-burst 1.5s cubic-bezier(.15, .7, .3, 1) 2.3s forwards; }
+@keyframes ln-burst { 0% { opacity: 1; translate: -50% -50%; scale: .4; } 70% { opacity: 1; } 100% { opacity: 0; translate: var(--x) var(--y); scale: 1.2; rotate: var(--r); } }
+
+/* ---------- 2. Velvet drapes part on the memory wall ---------- */
+.wall { position: relative; }
+.ln-drapes { position: absolute; inset: 0; z-index: 30; overflow: hidden; pointer-events: none; }
+.ln-drape { position: absolute; top: 0; bottom: 0; width: 50.5%; background: repeating-linear-gradient(90deg, #2C3418 0 26px, #46512A 26px 48px, #333C1C 48px 70px); transition: translate 1.9s cubic-bezier(.7, 0, .2, 1) .35s, scale 1.9s cubic-bezier(.7, 0, .2, 1) .35s; }
+.ln-drape:first-child { left: 0; border-right: 3px solid #C9973F; transform-origin: 0 0; box-shadow: 14px 0 30px rgba(0, 0, 0, .4); }
+.ln-drape:last-of-type { right: 0; border-left: 3px solid #C9973F; transform-origin: 100% 0; box-shadow: -14px 0 30px rgba(0, 0, 0, .4); }
+.ln-open .ln-drape:first-child { translate: -102% 0; scale: .7 1; }
+.ln-open .ln-drape:last-of-type { translate: 102% 0; scale: .7 1; }
+
+/* ---------- 3. The writing book opens its covers ---------- */
+.ln-doors { position: absolute; inset: -2px; z-index: 20; perspective: 1800px; pointer-events: none; }
+.ln-door { position: absolute; top: 0; bottom: 0; width: 50%; background: linear-gradient(135deg, #8E252E, #5A1016); border: 2px solid #C9973F; box-shadow: inset 0 0 0 8px #6E1820, inset 0 0 0 9px rgba(243, 210, 140, .6); transition: transform 1.6s cubic-bezier(.65, 0, .25, 1) .3s, opacity .5s ease 1.4s; }
+.ln-door:first-child { left: 0; transform-origin: 0 50%; border-radius: 20px 0 0 20px; }
+.ln-door:last-of-type { right: 0; transform-origin: 100% 50%; border-radius: 0 20px 20px 0; }
+.ln-clasp { position: absolute; left: 50%; top: 34%; width: 92px; height: 92px; margin: -46px 0 0 -46px; z-index: 1; display: grid; place-items: center; border-radius: 50%; background: linear-gradient(135deg, #F8E0A4, #C9973F); color: #5A1016; font-family: var(--f-script); font-size: 2.2rem; transition: scale .45s cubic-bezier(.5, -.6, .7, 1), opacity .45s; }
+.ln-open .ln-door:first-child { transform: rotateY(-100deg); opacity: 0; }
+.ln-open .ln-door:last-of-type { transform: rotateY(100deg); opacity: 0; }
+.ln-open .ln-clasp { scale: 0; opacity: 0; }

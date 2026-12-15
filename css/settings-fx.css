@@ -1,0 +1,34 @@
+/* =========================================================
+   Memory Lane — SETTINGS page: the rotary phone comes alive.
+   Goes with js/settings-fx.js. To switch off, remove both
+   lines from settings.html.
+   ========================================================= */
+
+/* theatre bulbs chasing round the dial */
+.se-bulbs { position: absolute; inset: -22px; z-index: 1; pointer-events: none; }
+.se-bulbs i { position: absolute; width: 8px; height: 8px; margin: -4px; border-radius: 50%; background: #7A4A22; animation: se-chase 1.5s steps(1) infinite; }
+.se-bulbs i:nth-child(3n + 2) { animation-delay: -1s; }
+.se-bulbs i:nth-child(3n) { animation-delay: -.5s; }
+@keyframes se-chase { 0% { background: #FFD368; scale: 1.35; } 34%, 100% { background: #7A4A22; scale: 1; } }
+
+/* notes and stars drifting up behind everything */
+.se-drift { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.se-drift span { position: absolute; bottom: -40px; color: #E3B86B; opacity: 0; animation: se-rise linear infinite; }
+@keyframes se-rise { 0% { translate: 0 0; rotate: -20deg; opacity: 0; } 12% { opacity: .65; } 50% { translate: 30px -45vh; rotate: 16deg; } 88% { opacity: .5; } 100% { translate: -10px -95vh; rotate: -14deg; opacity: 0; } }
+
+/* sound rings and stars thrown out by the dial */
+.se-ring { position: absolute; inset: 0; z-index: 0; border-radius: 50%; border: 3px solid #E3B86B; pointer-events: none; }
+.se-star { position: absolute; left: 50%; top: 50%; z-index: 5; margin: -8px; width: 16px; height: 16px; pointer-events: none; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+
+/* a gold flourish under "comfort" */
+.settings-page h1 em { position: relative; }
+.se-swash { position: absolute; left: 0; bottom: -.14em; width: 100%; height: .28em; overflow: visible; pointer-events: none; }
+.se-swash path { fill: none; stroke: #E3B86B; stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+
+/* the buttons and notes lift when touched */
+.side-notes dd { transition: translate .3s, color .3s; }
+.side-notes dd:hover { translate: -8px 0; color: #FFD368; }
+
+@media (max-width: 640px) { .se-bulbs { inset: -15px; } .se-bulbs i { width: 6px; height: 6px; margin: -3px; } }
+@media (prefers-reduced-motion: reduce) { .se-bulbs i, .se-drift span { animation: none; } }
+html.no-motion .se-bulbs i, html.no-motion .se-drift span { animation: none; }

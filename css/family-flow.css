@@ -1,0 +1,34 @@
+/* =========================================================
+   Memory Lane — FAMILY page top banner: the golden-years seal
+   and flowing sound waves. Goes with js/family-flow.js. To
+   switch off, remove both lines from family.html.
+   ========================================================= */
+
+/* gold sound waves rolling behind the record */
+.fl-waves { position: absolute; z-index: 0; left: 0; bottom: 34px; width: 100%; height: 190px; overflow: hidden; pointer-events: none; animation: fl-in 2s ease 1.2s backwards;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
+.fl-waves path { fill: none; stroke: #E9BE62; stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+.fl-waves g { animation: fl-roll 9s linear infinite; }
+.fl-waves g:nth-of-type(1) { opacity: .65; }
+.fl-waves g:nth-of-type(2) { opacity: .4; animation-duration: 14s; }
+.fl-waves g:nth-of-type(3) { opacity: .25; animation-duration: 20s; animation-direction: reverse; }
+@keyframes fl-roll { to { transform: translateX(-400px); } }
+@keyframes fl-in { from { opacity: 0; scale: 1 0; } }
+
+/* the seal: turning words round the front listener's golden decade */
+.fl-seal { position: absolute; z-index: 3; left: 6%; top: 92px; width: 156px; height: 156px; pointer-events: none; animation: fl-stamp .9s cubic-bezier(.3, 1.6, .4, 1) 1.6s backwards; }
+.fl-seal svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: fl-turn 24s linear infinite; }
+.fl-seal circle { fill: none; stroke: #E9BE62; stroke-width: 1; }
+.fl-seal text { fill: #F3CB72; font-family: var(--f-label); font-size: 12.5px; letter-spacing: 3px; }
+.fl-core { position: absolute; inset: 34px; border-radius: 50%; display: grid; place-content: center; text-align: center; background: #E9BE62; color: #123F44; box-shadow: 0 8px 18px rgba(6, 30, 34, .35); }
+.fl-core b { display: block; font-family: var(--f-display); font-weight: 400; font-size: 1.6rem; line-height: 1; }
+.fl-core small { font-family: var(--f-label); font-size: .5rem; letter-spacing: .14em; margin-top: 4px; }
+@keyframes fl-turn { to { rotate: 360deg; } }
+@keyframes fl-stamp { from { opacity: 0; scale: 1.8; rotate: -40deg; } }
+
+/* no room beside the headline on narrower screens */
+@media (max-width: 1100px) { .fl-seal { display: none; } }
+@media (max-width: 600px) { .fl-waves { height: 130px; } }
+
+html.no-motion .fl-waves, html.no-motion .fl-waves g, html.no-motion .fl-seal, html.no-motion .fl-seal svg { animation: none; }
+@media (prefers-reduced-motion: reduce) { .fl-waves, .fl-waves g, .fl-seal, .fl-seal svg { animation: none; } }

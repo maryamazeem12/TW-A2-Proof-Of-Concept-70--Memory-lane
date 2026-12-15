@@ -1,0 +1,67 @@
+/* =========================================================
+   Memory Lane — FAMILY page: art-deco corners, the golden
+   years timeline and the privacy promises. Goes with
+   js/family-more.js. To switch off, remove both lines from
+   family.html.
+   ========================================================= */
+
+/* art-deco fans that draw themselves in the corners */
+.mr-fan { position: absolute; z-index: 3; width: 62px; height: 62px; overflow: visible; pointer-events: none; }
+.mr-fan path { fill: none; stroke: #C99A3E; stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.3s ease .3s; }
+.mr-on > .mr-fan path { stroke-dashoffset: 0; }
+.mr-fan path:nth-child(2) { transition-delay: .5s; }
+.mr-fan path:nth-child(3) { transition-delay: .7s; }
+.mr-fan path:nth-child(4) { transition-delay: .9s; }
+.mr-fan:nth-of-type(n) { left: var(--l, auto); right: var(--r, auto); top: var(--t, auto); bottom: var(--b, auto); scale: var(--flip, 1 1); }
+.gallery > .mr-fan path { stroke: #E9BE62; }
+
+/* banner: the front name card gives a little pop as it arrives */
+#frames.fcw .frame-btn.fcw-front .plaque { animation: mr-pop .6s cubic-bezier(.3, 1.8, .4, 1); }
+@keyframes mr-pop { from { scale: .82; } }
+
+/* listener card: golden years along a timeline */
+.mr-line { position: relative; max-width: 640px; height: 92px; margin: 30px auto 6px; }
+.mr-track { position: absolute; left: 0; right: 0; top: 46px; height: 2px; background: #C99A3E; transform: scaleX(0); transition: transform 1.2s cubic-bezier(.6, 0, .2, 1); }
+.mr-on .mr-track { transform: none; }
+.mr-tick { position: absolute; top: 41px; width: 2px; height: 12px; margin-left: -1px; background: #C99A3E; }
+.mr-tick span { position: absolute; top: 18px; left: 50%; translate: -50% 0; font-family: var(--f-label); font-size: .7rem; color: #6B5436; }
+.mr-band { position: absolute; top: 40px; height: 14px; border-radius: 14px; background: linear-gradient(90deg, #D9532C, #E9BE62, #155A60); background-size: 200% 100%; transform: scaleX(0); transition: left .7s cubic-bezier(.3, 1.3, .4, 1), width .7s, transform .8s .8s cubic-bezier(.3, 1.4, .4, 1); animation: mr-flow 5s linear infinite alternate; }
+.mr-on .mr-band { transform: none; }
+@keyframes mr-flow { to { background-position: 100% 0; } }
+.mr-disc { position: absolute; top: 30px; width: 34px; height: 34px; margin-left: -17px; border-radius: 50%; border: 2px solid #E9BE62; transition: left .7s cubic-bezier(.3, 1.3, .4, 1);
+  background: radial-gradient(circle, #FFF1D6 0 7%, #D9532C 8% 34%, transparent 35%), conic-gradient(transparent 0 40deg, rgba(255, 241, 214, .35) 70deg, transparent 100deg 220deg, rgba(255, 241, 214, .35) 250deg, transparent 280deg), #1B1210;
+  animation: mr-turn 3s linear infinite; }
+@keyframes mr-turn { to { rotate: 360deg; } }
+.mr-label { position: absolute; top: 0; translate: -50% 0; white-space: nowrap; font-family: var(--f-accent); font-style: italic; font-size: 1.1rem; color: #7B1E24; transition: left .7s cubic-bezier(.3, 1.3, .4, 1); }
+
+/* privacy: a turning ring guards the wax seal */
+.privacy .wax { position: relative; }
+.privacy .wax::after { content: ""; position: absolute; inset: -16px; border-radius: 50%; border: 1.5px dashed #C99A3E; animation: mr-turn 18s linear infinite; }
+
+/* a gold stroke under "never" */
+.privacy h2 em { position: relative; }
+.mr-swash { position: absolute; left: 0; bottom: -.16em; width: 100%; height: .3em; overflow: visible; pointer-events: none; }
+.mr-swash path { fill: none; stroke: #C99A3E; stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 100 100; stroke-dashoffset: 100; transition: stroke-dashoffset 1.4s ease .6s; }
+.mr-on .mr-swash path { stroke-dashoffset: 0; }
+
+/* three promises that turn over into view */
+.mr-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.mr-promises { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; list-style: none; margin: 30px 0 22px; padding: 0; perspective: 800px; }
+.mr-promises li { width: 170px; box-sizing: border-box; padding: 20px 12px 18px; border-radius: 90px 90px 14px 14px; background: #FFF8E8; border: 1px solid #C99A3E; box-shadow: inset 0 0 0 4px #FFF8E8, inset 0 0 0 5px rgba(201, 154, 62, .6), 0 10px 18px rgba(58, 38, 24, .12);
+  opacity: 0; transform: rotateY(90deg); transition: opacity .5s, transform .8s cubic-bezier(.3, 1.5, .4, 1), translate .35s; }
+.mr-on .mr-promises li { opacity: 1; transform: none; }
+.mr-on .mr-promises li:nth-child(2) { transition-delay: .2s, .2s, 0s; }
+.mr-on .mr-promises li:nth-child(3) { transition-delay: .4s, .4s, 0s; }
+.mr-promises li:hover { translate: 0 -8px; }
+.mr-promises svg { display: block; width: 46px; height: 46px; margin: 0 auto 10px; fill: none; stroke: #7B1E24; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.mr-promises svg * { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.2s ease .7s; }
+.mr-on .mr-promises svg * { stroke-dashoffset: 0; }
+.mr-promises b { display: block; font-family: var(--f-display); font-weight: 400; font-size: 1.05rem; color: #3A2618; }
+
+@media (max-width: 600px) { .mr-fan { width: 40px; height: 40px; } .mr-promises { gap: 12px; } .mr-promises li { width: 140px; } .mr-tick span { font-size: .55rem; } .mr-line { margin-inline: 14px; } }
+
+html.no-motion .mr-band, html.no-motion .mr-disc, html.no-motion .privacy .wax::after, html.no-motion #frames .frame-btn .plaque { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .mr-band, .mr-disc, .privacy .wax::after, #frames.fcw .frame-btn.fcw-front .plaque { animation: none; }
+  .mr-fan path, .mr-track, .mr-band, .mr-disc, .mr-label, .mr-swash path, .mr-promises li, .mr-promises svg * { transition: none; }
+}

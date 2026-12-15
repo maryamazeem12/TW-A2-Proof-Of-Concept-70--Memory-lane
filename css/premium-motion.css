@@ -1,0 +1,62 @@
+/* =========================================================
+   Memory Lane — HOMEPAGE premium motion (styles)
+   Pairs with js/premium-motion.js. Only used by index.html.
+   Everything is scoped to html.pm-on / html.pm-pre, so with reduced
+   motion or no JS the page is simply static.
+   ========================================================= */
+
+/* ---------- Lenis smooth scroll (needed by the library) ---------- */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* ---------- Page-load intro ----------
+   The page is held invisible for a moment so it can fade in. If the script
+   never runs (CDN blocked, error), a CSS fail-safe shows the page after 3.5s. */
+html.pm-pre main, html.pm-pre .site-header { opacity: 0; animation: pm-failsafe 0s 3.5s forwards; }
+@keyframes pm-failsafe { to { opacity: 1; } }
+
+/* ---------- Text ---------- */
+/* GSAP drives the heading words, so the older CSS-only word animation stands down.
+   (transform: none stops the old "translateY(110%)" rule re-hiding words once GSAP finishes) */
+html.pm-on .pm-split .w > span { animation: none !important; transform: none; }
+/* Paragraphs stay hidden for a moment while they are split into lines (no flash) */
+html.pm-on .pm-hold { visibility: hidden; }
+.pm-line, .pm-word { will-change: transform, opacity; }
+.pm-word { display: inline-block; }
+
+/* ---------- Images ---------- */
+/* Crop frame around the diary photo, so it can zoom and move inside the polaroid */
+.pm-crop { display: block; overflow: hidden; }
+.pm-crop > img { transform-origin: center; will-change: transform; }
+
+/* ---------- Custom cursor (mouse only) ---------- */
+.pm-cursor { position: fixed; left: 0; top: 0; z-index: 9999; width: 18px; height: 18px; border-radius: 50%; pointer-events: none;
+  display: grid; place-items: center;
+  border: 1.5px solid var(--gold-light); background: rgba(227, 184, 107, .2); box-shadow: 0 0 0 1px rgba(42, 24, 16, .3);
+  opacity: 0; transition: opacity .3s, background-color .4s, border-color .4s; }
+.pm-cursor.is-visible { opacity: 1; }
+.pm-cursor.is-image { background: rgba(123, 30, 36, .82); border-color: var(--gold-light); }
+.pm-cursor.is-down { filter: brightness(1.15); }
+.pm-cursor-label { font-family: var(--f-label); font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--cream); white-space: nowrap; }
+@media (hover: none), (pointer: coarse), (max-width: 800px) { .pm-cursor { display: none; } }
+
+/* The older golden glow is driven by the new mouse handler on the home page */
+
+/* ---------- Buttons: calm hover (no cursor-chasing) ----------
+   A gentle lift, a soft golden halo that blooms around the button, and a
+   slow press-down on click. The shine sweep from style.css still plays. */
+html.pm-on .btn { transition: transform .6s var(--ease), box-shadow .6s var(--ease), background-color .35s, color .35s, border-color .35s; }
+html.pm-on .btn:hover { transform: translateY(-3px); box-shadow: 0 16px 30px rgba(74, 14, 19, .28), 0 0 0 5px rgba(227, 184, 107, .32); }
+html.pm-on .btn:active { transform: translateY(0) scale(.98); box-shadow: 0 6px 14px rgba(74, 14, 19, .22), 0 0 0 3px rgba(227, 184, 107, .28); transition-duration: .15s; }
+html.pm-on .btn:focus-visible { box-shadow: 0 0 0 5px rgba(227, 184, 107, .45); }
+
+/* ---------- Reduced motion / Gentle fades off: show everything plainly ---------- */
+html.no-motion .pm-cursor, html.pm-off .pm-cursor { display: none; }
+html.no-motion .pm-hold, html.pm-off .pm-hold { visibility: visible; }
+html.no-motion.pm-pre main, html.no-motion.pm-pre .site-header { opacity: 1; animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .pm-cursor { display: none; }
+  html.pm-pre main, html.pm-pre .site-header { opacity: 1; animation: none; }
+}

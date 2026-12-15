@@ -115,12 +115,15 @@ $("#clear").addEventListener("click", () => {
 
 // Curly phone cord: starts at the centre of the dial (hidden behind it) and curls out to the lower left
 (function drawCord() {
-  const pts = [], N = 900;
+  // The cord runs far off to the left (past the SVG box, which is allowed to overflow),
+  // so it always reaches the edge of the screen, even on wide monitors.
+  const pts = [], N = 4200, TURNS = 200;
   for (let i = 0; i <= N; i++) {
-    const t = i / N, a = t * 46 * Math.PI * 2;
-    // quadratic curve: centre (500,500) → control (330,820) → end (20,690)
-    const x = (1 - t) ** 2 * 500 + 2 * t * (1 - t) * 330 + t * t * 20;
-    const y = (1 - t) ** 2 * 500 + 2 * t * (1 - t) * 820 + t * t * 690;
+    const t = i / N, a = t * TURNS * Math.PI * 2;
+    // cubic S-curve: dial centre (500,500) swings down, rises, then sags again towards (-2400,820)
+    const u = 1 - t;
+    const x = u ** 3 * 500 + 3 * u * u * t * 330 + 3 * u * t * t * -800 + t ** 3 * -2400;
+    const y = u ** 3 * 500 + 3 * u * u * t * 1150 + 3 * u * t * t * 150 + t ** 3 * 820;
     pts.push(`${(x + 15 * Math.cos(a)).toFixed(1)} ${(y + 9 * Math.sin(a)).toFixed(1)}`);
   }
   document.getElementById("cordpath").setAttribute("d", "M" + pts.join(" L"));

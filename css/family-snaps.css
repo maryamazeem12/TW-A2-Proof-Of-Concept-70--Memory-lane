@@ -1,0 +1,23 @@
+/* =========================================================
+   Memory Lane — FAMILY page top banner: snapshots dealt
+   beside the headline, a flower burst when you choose a
+   listener, and portraits that turn towards the pointer.
+   Goes with js/family-snaps.js. To switch off, remove both
+   lines from family.html.
+   ========================================================= */
+/* the fan is wide enough to hold every photo, so none can reach the words */
+.fs-fan { position: relative; flex: 0 0 320px; height: 140px; align-self: center; margin: 0 auto; }
+.fs-snap { position: absolute; top: 14px; left: 50%; width: 86px; margin-left: -43px; padding: 5px 5px 3px; background: #fff; box-shadow: 0 8px 18px rgba(58, 38, 24, .25); text-align: center; rotate: var(--tilt); translate: var(--shift) 0; transition: rotate .5s cubic-bezier(.3, 1.6, .4, 1), scale .3s; animation: fs-float 4s ease-in-out infinite alternate; }
+.fs-snap img { display: block; width: 100%; height: 66px; object-fit: cover; }
+.fs-snap span { display: block; font-family: var(--f-script); font-size: .95rem; line-height: 1.5; color: var(--burgundy); }
+.fs-fan .fs-snap:hover { rotate: 0deg; scale: 1.12; z-index: 3; }
+@keyframes fs-float { from { margin-top: -3px; } to { margin-top: 7px; } }
+
+/* flowers and hearts thrown from the portrait you choose */
+.fs-bit { position: fixed; z-index: 60; line-height: 1; pointer-events: none; }
+
+/* portraits turn gently towards the pointer */
+.gallery .frame-btn .pic { transition: transform .3s ease-out, scale .5s cubic-bezier(.3, 1.6, .5, 1); }
+
+html.no-motion .fs-snap { animation: none; }
+@media (prefers-reduced-motion: reduce) { .fs-snap { animation: none; } }

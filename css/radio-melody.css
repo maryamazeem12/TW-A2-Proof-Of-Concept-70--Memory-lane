@@ -1,0 +1,32 @@
+/* =========================================================
+   Memory Lane — RADIO page, "melody" animations.
+   Goes with js/radio-melody.js.
+   ========================================================= */
+.rml-host { position: relative; }
+
+/* the music stave sits in the empty space at the top of a section */
+.rml-stave { position: absolute; left: 0; right: 0; top: 4px; height: 80px; overflow: hidden; pointer-events: none; }
+.rml-stave svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #D9A441; stroke-width: 1.2; opacity: .6; }
+.rml-stave path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.4s ease-in-out; }
+.rm-drawn .rml-stave path { stroke-dashoffset: 0; }
+.rml-stave path:nth-child(2) { transition-delay: .12s; }
+.rml-stave path:nth-child(3) { transition-delay: .24s; }
+.rml-stave path:nth-child(4) { transition-delay: .36s; }
+.rml-stave path:nth-child(5) { transition-delay: .48s; }
+.rml-note { position: absolute; left: 0; top: 0; offset-rotate: 0deg; font-size: 1.7rem; line-height: 1; color: #C98B24; opacity: 0; animation: rml-glide 16s linear infinite paused; }
+.rm-playstave .rml-note { animation-play-state: running; }
+@keyframes rml-glide {
+  0% { offset-distance: 0%; opacity: 0; }
+  8%, 90% { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+
+/* phones have less room above the headings, so sit a little higher */
+@media (max-width: 600px) { .rml-stave { top: -18px; } .rml-note { font-size: 1.3rem; } }
+
+/* pearly shine on the record sleeves */
+.shelf .album .art { position: relative; }
+.rml-pearl { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; mix-blend-mode: soft-light;
+  background: linear-gradient(115deg, transparent 35%, #fff 45%, #FFD6F0 50%, #CDEBFF 55%, transparent 65%) 100% 0 / 300% 100% no-repeat;
+  animation: rml-pearl 6s ease-in-out var(--wait, 0s) infinite; }
+@keyframes rml-pearl { 0% { background-position: 100% 0; } 30%, 100% { background-position: 0% 0; } }

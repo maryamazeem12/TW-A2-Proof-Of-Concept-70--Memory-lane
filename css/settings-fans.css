@@ -1,0 +1,8 @@
+/* =========================================================
+   Memory Lane — SETTINGS page: the living fan background.
+   Goes with js/settings-fans.js. To switch off, remove both
+   lines from settings.html (the simple drifting fans return).
+   ========================================================= */
+.settings-page.has-fans { position: relative; background: #0F3D3E; animation: none; }
+.settings-page .sf-fans { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+.settings-page.has-fans > .container { position: relative; z-index: 1; }

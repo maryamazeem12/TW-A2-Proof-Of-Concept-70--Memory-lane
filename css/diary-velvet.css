@@ -1,0 +1,48 @@
+/* =========================================================
+   Memory Lane — MEMORY DIARY banner: "wine velvet" background
+   with everything centred. To switch off, remove its line
+   from diary.html.
+   ========================================================= */
+
+/* deep burgundy folds under a warm gold spotlight */
+.diary-hero { color: #F7E9CF; background:
+  radial-gradient(ellipse 55% 60% at 50% 30%, rgba(233, 191, 110, .07), transparent 70%),
+  radial-gradient(ellipse 120% 90% at 50% 40%, transparent 45%, rgba(20, 2, 5, .6) 100%),
+  repeating-linear-gradient(90deg, #3D0C12 0, #4A0F17 26px, #6A1A23 58px, #4A0F17 92px, #3D0C12 120px); }
+
+/* everything in the middle */
+.diary-hero > .container { text-align: center; }
+.diary-hero .lead { margin-inline: auto; text-align: center; text-wrap: balance; }
+.diary-hero .btn-row { justify-content: center; }
+.diary-hero #stats { text-align: center; }
+
+/* cream and gold words */
+.diary-hero .eyebrow { color: #E9BF6E; }
+.diary-hero h1 { color: #FFF4DF; text-shadow: 0 4px 24px rgba(0, 0, 0, .4); }
+.diary-hero .lead, .diary-hero #stats { color: #EBD6C4; }
+.diary-hero h1 em { color: #E9BF6E; }
+.diary-hero h1 em .w > span { background-image: linear-gradient(100deg, #E3B86B 0 38%, #F7DB9A 47%, #FFFBEA 50%, #F7DB9A 53%, #E3B86B 62% 100%); }
+
+/* the book and keepsakes get gold edges so they stand off the velvet */
+.diary-hero .book { color: var(--ink); border-color: #D9AE62; box-shadow: 0 30px 70px rgba(0, 0, 0, .55), 0 0 40px rgba(233, 191, 110, .06); }
+.diary-hero .book .eyebrow { color: #A5772C; }
+.diary-hero .ticket { border: 1.5px solid #E9BF6E; }
+.diary-hero .cassette-prop { box-shadow: 0 0 0 1.5px rgba(233, 191, 110, .75), 0 18px 34px rgba(0, 0, 0, .45); }
+.diary-hero .dh-postmark { color: #C9973F; border-color: #C9973F; mix-blend-mode: normal; }
+.diary-hero .dh-postmark::before, .diary-hero .dh-postmark::after { border-color: #C9973F; }
+
+/* buttons */
+.diary-hero .btn-primary { background: linear-gradient(120deg, #F3D28C, #D9A94F); border-color: #F3D28C; color: #3A0E14; box-shadow: 0 8px 28px rgba(0, 0, 0, .35); }
+.diary-hero .btn-secondary { color: #FFF4DF; border-color: rgba(243, 210, 140, .8); background: rgba(255, 255, 255, .06); }
+.diary-hero .btn-secondary:hover { background: rgba(255, 255, 255, .15); }
+
+/* gold flower branches on the dark velvet */
+.diary-hero .dg-stem { stroke: #D9B36C; }
+.diary-hero .dg-leaf { stroke: #D9B36C; fill: rgba(233, 191, 110, .28); }
+.diary-hero .dg-bud { fill: #E8838A; }
+
+/* no pale beam of window light sweeping across the velvet */
+.diary-hero .dh-window { display: none; }
+
+/* phones: start a little lower so the Menu card doesn't cover the headline */
+@media (max-width: 600px) { .diary-hero { padding-top: 130px; } }

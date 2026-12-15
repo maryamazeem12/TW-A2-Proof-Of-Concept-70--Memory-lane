@@ -1,0 +1,34 @@
+/* =========================================================
+   Memory Lane — FAMILY top banner ("Who's listening today?"):
+   extra motion. Goes with js/family-hero.js. To switch off,
+   remove both lines from family.html.
+   ========================================================= */
+
+/* a warm stage spotlight that follows whoever is in front */
+.fh-beam { position: absolute; top: 0; width: 360px; pointer-events: none; z-index: 0; mix-blend-mode: screen; opacity: 0;
+  background: linear-gradient(180deg, rgba(255, 226, 160, .5), rgba(255, 214, 140, .18) 70%, rgba(255, 214, 140, 0));
+  clip-path: polygon(43% 0, 57% 0, 100% 100%, 0 100%); filter: blur(5px);
+  transition: opacity 1.6s ease; animation: fh-flicker 7s ease-in-out infinite; }
+.fh-lit .fh-beam { opacity: .55; }
+@keyframes fh-flicker { 0%, 100% { filter: blur(5px) brightness(1); } 47% { filter: blur(5px) brightness(1.12); } 50% { filter: blur(5px) brightness(.9); } 53% { filter: blur(5px) brightness(1.08); } }
+/* the pool of light on the floor beneath the beam */
+.fh-pool { position: absolute; width: 300px; height: 60px; margin-left: -150px; pointer-events: none; z-index: 0; border-radius: 50%; mix-blend-mode: screen; opacity: 0;
+  background: radial-gradient(closest-side, rgba(255, 220, 150, .45), rgba(255, 220, 150, 0)); transition: opacity 1.6s ease; }
+.fh-lit .fh-pool { opacity: 1; }
+
+/* golden motes rising like sound from the record */
+.fh-motes { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+
+/* sound ripples spreading across the record */
+.fh-ripple { position: absolute; pointer-events: none; z-index: 0; border-radius: 50%; border: 1.5px solid rgba(246, 200, 110, .55); opacity: 0; }
+
+/* "listening" catches a slow gold shimmer */
+.fh-shine { background: linear-gradient(100deg, #F6B93B 0 42%, #FFF0C6 50%, #F6B93B 58% 100%) 120% 0 / 260% 100% no-repeat;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: fh-shine 6s ease-in-out 2s infinite; }
+@keyframes fh-shine { 0%, 55% { background-position: 120% 0; } 100% { background-position: -20% 0; } }
+
+.gallery.fh-idle *, .gallery.fh-idle *::before, .gallery.fh-idle *::after { animation-play-state: paused !important; }
+
+html.no-motion .fh-beam, html.no-motion .fh-pool, html.no-motion .fh-motes, html.no-motion .fh-ripple { display: none; }
+html.no-motion .fh-shine { animation: none; }
+@media (prefers-reduced-motion: reduce) { .fh-beam, .fh-pool, .fh-motes, .fh-ripple { display: none; } .fh-shine { animation: none; } }

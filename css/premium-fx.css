@@ -1,0 +1,37 @@
+/* =========================================================
+   Memory Lane — HOMEPAGE extra effects (styles)
+   Pairs with js/premium-fx.js and the shatter in js/premium-motion.js.
+   Scoped to html.pm-on, so reduced motion / no JS shows the plain page.
+   ========================================================= */
+
+/* ---------- WebGL canvases (diary photo, TV ripple) ---------- */
+.pm-crop { position: relative; }
+.pm-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+
+/* ---------- TV screen: tiles that break apart and reassemble ---------- */
+.pm-shards { position: absolute; z-index: 6; pointer-events: none; }
+.pm-shards i { position: absolute; display: block; background-repeat: no-repeat; will-change: transform, opacity; }
+
+/* ---------- Hero image trail ---------- */
+.pm-trail { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+.pm-trail img { position: absolute; left: 0; top: 0; width: 84px; height: 106px; object-fit: cover; opacity: 0;
+  border: 4px solid #fff; border-bottom-width: 12px; box-shadow: 0 10px 22px rgba(0, 0, 0, .3); will-change: transform, opacity; }
+.pm-trail img.develop { filter: none !important; transition: none; } /* the older "film develop" blur would make these look empty */
+
+/* ---------- Giant outlined decade: fills with gold as you scroll ---------- */
+html.pm-on .hero .ghost-decade {
+  -webkit-text-stroke: 1.5px rgba(227, 184, 107, .34);
+  background: linear-gradient(90deg, #E3B86B, #B8893E) no-repeat 0 50% / var(--fill, 0%) 100%;
+  -webkit-background-clip: text; background-clip: text;
+}
+
+/* ---------- Marquee: GSAP drives it (so it can react to scroll) ---------- */
+html.pm-fx-marquee .marquee-track { animation: none; }
+
+/* ---------- 3D sleeves ---------- */
+html.pm-on .sleeves.pm-arc { transform-style: preserve-3d; }
+
+/* ---------- Phones / reduced motion / Gentle fades off ---------- */
+@media (max-width: 800px) { .pm-trail, .pm-shards { display: none; } }
+html.no-motion .pm-trail, html.pm-off .pm-trail, html.no-motion .pm-shards, html.pm-off .pm-shards { display: none; }
+@media (prefers-reduced-motion: reduce) { .pm-trail, .pm-shards { display: none; } }

@@ -1,0 +1,100 @@
+/* =========================================================
+   Memory Lane — RADIO banner, "giant mixtape" layout
+   The banner is a big cassette over retro stripes. The reels
+   spin while music plays and race while a station tunes in.
+   Other layouts: link css/radio-arch.css or css/radio-hero.css
+   in radio.html instead of this file.
+   ========================================================= */
+
+/* ---------- retro stripes (they take a little of each decade's colour) ---------- */
+.room { background: linear-gradient(color-mix(in srgb, var(--rm-tint, #F2A93B) 22%, #F2A93B) 0 60%, #E4572E 60% 71%, #A8323E 71% 82%, #4A1F3D 82%) !important; }
+.room::before, .room .rm-torch, .room .rm-aurora, .room .rm-air, .room .rm-lamp, .room .rm-edge { display: none; }
+.rm-on .room { padding-top: 46px; padding-bottom: 34px; }
+
+/* ---------- the cassette ---------- */
+.room .room-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto auto auto; justify-items: center; gap: 0; width: min(760px, 100%); margin: 0 auto; }
+.room .room-grid > div[data-reveal="zoom"] { display: contents; }
+.room .decade-title, .room .turntable, .room .controls, .room .volume, .room .presets { position: relative; z-index: 1; grid-column: 1; }
+
+/* dark plastic shell with four screws */
+.room .room-grid::before { content: ""; grid-column: 1; grid-row: 1 / 5; justify-self: stretch; align-self: stretch; border-radius: 30px; pointer-events: none;
+  background:
+    radial-gradient(circle at 20px 20px, #C9B79C 0 6px, #17100E 7px 8px, transparent 9px),
+    radial-gradient(circle at calc(100% - 20px) 20px, #C9B79C 0 6px, #17100E 7px 8px, transparent 9px),
+    radial-gradient(circle at 20px calc(100% - 20px), #C9B79C 0 6px, #17100E 7px 8px, transparent 9px),
+    radial-gradient(circle at calc(100% - 20px) calc(100% - 20px), #C9B79C 0 6px, #17100E 7px 8px, transparent 9px),
+    linear-gradient(155deg, #4A342E, #2B1D1A 45%, #1E1311);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .18), 0 30px 50px rgba(60, 20, 20, .45); }
+/* paper label with coloured stripes */
+.room .room-grid::after { content: ""; grid-column: 1; grid-row: 1 / 3; justify-self: stretch; align-self: stretch; margin: 40px 40px 0; border-radius: 14px; pointer-events: none;
+  background: linear-gradient(#E4572E 0 14px, #F2A93B 14px 22px, #A8323E 22px 27px, transparent 27px), repeating-linear-gradient(transparent 0 31px, rgba(120, 80, 50, .14) 31px 32px), #FBF0D9; }
+
+/* ---------- writing on the label ---------- */
+.room .decade-title { grid-row: 1; text-align: center; color: #2B1D1A; padding: 78px 60px 0; max-width: 100%; }
+.room .decade-title .live { color: #A8323E; margin: 0; justify-content: center; }
+.room .decade-title h1 { color: #2B1D1A; font-family: var(--f-accent); font-style: italic; font-weight: 400; font-size: clamp(3rem, 8vw, 5.6rem); line-height: 1; margin: 4px 0 6px; }
+.room .decade-title h1 em { display: inline; font-size: 1em; white-space: nowrap; color: #2B1D1A; }
+.rm-on .room .decade-title h1 em { background: linear-gradient(105deg, #A8323E 40%, #E4572E 50%, #A8323E 60%) 0 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; }
+.room .decade-title .now { color: #A8323E; font-size: 1.3rem; }
+.room .decade-title .meta { color: #7A4A2C; margin: 4px 0 0; }
+
+/* ---------- tape window with two reels ---------- */
+.room .turntable { grid-row: 2; width: min(400px, 74%); height: 108px; aspect-ratio: auto; margin: 16px 0 24px; border-radius: 60px; background: #4A322B; box-shadow: inset 0 5px 14px rgba(0, 0, 0, .55), 0 0 0 5px #2B1D1A; transform: none !important; }
+.room .turntable canvas, .room .turntable .tonearm, .room .turntable .rm-wave, .room .turntable .rm-glare, .room .turntable .rm-tuner-ring, .room .turntable .rm-ripple, .room .turntable .rm-year, .room .turntable .rm-fold, .room .turntable .rm-flash { display: none; }
+/* the strip of tape between the reels */
+.room .turntable::before { content: ""; position: absolute; left: 33%; right: 33%; top: 30px; bottom: 30px; border-radius: 5px; background: repeating-linear-gradient(90deg, #8A5A3C 0 10px, #9C6A48 10px 20px); box-shadow: inset 0 0 10px rgba(0, 0, 0, .45); }
+.room .turntable.playing::before { animation: rm-tape .8s linear infinite; }
+@keyframes rm-tape { to { background-position: 20px 0; } }
+.room .turntable .vinyl, .room .turntable::after { position: absolute; top: 10px; width: 88px; height: 88px; inset: auto; top: 10px; border-radius: 50%; translate: 0 0 !important; scale: 1 !important; opacity: 1 !important;
+  background:
+    radial-gradient(circle closest-side, #2B1D1A 0 13%, #FBF0D9 14% 34%, transparent 35% 76%, #FBF0D9 77% 98%, transparent 100%),
+    repeating-conic-gradient(#FBF0D9 0 13deg, transparent 13deg 60deg),
+    #1B100E; }
+.room .turntable .vinyl { left: 12px; }
+.room .turntable .vinyl::after { display: none; }
+.room .turntable::after { content: ""; right: 12px; animation: spin 16s linear infinite; }
+.room .turntable.playing .vinyl, .room .turntable.playing::after { animation: spin 2.6s linear infinite; }
+.room .turntable.tuning .vinyl, .room .turntable.tuning::after { animation: spin .45s linear infinite; }
+
+/* ---------- player keys ---------- */
+.room .controls { grid-row: 3; margin-top: 22px; }
+.room .ctrl { background: linear-gradient(#5A4038, #3A2823); border-color: #8A6A55; color: #FBF0D9; box-shadow: 0 5px 0 #120B09; transition: translate .12s, box-shadow .12s; }
+.room .ctrl:active { translate: 0 4px; box-shadow: 0 1px 0 #120B09; }
+.room .ctrl.play { background: linear-gradient(#FFC45C, #F2A93B); color: #2B1D1A; border-color: #FFD98F; }
+.room .ctrl[aria-pressed="true"] { color: #FF8A6B; }
+.room .volume { grid-row: 4; margin: 18px 0 24px; color: #FBF0D9; }
+
+/* ---------- decades as little tapes ---------- */
+.room .presets { grid-row: 5; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; width: 100%; margin-top: 30px; justify-items: stretch; }
+.room .presets h4 { display: none; }
+.room .presets .preset { width: auto; justify-content: center; gap: 0; padding: 10px 4px; border: 0; border-top: 6px solid #E4572E; border-radius: 8px; background: #FBF0D9; color: #2B1D1A; font-family: var(--f-accent); font-style: italic; font-size: 1.45rem; box-shadow: 0 6px 0 rgba(30, 10, 20, .45); transition: translate .35s cubic-bezier(.3, 1.6, .5, 1), rotate .35s, background .35s, color .35s; }
+.room .presets .preset:nth-of-type(2) { border-top-color: #F2A93B; }
+.room .presets .preset:nth-of-type(3) { border-top-color: #A8323E; }
+.room .presets .preset:nth-of-type(4) { border-top-color: #7A4C9A; }
+.room .presets .preset:nth-of-type(5) { border-top-color: #2F8F8A; }
+.room .presets .preset span { display: none; }
+.room .presets .preset:hover { transform: none; translate: 0 -6px; rotate: -3deg; }
+.room .presets .preset[aria-pressed="true"] { background: #2B1D1A; color: #FFD98F; translate: 0 -10px; rotate: -2deg; }
+.room .rm-pick { display: none; }
+
+.rm-on .room .api-row { color: #FBF0D9; opacity: .6; }
+
+@media (min-width: 901px) { .room > .container { zoom: .86; } }
+
+/* ---------- phone ---------- */
+@media (max-width: 600px) {
+  .room .room-grid::after { margin: 36px 16px 0; }
+  .room .decade-title { padding: 70px 28px 0; }
+  .room .decade-title .now { font-size: 1.05rem; }
+  .room .turntable { width: 78%; height: 84px; }
+  .room .turntable .vinyl, .room .turntable::after { width: 66px; height: 66px; top: 9px; }
+  .room .turntable .vinyl { left: 10px; }
+  .room .turntable::after { right: 10px; }
+  .room .turntable::before { top: 24px; bottom: 24px; }
+  .room .controls { gap: 8px; }
+  .room .rm-eq { display: none; }
+  .room .presets { gap: 5px; }
+  .room .presets .preset { font-size: 1.05rem; padding: 8px 0; }
+}
+@media (prefers-reduced-motion: reduce) { .room .turntable::before, .room .turntable::after, .room .turntable .vinyl { animation: none !important; } }
+html.no-motion .room .turntable::before, html.no-motion .room .turntable::after, html.no-motion .room .turntable .vinyl { animation: none !important; }

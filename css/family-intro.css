@@ -1,0 +1,36 @@
+/* =========================================================
+   Memory Lane — FAMILY page top banner: the opening sequence
+   and a gold glint. To switch off, remove its line from
+   family.html.
+   ========================================================= */
+
+/* 1. the record swells into place, then the comets light up */
+#frames.fcw .fcw-ring::before { animation: st-spin 3.6s linear infinite, hr-land 1.6s cubic-bezier(.25, 1.35, .4, 1) .5s backwards; }
+#frames.fcw .fcw-ring::after { animation: mo-run 5s linear infinite, hr-fade 1.2s ease 2.4s backwards; }
+@keyframes hr-land { from { scale: .15; opacity: 0; } }
+@keyframes hr-fade { from { opacity: 0; } }
+
+/* 2. the portraits drop onto it one after another */
+#frames.fcw .frame-btn .pic { animation: hr-drop 1.1s cubic-bezier(.3, 1.5, .45, 1) 1.2s backwards; }
+#frames.fcw .frame-btn:nth-child(2) .pic { animation-delay: 1.45s; }
+#frames.fcw .frame-btn:nth-child(3) .pic { animation-delay: 1.7s; }
+#frames.fcw .frame-btn:nth-child(n+4) .pic { animation-delay: 1.95s; }
+#frames.fcw .frame-btn.fcw-front .pic { animation: pl-halo 3.2s ease-in-out infinite alternate, hr-drop 1.1s cubic-bezier(.3, 1.5, .45, 1) 1.2s backwards; }
+@keyframes hr-drop { from { translate: 0 -140px; opacity: 0; } }
+
+/* 3. the small word opens out, the lines beneath follow */
+.gallery .eyebrow { animation: hr-spread 1.6s cubic-bezier(.2, .8, .2, 1) .3s backwards; }
+@keyframes hr-spread { from { letter-spacing: 1.8em; opacity: 0; } }
+.gallery .head-split .note { animation: hr-up 1s ease 1.1s backwards; }
+@keyframes hr-up { from { translate: 0 18px; opacity: 0; } }
+
+/* 4. now and then a warm glint crosses the front portrait */
+#frames.fcw .frame-btn.fcw-front .pic::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(115deg, transparent 42%, rgba(255, 210, 122, .55) 50%, transparent 58%) 100% 0 / 300% 100% no-repeat;
+  animation: hr-glint 5.5s ease-in-out 3.5s infinite; }
+@keyframes hr-glint { 0% { background-position: 100% 0; } 30%, 100% { background-position: 0 0; } }
+
+html.no-motion #frames .fcw-ring::before, html.no-motion #frames .fcw-ring::after, html.no-motion #frames .frame-btn .pic, html.no-motion #frames .frame-btn .pic::after, html.no-motion .gallery .eyebrow, html.no-motion .gallery .note { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  #frames.fcw .fcw-ring::before, #frames.fcw .fcw-ring::after, #frames.fcw .frame-btn .pic, #frames.fcw .frame-btn .pic::after, .gallery .eyebrow, .gallery .head-split .note { animation: none; }
+}

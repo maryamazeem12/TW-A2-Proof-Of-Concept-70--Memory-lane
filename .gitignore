@@ -1,0 +1,8 @@
+# working copy of the site (synced into the repo root before committing)
+memory-lane-website/
+# Figma wireframes and converter tools (kept locally)
+figma-export/
+# local backups
+backup-*/
+# Claude Code local settings
+.claude/

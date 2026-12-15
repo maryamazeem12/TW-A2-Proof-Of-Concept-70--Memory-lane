@@ -1,0 +1,27 @@
+/* =========================================================
+   Memory Lane — MEMORY DIARY animations.
+   Goes with js/diary-motion.js.
+   ========================================================= */
+.dm-hero { overflow: hidden; }
+.dm-on .book { cursor: pointer; }
+
+/* a turning page */
+.dm-page { position: absolute; top: 0; bottom: 0; left: 50%; width: 50%; transform-origin: left center; z-index: 3; pointer-events: none; border-radius: 0 4px 4px 0;
+  background: linear-gradient(90deg, rgba(60, 30, 10, .18), transparent 14%), repeating-linear-gradient(transparent 0 25px, #E2D3B8 25px 26px), #FBF3E2;
+  box-shadow: 0 0 18px rgba(60, 30, 10, .22); }
+
+/* snapshots flying out of the book */
+.dm-snap { position: absolute; left: 50%; top: 45%; width: 92px; margin-left: -46px; z-index: 4; padding: 6px 6px 18px; background: #fff; box-shadow: 0 12px 24px rgba(60, 30, 10, .3); pointer-events: none; }
+.dm-snap img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+
+/* memory wall */
+.dm-waiting { opacity: 0; }
+.dm-flash { position: absolute; inset: -30px; z-index: 4; pointer-events: none; opacity: 0; background: radial-gradient(circle, #fff 25%, rgba(255, 240, 200, .7) 45%, transparent 70%); }
+
+/* handwriting */
+.dm-ink { clip-path: inset(-20% 100% -20% 0); transition: clip-path 3s cubic-bezier(.45, .05, .35, 1); }
+.dm-ink.dm-written { clip-path: inset(-20% -5% -20% 0); }
+
+.dm-spark { position: fixed; z-index: 60; font-size: 1.3rem; line-height: 1; color: #7B1E24; text-shadow: 0 0 8px #FFE3A8; pointer-events: none; }
+
+@media (max-width: 600px) { .dm-snap { width: 64px; margin-left: -32px; padding: 4px 4px 12px; } }

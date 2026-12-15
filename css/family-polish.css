@@ -1,0 +1,56 @@
+/* =========================================================
+   Memory Lane — FAMILY page top banner: polish.
+   Same layout; the novelty extras are hidden and a few gold
+   details added. To switch off, remove its line from
+   family.html.
+   ========================================================= */
+
+/* take away the extras */
+.gallery .st-hang, .gallery .st-arm, .gallery .st-note, .gallery .st-waves, .gallery .st-bars,
+.gallery .fx-crown, .gallery .fx-note, .gallery .fb-record, .fs-bit { display: none; }
+#frames .frame-btn { rotate: 0deg !important; translate: none !important; } /* no swinging in */
+
+/* a fine gold frame round the banner */
+.gallery::after { content: ""; position: absolute; z-index: 1; inset: 16px 16px 34px; border: 1px solid rgba(233, 190, 98, .55); outline: 1px solid rgba(233, 190, 98, .25); outline-offset: 6px; pointer-events: none; animation: pl-frame 1.8s cubic-bezier(.6, 0, .2, 1) .6s backwards; }
+@keyframes pl-frame { from { clip-path: inset(0 50% 100% 50%); } to { clip-path: inset(-20px); } }
+
+/* headline: gold foil that catches the light now and then */
+.gallery .eyebrow { background: none; color: #E9BE62; padding: 0; letter-spacing: .6em; }
+.gallery h1 { text-shadow: 0 6px 22px rgba(6, 30, 34, .45); }
+.gallery h1 em span span { background: linear-gradient(100deg, #E5A93A 30%, #FFE0A0 48%, #E5A93A 66%) 100% 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; padding-inline: .06em; animation: pl-foil 7s ease-in-out 2s infinite; }
+@keyframes pl-foil { 0%, 55% { background-position: 100% 0; } 100% { background-position: 0 0; } }
+.gallery .head-split .note::after { content: "\2726"; display: block; width: 150px; margin: 8px auto 0; font-style: normal; font-size: .8rem; color: #E9BE62;
+  background: linear-gradient(90deg, transparent, #E9BE62) left center / 58px 1px no-repeat, linear-gradient(90deg, #E9BE62, transparent) right center / 58px 1px no-repeat; }
+
+/* softer sunburst, and a gold rim on the record */
+.gallery .st-sun { opacity: .7; }
+#frames.fcw .fcw-ring::before { border-color: #E9BE62; box-shadow: 0 0 0 5px #0C0807, 0 0 0 6.5px rgba(233, 190, 98, .7), 0 22px 30px 4px rgba(6, 30, 34, .55); }
+
+/* the portrait at the front: one gold halo that slowly breathes */
+#frames.fcw .frame-btn.fcw-front .pic { outline: 1.5px solid #E9BE62; outline-offset: 9px; animation: pl-halo 3.2s ease-in-out infinite alternate; }
+@keyframes pl-halo { to { outline-offset: 15px; outline-color: rgba(233, 190, 98, .35); } }
+
+/* matching name cards */
+#frames .frame-btn .plaque { background: #FBF0D8; border-radius: 4px; box-shadow: inset 0 0 0 3px #FBF0D8, inset 0 0 0 4px #C99A3E, 0 8px 16px rgba(6, 30, 34, .35); }
+#frames .frame-btn .plaque::after { display: none; }
+#frames .plaque b, #frames .plaque small { color: #123F44; }
+#frames.fcw .frame-btn.fcw-front .plaque { background: #F6C55A; box-shadow: inset 0 0 0 3px #F6C55A, inset 0 0 0 4px #123F44, 0 12px 20px rgba(6, 30, 34, .45); }
+
+/* "now listening" as a slim label */
+#frames .now-ribbon { background: #123F44; color: #F6C55A; border: 1px solid #E9BE62; border-radius: 30px; padding: 6px 16px; box-shadow: 0 6px 12px rgba(6, 30, 34, .35); }
+#frames .now-ribbon::before, #frames .now-ribbon::after { display: none; }
+
+#frames .frame-btn.add .pic { border: 1.5px dashed #E9BE62; }
+.gallery .fr-drop { width: 32px; height: 32px; background: #123F44; color: #FBF0D8; border: 1px solid #E9BE62; }
+.gallery .fr-drop:hover { background: #B8401F; }
+
+/* a quiet gold edge instead of the moving stripes */
+.gallery .base-strip { height: 3px; background: #E9BE62; }
+.gallery .base-olive { height: 12px; background: #0F4248; border-bottom: 1px solid #E9BE62; animation: none; }
+
+@media (max-width: 600px) { .gallery::after { inset: 8px 8px 24px; outline-offset: 3px; } }
+
+html.no-motion .gallery::after, html.no-motion .gallery h1 em span span, html.no-motion #frames.fcw .frame-btn.fcw-front .pic { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .gallery::after, .gallery h1 em span span, #frames.fcw .frame-btn.fcw-front .pic { animation: none; }
+}

@@ -1,0 +1,11 @@
+/* =========================================================
+   Memory Lane — HOMEPAGE extra touches (styles). Pairs with js/premium-extra.js.
+   ========================================================= */
+
+/* Gold dust in the hero */
+.pm-dust { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+.pm-dust i { position: absolute; display: block; border-radius: 50%; background: radial-gradient(circle, #FFE9C2 0%, rgba(227, 184, 107, .8) 45%, rgba(227, 184, 107, 0) 72%); box-shadow: 0 0 8px rgba(227, 184, 107, .6); }
+.pm-dust.is-paused i { visibility: hidden; }
+
+html.no-motion .pm-dust, html.pm-off .pm-dust { display: none; }
+@media (prefers-reduced-motion: reduce) { .pm-dust { display: none; } }

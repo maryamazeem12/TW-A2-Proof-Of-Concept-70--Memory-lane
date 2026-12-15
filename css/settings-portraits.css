@@ -1,0 +1,8 @@
+/* =========================================================
+   Memory Lane — SETTINGS page: room for the star family on
+   narrow screens. Goes with js/settings-portraits.js.
+   ========================================================= */
+.settings-page.has-portraits.sg-below { padding-bottom: 250px; }
+@media (max-width: 640px) {
+  .settings-page.has-portraits.sg-below { padding-bottom: 420px; }
+}

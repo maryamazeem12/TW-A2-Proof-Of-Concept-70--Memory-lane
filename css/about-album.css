@@ -1,0 +1,35 @@
+/* =========================================================
+   Memory Lane — ABOUT page: old photo album paper behind the
+   pale middle stretch (the Gazette and "Why it matters").
+   To switch off, remove its line from about.html.
+   ========================================================= */
+
+main > .about-intro + .section,
+main > .about-intro + .section + .section {
+  --stitch: repeating-linear-gradient(180deg, rgba(154, 116, 56, .7) 0 7px, transparent 7px 12px);
+  background-color: #E8D9B8;
+  background-image:
+    var(--stitch), var(--stitch),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cg fill='%238A6A40' fill-opacity='.24'%3E%3Ccircle cx='12' cy='22' r='1.6'/%3E%3Ccircle cx='58' cy='9' r='.8'/%3E%3Ccircle cx='96' cy='48' r='1.1'/%3E%3Ccircle cx='151' cy='31' r='.7'/%3E%3Ccircle cx='33' cy='77' r='.7'/%3E%3Ccircle cx='128' cy='86' r='1.7'/%3E%3Ccircle cx='71' cy='112' r='.9'/%3E%3Ccircle cx='169' cy='124' r='1'/%3E%3Ccircle cx='19' cy='139' r='1.2'/%3E%3Ccircle cx='107' cy='155' r='.7'/%3E%3Ccircle cx='52' cy='166' r='1.4'/%3E%3Ccircle cx='143' cy='172' r='.8'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(ellipse 75% 70% at 50% 45%, rgba(255, 249, 232, .75), transparent 75%);
+  background-position: left 16px top, right 16px top, 0 0, center;
+  background-size: 1px 100%, 1px 100%, 180px 180px, 100% 100%;
+  background-repeat: no-repeat, no-repeat, repeat, no-repeat;
+}
+
+/* burgundy corner mounts, as on an album page: two at the top, two at the bottom */
+main > .about-intro + .section { position: relative; }
+main > .about-intro + .section + .section { position: relative; }
+main > .about-intro + .section > .album-corner,
+main > .about-intro + .section + .section > .album-corner { position: absolute; width: 44px; height: 44px; background: #7B1E24; pointer-events: none; }
+.album-corner.tl { left: 6px; top: 44px; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.album-corner.tr { right: 6px; top: 44px; clip-path: polygon(0 0, 100% 0, 100% 100%); }
+.album-corner.bl { left: 6px; bottom: 6px; clip-path: polygon(0 0, 100% 100%, 0 100%); }
+.album-corner.br { right: 6px; bottom: 6px; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+
+@media (max-width: 640px) {
+  main > .about-intro + .section, main > .about-intro + .section + .section { background-position: left 7px top, right 7px top, 0 0, center; }
+  .album-corner { scale: .65; }
+  .album-corner.tl, .album-corner.bl { left: -4px; }
+  .album-corner.tr, .album-corner.br { right: -4px; }
+}

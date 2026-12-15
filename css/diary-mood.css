@@ -1,0 +1,44 @@
+/* =========================================================
+   Memory Lane — MEMORY DIARY: the "How did it feel?" row.
+   Goes with js/diary-mood.js.
+   ========================================================= */
+
+/* ---------- tidy layout: four equal cards, nothing overlaps ---------- */
+/* two by two where the page is narrow, one row of four where there is room */
+form > div:has(#f-feel) { container-type: inline-size; }
+#f-feel.moods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: stretch; padding: 6px 2px 2px; }
+@container (min-width: 520px) { #f-feel.moods { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+#f-feel .mood { position: relative; display: flex; align-items: center; justify-content: flex-start; gap: 10px; min-height: 56px; padding: 6px 14px 6px 10px; overflow: visible;
+  border: 1.5px dashed rgba(184, 137, 62, .6); border-radius: 999px; background: rgba(255, 255, 255, .55); color: var(--muted);
+  transition: background .35s, border-color .35s, box-shadow .35s, translate .3s cubic-bezier(.3, 1.7, .5, 1); }
+#f-feel .mood:hover { translate: 0 -3px; border-color: var(--mc, #B8893E); background: #fff; }
+#f-feel .mood i { flex: none; width: 36px; height: 36px; scale: 1 !important; outline: 0 !important; transform: none; transition: transform .5s cubic-bezier(.3, 1.6, .5, 1); }
+#f-feel .mood:hover i { transform: rotate(60deg) scale(1.08); }
+
+/* the chosen feeling: a filled card with a glow in its own colour */
+#f-feel .mood[aria-pressed="true"] { color: var(--burgundy); border-style: solid; border-color: var(--mc, #7B1E24);
+  background: linear-gradient(135deg, #fff, color-mix(in srgb, var(--mc, #E3B86B) 28%, #fff));
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--mc, #E3B86B) 55%, transparent), 0 0 0 3px color-mix(in srgb, var(--mc, #E3B86B) 25%, transparent); }
+#f-feel .mood[aria-pressed="true"]::before { content: "✓"; position: absolute; right: 10px; top: 50%; translate: 0 -50%; font-style: normal; font-size: .8rem; color: var(--burgundy); opacity: .75; }
+
+/* each feeling moves in its own way while it's chosen */
+#f-feel .mood[aria-pressed="true"] i { transform: none; }
+#f-feel .mood[data-v="Joyful"][aria-pressed="true"] i { animation: dmo-spin 7s linear infinite, dmo-pulse 1.6s ease-in-out infinite; }
+#f-feel .mood[data-v="Peaceful"][aria-pressed="true"] i { animation: dmo-breathe 4.5s ease-in-out infinite; }
+#f-feel .mood[data-v="Laughing"][aria-pressed="true"] i { animation: dmo-giggle .7s ease-in-out infinite; }
+#f-feel .mood[data-v="Tearful"][aria-pressed="true"] i { animation: dmo-sway 3.2s ease-in-out infinite; }
+@keyframes dmo-spin { to { rotate: 360deg; } }
+@keyframes dmo-pulse { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.18) drop-shadow(0 0 8px rgba(255, 200, 90, .9)); } }
+@keyframes dmo-breathe { 0%, 100% { transform: scale(.92); } 50% { transform: scale(1.1); } }
+@keyframes dmo-giggle { 0%, 100% { transform: rotate(-9deg) translateY(0); } 50% { transform: rotate(9deg) translateY(-3px); } }
+@keyframes dmo-sway { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+
+/* a tear falls from the sad one */
+#f-feel .mood[data-v="Tearful"][aria-pressed="true"] .dmo-tear { display: block; }
+.dmo-tear { display: none; position: absolute; left: 30px; top: 34px; width: 7px; height: 10px; border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%; background: #8FB3D1; pointer-events: none; animation: dmo-drop 1.9s ease-in infinite; }
+@keyframes dmo-drop { 0% { translate: 0 -4px; opacity: 0; scale: .5; } 20% { opacity: 1; scale: 1; } 100% { translate: 0 30px; opacity: 0; } }
+
+/* confetti thrown when a feeling is picked */
+.dmo-bit { position: fixed; z-index: 60; width: 9px; height: 9px; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) { #f-feel .mood i, .dmo-tear { animation: none !important; } }

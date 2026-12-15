@@ -1,0 +1,13 @@
+/* =========================================================
+   Memory Lane — SETTINGS page: the memory quilt background.
+   Goes with js/settings-quilt.js. To go back to the fans,
+   swap the two quilt lines in settings.html for
+   css/settings-fans.css and js/settings-fans.js.
+   ========================================================= */
+.settings-page.has-quilt { position: relative; background: #1E0509; animation: none; }
+.settings-page .sq-quilt { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+.settings-page.has-quilt > .container { position: relative; z-index: 1; }
+
+/* the picture window and labels in the same wine and gold */
+.settings-page.has-quilt .sc-window { background: #2A0C12; box-shadow: 0 0 0 9px #4A1219, 0 0 0 10px rgba(227, 184, 107, .75), 0 24px 46px rgba(0, 0, 0, .55); }
+.settings-page.has-quilt .back-link, .settings-page.has-quilt .sc-caption, .settings-page.has-quilt .settings-actions .link-underline, .settings-page.has-quilt .dial-wrap::after { background: #2A0C12; }

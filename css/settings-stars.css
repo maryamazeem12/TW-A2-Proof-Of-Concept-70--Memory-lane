@@ -1,0 +1,12 @@
+/* =========================================================
+   Memory Lane — SETTINGS page: the gold constellation sky.
+   Goes with js/settings-stars.js. Earlier backgrounds are
+   still in css/js settings-quilt and settings-fans.
+   ========================================================= */
+.settings-page.has-stars { position: relative; background: #160A1F; animation: none; }
+.settings-page .sg-sky { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+.settings-page.has-stars > .container { position: relative; z-index: 1; }
+
+/* the picture window and labels in matching plum and gold */
+.settings-page.has-stars .sc-window { background: #22102A; box-shadow: 0 0 0 9px #3A1634, 0 0 0 10px rgba(227, 184, 107, .75), 0 24px 46px rgba(0, 0, 0, .55); }
+.settings-page.has-stars .back-link, .settings-page.has-stars .sc-caption, .settings-page.has-stars .settings-actions .link-underline, .settings-page.has-stars .dial-wrap::after { background: #2A0F27; }

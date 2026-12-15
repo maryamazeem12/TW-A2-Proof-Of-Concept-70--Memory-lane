@@ -1,0 +1,16 @@
+/* =========================================================
+   Memory Lane — ABOUT page: the newspaper's moving background.
+   Goes with js/about-press.js.
+   ========================================================= */
+main > .about-intro + .section.pr-press { position: relative; isolation: isolate; overflow: hidden; padding-top: 92px; padding-bottom: 92px; }
+.pr-back { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+.pr-back { z-index: -1; }
+
+@media (max-width: 700px) {
+  main > .about-intro + .section.pr-press { padding-top: 76px; padding-bottom: 76px; }
+}
+
+/* a calmer page: no extra sprigs, soft corner flowers and one gentle glow of window light */
+main > .about-intro + .section.pr-press::before { display: none; }
+.section.pr-press > .album-corner { opacity: .55; }
+main > .about-intro + .section.pr-press::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 55% 60% at 50% 45%, rgba(255, 249, 232, .9), transparent 75%); }

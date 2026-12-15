@@ -1,0 +1,16 @@
+/* =========================================================
+   Memory Lane — MEMORY DIARY: the writing pen and extra touches.
+   Goes with js/diary-pen.js.
+   ========================================================= */
+.dp-layer { position: absolute; left: 0; top: 0; width: 100%; height: 0; overflow: hidden; pointer-events: none; z-index: 55; }
+.dp-pen { position: absolute; left: 0; top: 0; z-index: 55; width: 240px; opacity: 0; pointer-events: none; rotate: -24deg; transform-origin: 16px 16px;
+  transition: translate .65s cubic-bezier(.45, .1, .25, 1), opacity .3s; filter: drop-shadow(6px 10px 8px rgba(60, 30, 10, .35)); }
+.dp-pen svg { display: block; width: 100%; }
+
+.dp-dot { position: absolute; z-index: 54; width: 5px; height: 5px; border-radius: 50%; background: #5A1418; pointer-events: none; }
+.dp-heart { position: absolute; z-index: 40; font-size: 1.1rem; color: #F2B8B8; text-shadow: 0 0 8px rgba(255, 200, 200, .8); pointer-events: none; }
+.dp-press { position: absolute; z-index: 40; width: 64px; height: 64px; border-radius: 50%; border: 3px solid rgba(123, 30, 36, .6); pointer-events: none; }
+
+.preview .polaroid { transition: transform .35s ease-out; }
+
+@media (max-width: 900px) { .dp-pen { width: 170px; transform-origin: 11px 11px; } }

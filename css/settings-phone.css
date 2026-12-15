@@ -1,0 +1,54 @@
+/* =========================================================
+   Memory Lane — SETTINGS page: a real rotary telephone dial.
+   Dark bakelite, a brass finger wheel, a paper card in the
+   middle and a coiled cord. Goes with js/settings-phone.js.
+   ========================================================= */
+.settings-page .se-bulbs, .settings-page .se-ring, .settings-page .se-star, .settings-page .finger-stop, .settings-page .dial-wrap::after, .settings-page .dial::before { display: none; }
+
+/* only the finger wheel turns, never the whole telephone */
+.settings-page .dial, .settings-page .dial-centre { rotate: none !important; }
+
+/* the bakelite body */
+.settings-page .dial { background: radial-gradient(circle at 36% 28%, #4A2633, #1D0B14 46%, #0D0409 78%); border: 0; box-shadow: inset 0 2px 2px rgba(255, 224, 190, .28), inset 0 -8px 14px rgba(0, 0, 0, .7), 0 0 0 2px #7A5A24, 0 0 0 5px #170810, 0 30px 46px rgba(0, 0, 0, .55), 0 8px 14px rgba(0, 0, 0, .5); }
+
+/* the brass wheel; its light stays still while it turns */
+.ph-brass { position: absolute; inset: 5.4%; border-radius: 50%; pointer-events: none;
+  background: conic-gradient(from 10deg, #8B6529, #D9B975 9%, #F6E5B4 14%, #B28A43 26%, #7A561F 37%, #C9A259 50%, #EFD99F 63%, #A57D38 74%, #77531D 86%, #8B6529);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 244, 214, .55), inset 0 0 14px rgba(50, 30, 4, .55), 0 6px 12px rgba(0, 0, 0, .6), 0 0 0 2px #2A1806; }
+.ph-turn, .ph-top { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.ph-top { z-index: 4; }
+.ph-stop { transform-origin: 250px 8px; filter: drop-shadow(2px 4px 3px rgba(0, 0, 0, .6)); }
+.ph-name { fill: #C9A259; font-family: var(--f-label); font-size: 13px; letter-spacing: .5em; }
+
+/* finger holes: you look through them to the ivory plate */
+.settings-page .hole { z-index: 2; animation: none; background: radial-gradient(circle at 50% 58%, #FBF3E0, #EADBB8 62%, #CDB78B); border: 3px solid #9C7430; color: #3A1420; box-shadow: inset 0 7px 9px rgba(50, 26, 4, .55), inset 0 -1px 2px rgba(255, 255, 255, .5), 0 0 0 1.5px #F1DCA3, 0 0 0 3px rgba(60, 36, 6, .55); }
+.settings-page .hole:hover { scale: 1.035; }
+.settings-page .hole.off { background: radial-gradient(circle at 50% 58%, #A89A8C, #83736B 70%, #64554F); color: #2E1A1F; border-color: #86652C; }
+.settings-page .hole[aria-pressed="true"] { animation: none; background: radial-gradient(circle at 50% 56%, #FFF1CB, #F0CF82 66%, #C9993F); border-color: #6E1C22; color: #4A0E13; box-shadow: inset 0 7px 9px rgba(90, 40, 4, .4), 0 0 0 2px #F6E5B4, 0 0 0 4px #6E1C22; }
+.settings-page .hole[aria-pressed="true"] svg *, .settings-page .hole:hover svg * { stroke-dasharray: 1 1; animation: ph-draw .9s ease-in-out both; }
+@keyframes ph-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* on or off: a small jewel lamp on the rim of the hole */
+.settings-page .hole .tag, .settings-page .hole.low .tag { display: block; top: -6px; bottom: auto; width: 8px; height: 8px; padding: 0; box-sizing: content-box; border: 2px solid #B8903F; border-radius: 50%; font-size: 0; background: radial-gradient(circle at 36% 30%, #7C5A66, #26101A); box-shadow: 0 1px 3px rgba(0, 0, 0, .6); }
+.settings-page .hole .tag.on { background: radial-gradient(circle at 36% 30%, #FFE7B0, #F29B2E 45%, #9A3F0C); }
+
+/* the paper card under glass, held by a chrome-brass ring */
+.settings-page .dial-centre { z-index: 3; overflow: hidden; background: radial-gradient(circle at 46% 36%, #FFFCF3, #F3E7CB 72%, #DFCCA2); box-shadow: inset 0 3px 10px rgba(80, 50, 10, .35), 0 0 0 3px #6E4C17, 0 0 0 8px #D4B06A, 0 0 0 9px #FBEBBE, 0 0 0 11px #5A3D10, 0 8px 18px 8px rgba(0, 0, 0, .35); }
+.settings-page .dial-centre::after { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; background: linear-gradient(118deg, transparent 38%, rgba(255, 255, 255, .42) 49%, transparent 60%) 0 0 / 320% 100%; animation: ph-glass 7s ease-in-out infinite; }
+@keyframes ph-glass { 0%, 55% { background-position: 100% 0; } 85%, 100% { background-position: 0 0; } }
+
+/* the coiled cord: shadow, body and a line of light, swaying a little */
+.settings-page .cord { animation: ph-sway 8s ease-in-out infinite alternate; will-change: transform; }
+.settings-page #cordpath { stroke: #8A6230; stroke-width: 7; }
+.settings-page .ph-cord-shade { stroke: #0C0309; stroke-width: 11; opacity: .55; translate: 3px 9px; }
+.settings-page .ph-cord-shine { stroke: #F1D698; stroke-width: 1.6; opacity: .85; translate: -1px -2px; }
+@keyframes ph-sway { from { rotate: -.2deg; } to { rotate: .25deg; } }
+
+/* kept on their own layers so that they glide */
+.ph-turn, .settings-page .hole { will-change: translate, rotate; }
+.settings-page .hole { transition: scale .3s ease, box-shadow .3s, background .3s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .settings-page .cord, .settings-page .dial-centre::after, .settings-page .hole svg * { animation: none; }
+}
+html.no-motion .settings-page .cord, html.no-motion .settings-page .dial-centre::after, html.no-motion .settings-page .hole svg * { animation: none; }

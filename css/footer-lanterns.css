@@ -1,0 +1,6 @@
+/* =========================================================
+   Memory Lane — footer sky lanterns, on every page.
+   Goes with js/footer-lanterns.js.
+   ========================================================= */
+.fl-sky { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+html.no-motion .fl-sky { opacity: .6; }

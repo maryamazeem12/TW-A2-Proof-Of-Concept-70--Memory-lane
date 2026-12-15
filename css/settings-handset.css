@@ -1,0 +1,61 @@
+/* =========================================================
+   Memory Lane — SETTINGS page: the handset on the dial.
+   Goes with js/settings-handset.js. To switch off, remove
+   both lines from settings.html.
+   ========================================================= */
+.settings-page .dial-wrap { --D: 450px; margin: 84px auto 96px; }
+.settings-page .dial-wrap .dial { z-index: 1; }
+
+/* the handset lies across the top of the telephone */
+.settings-page .hs { position: absolute; z-index: 6; left: -1%; width: 102%; bottom: calc(100% - 13%); padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 50% 70%; transition: translate .8s cubic-bezier(.3, 1.3, .4, 1), rotate .8s cubic-bezier(.3, 1.3, .4, 1); filter: drop-shadow(0 12px 9px rgba(0, 0, 0, .5)); }
+.settings-page .hs svg { display: block; width: 100%; height: auto; overflow: visible; pointer-events: none; }
+.settings-page .hs svg path { pointer-events: visiblePainted; }
+.settings-page .hs:hover { translate: 0 -5px; }
+.settings-page .hs:focus-visible { outline: 2px dashed #FFE3A0; outline-offset: 6px; border-radius: 40px; }
+.settings-page .hs-up .hs { translate: -5% -46%; rotate: -13deg; }
+
+/* two brass forks that hold it */
+.hs-cradle { position: absolute; z-index: 5; left: 0; right: 0; top: 0; pointer-events: none; }
+.hs-cradle i { position: absolute; left: 30%; top: -34px; width: 16px; height: 46px; margin-left: -8px; border-radius: 8px 8px 3px 3px; background: linear-gradient(90deg, #6E4C17, #F6E5B4 45%, #8B6529); box-shadow: 0 3px 6px rgba(0, 0, 0, .5); transition: translate .4s; }
+.hs-cradle i + i { left: 70%; }
+.hs-up .hs-cradle i { translate: 0 -8px; }                     /* the hooks spring up */
+
+/* the ring: it rattles in two bursts and sends out sound */
+.hs-ringing .hs { animation: hs-rattle 1.1s ease-in-out 2; }
+@keyframes hs-rattle { 0%, 45%, 100% { rotate: 0deg; } 5%, 15%, 25%, 35% { rotate: -1.8deg; } 10%, 20%, 30%, 40% { rotate: 1.8deg; } }
+.hs-rings { position: absolute; left: 8%; top: 62%; pointer-events: none; }
+.hs-rings i { position: absolute; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; border: 2px solid transparent; border-left-color: #FFE3A0; opacity: 0; }
+.hs-ringing .hs-rings i, .hs-talking .hs-rings i { animation: hs-sound 1.5s ease-out infinite; }
+.hs-rings i:nth-child(2) { animation-delay: .35s !important; }
+.hs-rings i:nth-child(3) { animation-delay: .7s !important; }
+@keyframes hs-sound { from { scale: .5; opacity: 1; } to { scale: 2.1; opacity: 0; } }
+
+.hs-tag { position: absolute; z-index: 7; right: -8px; top: -70px; padding: 4px 14px; border-radius: 99px; border: 1px solid rgba(227, 184, 107, .6); background: #2A0F27; color: #F4E6C8; font-family: var(--f-accent); font-style: italic; font-size: .95rem; white-space: nowrap; opacity: 0; translate: 0 8px; pointer-events: none; transition: opacity .4s, translate .4s; }
+.hs-ringing .hs-tag, .hs:hover ~ .hs-tag { opacity: 1; translate: 0 0; }
+.hs-up .hs-tag { opacity: 0; }
+
+/* its own curly cord */
+.hs-cord { position: absolute; z-index: 0; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; fill: none; pointer-events: none; stroke-linecap: round; stroke-linejoin: round; }
+.hs-cord-back { stroke: #0C0309; stroke-width: 6; opacity: .5; translate: 3px 6px; }
+.hs-cord-line { stroke: #8A6230; stroke-width: 4; }
+.hs-cord-shine { stroke: #F1D698; stroke-width: 1; opacity: .8; translate: -1px -1px; }
+
+/* the card that shows what is being said */
+.settings-page .hs-card { position: absolute; z-index: 7; left: 50%; top: calc(100% + 26px); width: min(360px, 92vw); box-sizing: border-box; margin: 0; padding: 12px 20px; translate: -50% -12px; border-radius: 14px; border: 1px solid #E3B86B; background: #FBF3E0; color: #3A1420; font-family: var(--f-accent); font-style: italic; font-size: 1.15rem; line-height: 1.4; text-align: center; box-shadow: 0 14px 26px rgba(0, 0, 0, .4); opacity: 0; visibility: hidden; transition: opacity .4s, translate .4s, visibility 0s .4s; }
+.hs-up .hs-card, .settings-page .hs-up .hs-card { opacity: 1; visibility: visible; translate: -50% 0; transition: opacity .4s, translate .4s; }
+.hs-card span { animation: hs-word .5s ease both; animation-delay: calc(var(--i) * .33s); }
+@keyframes hs-word { from { opacity: 0; } to { opacity: 1; } }
+
+@media (max-width: 640px) {
+  .settings-page .dial-wrap { margin: 62px auto 120px; }
+  .hs-cradle i { top: -22px; width: 11px; height: 32px; margin-left: -5px; }
+  .hs-tag { top: -52px; right: 0; font-size: .85rem; }
+  .hs-rings i { width: 40px; height: 40px; margin: -20px 0 0 -20px; }
+  .settings-page .hs-card { font-size: 1.05rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .settings-page .hs, .hs-cradle i, .hs-card { transition: none; }
+  .hs-ringing .hs, .hs-rings i, .hs-card span { animation: none !important; }
+}
+html.no-motion .settings-page .hs, html.no-motion .hs-cradle i { transition: none; }
+html.no-motion .hs-ringing .hs, html.no-motion .hs-rings i, html.no-motion .hs-card span { animation: none !important; }

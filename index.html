@@ -15,9 +15,29 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=Oswald:wght@500;600;700&family=Pinyon+Script&family=Special+Elite&display=swap">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/premium-motion.css">
+<link rel="stylesheet" href="css/premium-fx.css">
+<link rel="stylesheet" href="css/premium-cta.css">
+<link rel="stylesheet" href="css/premium-extra.css">
+<link rel="stylesheet" href="css/hero-toon.css">
 <script src="js/app.js"></script>
+<script>/* page-load intro: hide the page for a moment so it can fade in (skipped for reduced motion / Gentle fades off) */
+(function(){var r=document.documentElement;if(!r.classList.contains("no-motion")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)r.classList.add("pm-pre");})();</script>
 <script src="js/motion.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/ScrollTrigger.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/SplitText.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>
+<script defer src="js/premium-motion.js"></script>
+<script defer src="js/premium-fx.js"></script>
+<script defer src="js/premium-cta.js"></script>
+<script defer src="js/premium-extra.js"></script>
+<script defer src="js/hero-toon.js"></script>
 <script src="js/home-motion.js"></script>
+<link rel="stylesheet" href="css/nav-line.css">
+<link rel="stylesheet" href="css/about-music.css">
+<script defer src="js/about-music.js"></script>
 </head>
 <body class="home">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -48,9 +68,258 @@
 </header>
 <main id="main">
 
-<section class="hero hero-tv">
-  <div class="staff-bg" aria-hidden="true"><span class="clef">&#119070;</span><span class="ln"></span><span class="ln"></span><span class="ln"></span><span class="ln"></span><span class="ln"></span><span class="nt" style="--t:-22px;--d:16s;--o:-0.0s">♪</span><span class="nt" style="--t:15px;--d:19s;--o:-1.7s">♫</span><span class="nt" style="--t:52px;--d:22s;--o:-3.4s">♩</span><span class="nt" style="--t:-21px;--d:25s;--o:-5.1s">♬</span><span class="nt" style="--t:16px;--d:16s;--o:-6.8s">♪</span><span class="nt" style="--t:53px;--d:19s;--o:-8.5s">♫</span><span class="nt" style="--t:-20px;--d:22s;--o:-10.2s">♩</span><span class="nt" style="--t:17px;--d:25s;--o:-11.9s">♬</span><span class="nt" style="--t:54px;--d:16s;--o:-13.6s">♪</span><span class="nt" style="--t:-19px;--d:19s;--o:-15.3s">♫</span></div>
-      <span class="ghost-decade" aria-hidden="true">1960s</span>
+<section class="hero hero-toon">
+  <div class="toon-scene">
+    <svg class="toon-svg" viewBox="0 0 900 640" preserveAspectRatio="xMidYMax meet" role="img" aria-label="An illustration of a grandmother and her granddaughter sitting together on a sofa listening to songs. The girl chooses the songs on her phone.">
+      <defs>
+        <radialGradient id="tn-glow"><stop offset="0" stop-color="#ffd695" stop-opacity=".7"/><stop offset=".5" stop-color="#ffb866" stop-opacity=".22"/><stop offset="1" stop-color="#ffb866" stop-opacity="0"/></radialGradient>
+        <radialGradient id="tn-shadow"><stop offset="0" stop-color="#120604" stop-opacity=".7"/><stop offset="1" stop-color="#120604" stop-opacity="0"/></radialGradient>
+        <radialGradient id="tn-skin-g" cx=".4" cy=".38" r=".72"><stop offset="0" stop-color="#f6cfae"/><stop offset=".65" stop-color="#e5ae8a"/><stop offset="1" stop-color="#bd7f61"/></radialGradient>
+        <radialGradient id="tn-skin-k" cx=".4" cy=".4" r=".72"><stop offset="0" stop-color="#fbd9ba"/><stop offset=".68" stop-color="#edb996"/><stop offset="1" stop-color="#c98d6c"/></radialGradient>
+        <linearGradient id="tn-neck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a96d52"/><stop offset="1" stop-color="#e0a885"/></linearGradient>
+        <radialGradient id="tn-blush"><stop offset="0" stop-color="#d9685c" stop-opacity=".5"/><stop offset="1" stop-color="#d9685c" stop-opacity="0"/></radialGradient>
+        <linearGradient id="tn-silver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdfcfa"/><stop offset=".55" stop-color="#e2ded9"/><stop offset="1" stop-color="#ada59f"/></linearGradient>
+        <linearGradient id="tn-shawl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eadcc0"/><stop offset=".55" stop-color="#c4ac88"/><stop offset="1" stop-color="#8d7557"/></linearGradient>
+        <pattern id="tn-knit" width="10" height="8" patternUnits="userSpaceOnUse"><path d="M0 2l5 4l5-4" fill="none" stroke="#6f5a40" stroke-width="1" opacity=".35"/></pattern>
+        <linearGradient id="tn-brown" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f5a35"/><stop offset=".45" stop-color="#613619"/><stop offset="1" stop-color="#341a0b"/></linearGradient>
+        <linearGradient id="tn-cardigan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9c3647"/><stop offset=".6" stop-color="#74202f"/><stop offset="1" stop-color="#4b101d"/></linearGradient>
+        <linearGradient id="tn-sweater" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8b25a"/><stop offset=".6" stop-color="#c4842f"/><stop offset="1" stop-color="#8d5a1d"/></linearGradient>
+        <linearGradient id="tn-skirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4360"/><stop offset="1" stop-color="#262036"/></linearGradient>
+        <linearGradient id="tn-jeans" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6c8bad"/><stop offset="1" stop-color="#2f4560"/></linearGradient>
+        <linearGradient id="tn-sofa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#82998b"/><stop offset="1" stop-color="#445a50"/></linearGradient>
+        <linearGradient id="tn-arm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a6056"/><stop offset=".45" stop-color="#7f978a"/><stop offset="1" stop-color="#3f544a"/></linearGradient>
+        <linearGradient id="tn-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6236"/><stop offset=".5" stop-color="#6f3f1f"/><stop offset="1" stop-color="#43220f"/></linearGradient>
+        <linearGradient id="tn-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2d594"/><stop offset=".5" stop-color="#b58a42"/><stop offset="1" stop-color="#6e4e1f"/></linearGradient>
+        <linearGradient id="tn-shade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9a45c"/><stop offset=".45" stop-color="#ffe6b4"/><stop offset="1" stop-color="#c58d48"/></linearGradient>
+        <pattern id="tn-fabric" width="46" height="46" patternUnits="userSpaceOnUse">
+          <g fill="#e8d2b4" opacity=".2"><ellipse cx="12" cy="7" rx="3" ry="5"/><ellipse cx="12" cy="19" rx="3" ry="5"/><ellipse cx="6" cy="13" rx="5" ry="3"/><ellipse cx="18" cy="13" rx="5" ry="3"/></g>
+          <circle cx="12" cy="13" r="2.5" fill="#a8574c" opacity=".55"/>
+          <path d="M30 36q6-9 12-3q-6 8-12 3z" fill="#2f463b" opacity=".4"/>
+        </pattern>
+        <clipPath id="tn-eye-g"><path d="M536.5 219q8-7.5 16 0q-8 6-16 0zM569.5 219q8-7.5 16 0q-8 6-16 0z"/></clipPath>
+        <clipPath id="tn-eye-k"><path d="M349 272q8.5-10 17 0q-8.500 8-17 0zM379 272q8.500-10 17 0q-8.500 8-17 0z"/></clipPath>
+      </defs>
+
+      <!-- framed photographs and clock -->
+      <g>
+        <ellipse cx="190" cy="142" rx="68" ry="74" fill="url(#tn-shadow)" opacity=".7"/>
+        <rect x="135" y="74" width="90" height="112" rx="3" fill="url(#tn-brass)"/>
+        <rect x="143" y="82" width="74" height="96" fill="#e9dcc2"/>
+        <rect x="150" y="89" width="60" height="82" fill="#8d765f"/>
+        <g fill="#43342a"><circle cx="170" cy="118" r="10"/><path d="M154 171q0-38 16-40q18 2 18 40z"/></g>
+        <g fill="#e6d8c0"><circle cx="193" cy="123" r="9"/><path d="M178 171q2-34 15-36q15 2 16 36z"/></g>
+        <rect x="668" y="72" width="116" height="90" rx="3" fill="url(#tn-brass)"/>
+        <rect x="676" y="80" width="100" height="74" fill="#c9c4ad"/>
+        <path d="M676 132q24-30 48-10q20-28 52-2v34H676z" fill="#7d8468"/>
+        <path d="M676 142q40-16 100 0v12H676z" fill="#545c45"/>
+        <circle cx="452" cy="96" r="40" fill="url(#tn-wood)"/><circle cx="452" cy="96" r="31" fill="#efe4cc"/>
+        <path d="M452 69v6M452 117v6M425 96h6M473 96h6" stroke="#5a4630" stroke-width="2"/>
+        <path d="M452 96V76M452 96l15 9" stroke="#2c1d10" stroke-width="2.600" stroke-linecap="round"/><circle cx="452" cy="96" r="2.500" fill="#2c1d10"/>
+      </g>
+
+      <!-- floor lamp -->
+      <circle class="tn-lampglow" cx="70" cy="215" r="190" fill="url(#tn-glow)"/>
+      <rect x="67" y="245" width="6" height="330" fill="url(#tn-brass)"/>
+      <ellipse cx="70" cy="578" rx="36" ry="9" fill="url(#tn-brass)"/>
+      <path d="M42 164q28-7 56 0l28 84q-56 14-112 0z" fill="url(#tn-shade)"/>
+      <path d="M14 248q56 14 112 0" fill="none" stroke="#8a5f2c" stroke-width="3"/>
+      <path d="M16 253q55 13 108 0" fill="none" stroke="#d9a45c" stroke-width="5" stroke-dasharray="1.500 4"/>
+
+      <!-- rug and sofa -->
+      <ellipse cx="450" cy="588" rx="400" ry="42" fill="#6e2c29"/>
+      <ellipse cx="450" cy="588" rx="356" ry="35" fill="none" stroke="#c79a6a" stroke-width="3" opacity=".55"/>
+      <ellipse cx="450" cy="588" rx="330" ry="30" fill="none" stroke="#c79a6a" stroke-width="7" stroke-dasharray="3 9" opacity=".3"/>
+      <ellipse cx="450" cy="570" rx="370" ry="30" fill="url(#tn-shadow)"/>
+      <path d="M152 556l-9 30h18l12-30zM748 556l9 30h-18l-12-30z" fill="url(#tn-wood)"/>
+      <path d="M138 480V322q0-76 88-72q80-40 224-16q144-24 224 16q88-4 88 72v158z" fill="url(#tn-sofa)"/>
+      <path d="M138 480V322q0-76 88-72q80-40 224-16q144-24 224 16q88-4 88 72v158z" fill="url(#tn-fabric)"/>
+      <path d="M300 244q-14 100-2 196M600 244q14 100 2 196" fill="none" stroke="#2c4036" stroke-width="3" opacity=".5"/>
+      <ellipse cx="365" cy="380" rx="105" ry="115" fill="url(#tn-shadow)" opacity=".55"/>
+      <ellipse cx="560" cy="360" rx="120" ry="135" fill="url(#tn-shadow)" opacity=".55"/>
+      <rect x="150" y="440" width="600" height="68" rx="24" fill="url(#tn-sofa)"/>
+      <rect x="150" y="440" width="600" height="68" rx="24" fill="url(#tn-fabric)"/>
+      <path d="M180 443h540" stroke="#a9bdb0" stroke-width="2" opacity=".55"/>
+      <rect x="150" y="502" width="600" height="58" rx="10" fill="#3f544a"/>
+      <g>
+        <rect x="96" y="370" width="106" height="192" rx="44" fill="url(#tn-arm)"/><rect x="96" y="370" width="106" height="192" rx="44" fill="url(#tn-fabric)"/>
+        <rect x="698" y="370" width="106" height="192" rx="44" fill="url(#tn-arm)"/><rect x="698" y="370" width="106" height="192" rx="44" fill="url(#tn-fabric)"/>
+        <path d="M118 380q32-14 64 0M720 380q32-14 64 0" fill="none" stroke="#b3c6b9" stroke-width="2.500" opacity=".6"/>
+        <!-- lace cover on the arm -->
+        <path d="M718 376q32-12 66 0l-4 36q-5 9-10 0q-5 9-11 0q-5 9-11 0q-5 9-10 0q-5 9-11 0l-5-8z" fill="#efe3cc" opacity=".85"/>
+      </g>
+
+      <!-- GRANDMOTHER -->
+      <g class="tn-gran">
+        <path d="M512 505q-2 36-1 62h19q4-30 8-62z" fill="#c8967a"/>
+        <path d="M509 562q-28 4-32 17q24 8 55 1l-1-18z" fill="#3b1c17"/>
+        <g class="tn-foot">
+          <path d="M586 505q4 36 6 62h19q1-30-2-62z" fill="#c8967a"/>
+          <path d="M592 562l-1 18q31 7 55-1q-4-13-32-17z" fill="#3b1c17"/>
+        </g>
+        <path d="M470 446q92-28 180 0q18 36 14 84q-48 14-96 3q-50 13-108-3q-6-52 10-84z" fill="url(#tn-skirt)"/>
+        <path d="M510 462q-12 34-14 66M562 460q-4 38 4 72M614 464q12 30 16 62" fill="none" stroke="#171222" stroke-width="3" opacity=".45" stroke-linecap="round"/>
+        <g class="tn-gran-top">
+          <!-- back hair -->
+          <g class="tn-gran-hairback"></g>
+          <path d="M488 462q-8-92 12-128q12-26 44-36h34q34 10 48 36q20 38 10 128q-72 22-148 0z" fill="url(#tn-cardigan)"/>
+          <path d="M541 297l20 82l21-82q-21 10-41 0z" fill="#e9d9bd"/>
+          <g fill="#9c4a45" opacity=".75"><circle cx="553" cy="318" r="2"/><circle cx="568" cy="313" r="2"/><circle cx="560" cy="332" r="2"/><circle cx="571" cy="328" r="1.600"/><circle cx="557" cy="347" r="1.600"/></g>
+          <path d="M539 297q4 44 22 84v82M584 297q-5 44-23 84" fill="none" stroke="#4b101d" stroke-width="5" opacity=".7"/>
+          <path d="M546 306q15 28 31 0" fill="none" stroke="url(#tn-brass)" stroke-width="1.500"/>
+          <g fill="url(#tn-brass)"><circle cx="567" cy="398" r="3.500"/><circle cx="567" cy="422" r="3.500"/><circle cx="567" cy="446" r="3.500"/></g>
+          <!-- arms -->
+          <path d="M510 336q-28 36-30 76q-2 30 20 38q26 8 50 2" fill="none" stroke="#7d2535" stroke-width="30" stroke-linecap="round"/>
+          <path d="M612 336q26 36 28 76q2 30-20 38q-22 8-40 4" fill="none" stroke="#6b1b2a" stroke-width="30" stroke-linecap="round"/>
+          <path d="M504 344q-24 32-25 68M620 346q20 32 21 66M494 436q10 10 26 12M628 436q-10 10-24 12" fill="none" stroke="#bd5566" stroke-width="3" opacity=".45" stroke-linecap="round"/>
+          <path d="M546 440q14-6 26 2q10 8 2 15q-14 7-28 1q-8-8 0-18z" fill="#dca381"/>
+          <path d="M588 442q-14-5-27 6q-6 9 4 13q14 3 25-4q6-9-2-15z" fill="#e8b393"/>
+          <path d="M566 452l12-4M567 457l13-3M571 461l11-3" stroke="#a96d52" stroke-width="1" stroke-linecap="round"/>
+          <circle cx="573" cy="450" r="1.600" fill="#f2d594"/>
+          <!-- knitted shawl around her shoulders -->
+          <g class="tn-shawl">
+            <path d="M470 408Q515 424 556 402M570 402Q610 424 652 408" fill="none" stroke="#cdb892" stroke-width="15" stroke-dasharray="1.800 3.600" transform="translate(0 9)"/>
+            <path d="M544 292C514 297 486 316 475 346C466 372 462 396 466 412Q516 424 558 400Q563 394 568 400Q610 424 656 412C660 396 656 372 647 346C636 316 608 297 579 292Q586 332 562 384Q538 332 544 292Z" fill="url(#tn-shawl)"/>
+            <path d="M544 292C514 297 486 316 475 346C466 372 462 396 466 412Q516 424 558 400Q563 394 568 400Q610 424 656 412C660 396 656 372 647 346C636 316 608 297 579 292Q586 332 562 384Q538 332 544 292Z" fill="url(#tn-knit)"/>
+            <path d="M469 396Q516 408 554 386M653 396Q610 408 572 386" fill="none" stroke="#9c4a45" stroke-width="5" opacity=".75"/>
+            <path d="M542 298Q535 336 561 386Q588 336 581 298M512 312q-18 36-20 84M613 312q18 36 18 84" fill="none" stroke="#7d6648" stroke-width="2" opacity=".55" stroke-linecap="round"/>
+            <circle cx="563" cy="391" r="7" fill="url(#tn-brass)"/><circle cx="563" cy="391" r="3" fill="#8e2f3b"/>
+          </g>
+          <!-- head -->
+          <g class="tn-gran-head">
+            <path d="M561 154q-52 0-56 55q-14 22-2 40q-4 20 18 28q8-6 14-8h52q6 4 14 8q22-8 18-28q12-18-2-40q-4-55-56-55z" fill="url(#tn-silver)"/>
+            <ellipse cx="580" cy="157" rx="24" ry="19" fill="url(#tn-silver)"/>
+            <path d="M564 150q18-10 33 6M568 160q14-6 26 4M514 216q-10 22 2 36M608 216q10 22-2 36M510 250q2 14 16 20M612 250q-2 14-16 20" fill="none" stroke="#847b74" stroke-width="1.400" opacity=".7" stroke-linecap="round"/>
+            <path d="M547 255h29l2 44q-16 12-33 0z" fill="url(#tn-neck)"/>
+            <ellipse cx="520" cy="228" rx="6" ry="10" fill="#d99f7e"/><ellipse cx="602" cy="228" rx="6" ry="10" fill="#cf9272"/>
+            <circle cx="519.500" cy="240" r="2.800" fill="url(#tn-brass)"/><circle cx="602.500" cy="240" r="2.800" fill="url(#tn-brass)"/>
+            <path d="M521 214q0-42 40-43q40 1 40 43q0 24-12 43q-13 20-28 21q-15-1-28-21q-12-19-12-43z" fill="url(#tn-skin-g)"/>
+            <g class="tn-gran-face">
+            <g class="tn-gran-cheeks"><ellipse cx="539" cy="240" rx="13" ry="10" fill="url(#tn-blush)"/><ellipse cx="583" cy="240" rx="13" ry="10" fill="url(#tn-blush)"/></g>
+            <!-- hair over the forehead -->
+            <path d="M519 218q-6-50 38-57q36-6 48 26q6 14 0 34q-4-22-14-30q-14 2-26-11q-8 15-28 17q-13 6-18 21z" fill="url(#tn-silver)"/>
+            <path d="M524 200q8-26 36-32M530 196q16-4 26-22M566 172q10 14 28 18M572 168q18 4 28 24" fill="none" stroke="#8d847d" stroke-width="1.100" opacity=".75" stroke-linecap="round"/>
+            <path d="M532 194q14-7 26-2M565 192q12-5 25 2M538 201q22-7 46 0M544 188q16-4 32 0" fill="none" stroke="#9c6b52" stroke-width="1.100" opacity=".65" stroke-linecap="round"/>
+            <path d="M538 227q7 5 14 1M570 228q7 4 14-1M529 244q3 10 10 17M593 244q-3 10-10 17M548 268l-3 7M574 268l3 7M551 276q10 3 20 0M559 207l-1 6M564 207l1 6" fill="none" stroke="#9c6b52" stroke-width="1" opacity=".6" stroke-linecap="round"/>
+            <g fill="#a8755a" opacity=".35"><circle cx="531" cy="234" r="1.500"/><circle cx="590" cy="203" r="1.300"/><circle cx="586" cy="251" r="1.100"/></g>
+            <path d="M534 210q10-6 21-1M568 209q11-5 21 1" fill="none" stroke="#9d8f84" stroke-width="2.400" stroke-linecap="round"/>
+            <g class="tn-open tn-gran-open">
+              <path d="M536.500 219q8-7.500 16 0q-8 6-16 0zM569.500 219q8-7.500 16 0q-8 6-16 0z" fill="#f1e6dc"/>
+              <g clip-path="url(#tn-eye-g)">
+                <g class="tn-pupil" data-x="544.500" data-y="219"><circle cx="544.500" cy="218.600" r="3.700" fill="#5a3a24"/><circle cx="544.500" cy="218.600" r="1.800" fill="#150a05"/><circle cx="545.800" cy="217.200" r=".9" fill="#fff"/></g>
+                <g class="tn-pupil" data-x="577.500" data-y="219"><circle cx="577.500" cy="218.600" r="3.700" fill="#5a3a24"/><circle cx="577.500" cy="218.600" r="1.800" fill="#150a05"/><circle cx="578.800" cy="217.200" r=".9" fill="#fff"/></g>
+              </g>
+              <path d="M535.500 219q9-9 18 0M568.500 219q9-9 18 0" fill="none" stroke="#4a2a1d" stroke-width="1.700" stroke-linecap="round"/>
+              <path d="M538 222q7 3 13 0M571 222q7 3 13 0" fill="none" stroke="#a96d52" stroke-width=".9" opacity=".8"/>
+            </g>
+            <g class="tn-gran-shut" fill="none" stroke-linecap="round">
+              <path d="M536 221q8.500-7 17 0M569 221q8.500-7 17 0" stroke="#4a2a1d" stroke-width="2.100"/>
+              <path d="M537 214q8-4 15 0M570 214q8-4 15 0" stroke="#a96d52" stroke-width="1" opacity=".7"/>
+            </g>
+            <path d="M533 222l-6-2M533 225l-5 2M589 222l6-2M589 225l5 2M539 229q7 3 12 0M572 229q5 3 12 0" fill="none" stroke="#a96d52" stroke-width=".9" opacity=".6" stroke-linecap="round"/>
+            <path d="M559 219q-1 15-6 22q2 5 8 4q6 2 9-3" fill="none" stroke="#a5654a" stroke-width="1.500" stroke-linecap="round" opacity=".85"/>
+            <path d="M547 244q-6 7-7 15M576 244q6 7 7 15" fill="none" stroke="#a96d52" stroke-width="1.100" opacity=".55" stroke-linecap="round"/>
+            <g class="tn-gran-mouth">
+              <path d="M549 258q7-4 12-1q5-3 12 1q-5 9-12 9t-12-9z" fill="#b5655c"/>
+              <path d="M547 256.500q3 3 6 2q8 3 16 0q3 1 6-2" fill="none" stroke="#7a352f" stroke-width="1.300" stroke-linecap="round"/>
+            </g>
+            <g class="tn-gran-smile" opacity="0">
+              <path d="M544 255q17 7 34 0q-4 15-17 15t-17-15z" fill="#8e3f39"/>
+              <path d="M548 258q13 4 26 0l-3 4q-10 3-20 0z" fill="#f3e8dc"/>
+              <path d="M541 252q2 4 5 4q15 6 30 0q3 0 5-4" fill="none" stroke="#7a352f" stroke-width="1.400" stroke-linecap="round"/>
+            </g>
+            <g fill="#fff" fill-opacity=".07" stroke="url(#tn-brass)" stroke-width="1.800">
+              <rect x="531" y="209" width="27" height="21" rx="10"/><rect x="564" y="209" width="27" height="21" rx="10"/>
+              <path d="M558 216q3-3 6 0M531 216l-10-1M591 216l10-1" fill="none"/>
+            </g>
+            </g>
+          </g>
+        </g>
+      </g>
+
+      <!-- GRANDDAUGHTER -->
+      <g class="tn-girl">
+        <g class="tn-leg-a">
+          <path d="M318 482q-14 34-17 70l23 2q10-34 28-62z" fill="url(#tn-jeans)"/>
+          <path d="M301 549q-22 6-25 22q22 8 50 2l-2-22z" fill="#a8443c"/><path d="M277 570q23 7 49 1" fill="none" stroke="#efe3cc" stroke-width="3.500" stroke-linecap="round"/>
+        </g>
+        <g class="tn-leg-b">
+          <path d="M376 488q8 32 10 66h23q4-36-3-66z" fill="url(#tn-jeans)"/>
+          <path d="M386 551l-2 22q28 6 50-2q-3-16-25-22z" fill="#a8443c"/><path d="M385 572q26 6 48-1" fill="none" stroke="#efe3cc" stroke-width="3.500" stroke-linecap="round"/>
+        </g>
+        <path d="M312 446q62-20 124 8q8 20-2 36q-36 16-66 4q-36 12-64-4q-6-26 8-44z" fill="url(#tn-jeans)"/>
+        <path d="M350 466q26 6 42 26M322 462q18 2 28 10" fill="none" stroke="#1f3048" stroke-width="2" opacity=".6"/>
+        <g class="tn-girl-top">
+          <path d="M371 218q-52 0-54 58q0 40-16 70q24 18 46 6h50q24 12 48-4q-18-28-18-72q-4-58-56-58z" fill="url(#tn-brown)"/>
+          <path d="M318 468q-8-72 14-102q10-18 30-24h22q22 6 32 24q18 30 10 102q-52 16-108 0z" fill="url(#tn-sweater)"/>
+          <path d="M358 343q14 14 30 0" fill="none" stroke="#7d4d17" stroke-width="6" stroke-linecap="round"/>
+          <path d="M322 456q50 12 100 0M332 392q-8 24-4 48" fill="none" stroke="#7d4d17" stroke-width="3" opacity=".55" stroke-linecap="round"/>
+          <g class="tn-girl-head">
+            <path d="M338 284q-4 34-20 58q14 8 28 0q-6-24 0-46zM406 284q4 34 20 56q-14 8-28 0q6-24 0-44z" fill="url(#tn-brown)"/>
+            <path d="M361 305h22l2 38q-12 10-26 0z" fill="url(#tn-neck)"/>
+            <ellipse cx="339" cy="278" rx="5" ry="8" fill="#e2aa88"/><ellipse cx="405" cy="278" rx="5" ry="8" fill="#d89c7a"/>
+            <path d="M340 266q0-36 32-37q32 1 32 37q0 22-10 37q-11 16-22 17q-11-1-22-17q-10-15-10-37z" fill="url(#tn-skin-k)"/>
+            <g class="tn-girl-cheeks"><ellipse cx="353" cy="291" rx="11" ry="8" fill="url(#tn-blush)"/><ellipse cx="391" cy="291" rx="11" ry="8" fill="url(#tn-blush)"/></g>
+            <path d="M337 280q-8-62 36-63q42 0 35 62q-4-20-8-30q-20-6-27-23q-8 24-30 33q-4 8-6 21z" fill="url(#tn-brown)"/>
+            <path d="M371 226q-8 20-30 30M375 226q8 18 26 26M360 224q-18 10-22 40M389 227q16 14 17 40" fill="none" stroke="#a66f47" stroke-width="1.100" opacity=".65" stroke-linecap="round"/>
+            <path class="tn-bow" d="M396 236q8-8 17 0" fill="none" stroke="#a8443c" stroke-width="5" stroke-linecap="round"/>
+            <g class="tn-girl-face"><path d="M348 263q9-5 18-1M379 262q9-4 18 1" fill="none" stroke="#7a4b2c" stroke-width="2" stroke-linecap="round"/>
+            <g class="tn-open tn-girl-open">
+              <path d="M349 272q8.500-10 17 0q-8.500 8-17 0zM379 272q8.500-10 17 0q-8.500 8-17 0z" fill="#fbf3ec"/>
+              <g clip-path="url(#tn-eye-k)">
+                <g class="tn-pupil" data-x="357.500" data-y="271.500"><circle cx="357.500" cy="271.500" r="4.600" fill="#6b4224"/><circle cx="357.500" cy="271.500" r="2.300" fill="#170b04"/><circle cx="359.200" cy="269.600" r="1.300" fill="#fff"/></g>
+                <g class="tn-pupil" data-x="387.500" data-y="271.500"><circle cx="387.500" cy="271.500" r="4.600" fill="#6b4224"/><circle cx="387.500" cy="271.500" r="2.300" fill="#170b04"/><circle cx="389.200" cy="269.600" r="1.300" fill="#fff"/></g>
+              </g>
+              <path d="M347.500 272q10-12 19.500-.5M377.500 271.500q10-11.500 20 .5" fill="none" stroke="#3d2012" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            <path class="tn-girl-shut" d="M348 271q9.500 6 19 0M378 271q9.500 6 19 0" fill="none" stroke="#3d2012" stroke-width="2.200" stroke-linecap="round" style="display:none"/>
+            <path d="M372 276q-1 10-4 13q2 3 5 2.500q4 .5 6-2.500" fill="none" stroke="#b5755a" stroke-width="1.400" stroke-linecap="round" opacity=".85"/>
+            <g class="tn-girl-mouth">
+              <path d="M361 299q11 5 23 0q-3 11-12 11t-11-11z" fill="#9c4440"/>
+              <path d="M364 301q9 3 17 0l-2 3q-7 2-13 0z" fill="#fbf3ec"/>
+              <path d="M359 298q3 2 5 1.500q9 3 17 0q2 .5 5-1.500" fill="none" stroke="#a8504a" stroke-width="1.400" stroke-linecap="round"/>
+            </g>
+            <path class="tn-girl-calm" d="M364 301q8 5 17 0" fill="none" stroke="#9c4440" stroke-width="2.200" stroke-linecap="round" style="display:none"/>
+            </g>
+          </g>
+          <path d="M335 372q-4 54 66 54" fill="none" stroke="#b3772a" stroke-width="24" stroke-linecap="round"/>
+          <g class="tn-phone" role="button" tabindex="0" aria-label="Change the song">
+            <g transform="rotate(14 428 405)">
+              <rect x="406" y="370" width="44" height="74" rx="8" fill="#17141a" stroke="#77717c" stroke-width="1.500"/>
+              <rect class="tn-screen" x="410" y="376" width="36" height="62" rx="4" fill="#8fd0c8"/>
+              <circle cx="428" cy="398" r="11" fill="#17141a" opacity=".85"/><circle cx="428" cy="398" r="3.500" fill="#e8c27c"/>
+              <path d="M416 420h24M416 428h16" stroke="#17141a" stroke-width="2.500" stroke-linecap="round" opacity=".7"/>
+            </g>
+            <circle class="tn-ripple" cx="430" cy="400" r="6" fill="none" stroke="#fff" stroke-width="3" opacity="0"/>
+          </g>
+          <path d="M398 421q10-8 22-2q6 8-2 14q-12 5-22-1q-4-6 2-11z" fill="#edb996"/>
+          <path d="M416 424l12 1M415 430l11 2" stroke="#b57d5e" stroke-width="1" stroke-linecap="round"/>
+          <g class="tn-tap">
+            <path d="M404 368q50 20 58 54" fill="none" stroke="#c9892f" stroke-width="22" stroke-linecap="round"/>
+            <path d="M408 364q46 20 55 46" fill="none" stroke="#f0bd68" stroke-width="3" opacity=".5" stroke-linecap="round"/>
+            <path d="M466 420q10 8 2 17q-10 6-17-3q-3-10 5-14z" fill="#f3c29f"/>
+            <path d="M458 424q-9-4-18-11" fill="none" stroke="#f3c29f" stroke-width="5.500" stroke-linecap="round"/>
+          </g>
+        </g>
+      </g>
+
+      <g class="tn-sidetable">
+      <!-- side table and old wooden radio -->
+      <ellipse cx="838" cy="584" rx="60" ry="10" fill="url(#tn-shadow)"/>
+      <path d="M812 484l-10 98M864 484l10 98" stroke="url(#tn-wood)" stroke-width="8" stroke-linecap="round"/>
+      <rect x="784" y="470" width="108" height="16" rx="4" fill="url(#tn-wood)"/>
+      <g class="tn-radio">
+        <path d="M792 470v-60q0-24 24-24h44q24 0 24 24v60z" fill="url(#tn-wood)"/>
+        <path d="M800 462v-50q0-18 18-18h40q18 0 18 18v50z" fill="none" stroke="#c9955a" stroke-width="1.500" opacity=".7"/>
+        <rect x="806" y="404" width="40" height="48" rx="8" fill="#b99a6a"/>
+        <path d="M810 412h32M810 420h32M810 428h32M810 436h32M810 444h32" stroke="#5c3c20" stroke-width="2.500"/>
+        <rect x="850" y="406" width="22" height="16" rx="3" fill="#ffd98a"/><path d="M861 408v12" stroke="#a8443c" stroke-width="1.500"/>
+        <circle cx="855" cy="440" r="5" fill="url(#tn-brass)"/><circle cx="869" cy="440" r="5" fill="url(#tn-brass)"/>
+      </g>
+      </g>
+
+      <g class="tn-notes" aria-hidden="true"></g>
+    </svg>
+  </div>
   <div class="container">
     <div class="hero-copy">
       <h1 class="neon-title">
@@ -58,35 +327,13 @@
         <em class="neon">Memory Lane</em>
       </h1>
       <div class="neon-tube" aria-hidden="true"></div>
-      <div class="hero-cta" data-reveal="up" style="--d:1.1s">
+      <p class="toon-line">Grandma remembers every word.<br>You just pick the next song.</p>
+      <p class="toon-now" aria-live="polite"><span class="toon-era">1950s</span><span class="toon-song">Moonlight Waltz</span></p>
+      <div class="toon-actions" data-reveal="up" style="--d:1.1s">
+        <button type="button" class="toon-play" aria-pressed="false">&#9654; Play</button>
+        <button type="button" class="toon-next">Next song &#9197;</button>
         <a class="neon-btn" href="radio.html" aria-label="Turn on the radio">&#9654; RADIO ON</a>
       </div>
-    </div>
-    <div class="video-card tv" data-reveal="right" style="--d:.3s">
-            <svg class="tv-antenna" viewBox="0 0 260 120" fill="none" stroke="#C9A877" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M130 120 L40 8"/><path d="M130 120 L220 14"/><circle cx="40" cy="8" r="6" fill="#E3B86B"/><circle cx="220" cy="14" r="6" fill="#E3B86B"/></svg>
-      <div class="tv-body">
-        <div class="video-frame">
-          <video id="hero-video" autoplay muted loop playsinline preload="auto" poster="images/hero.jpg" aria-label="A granddaughter plays her grandmother an old song; they dance, look through a photo album and listen together">
-            <source src="video/hero.webm" type="video/webm">
-            <source src="video/hero.mp4" type="video/mp4">
-          </video>
-          <span class="tv-ch" aria-hidden="true">CH 60</span>
-          <p class="hero-caption" id="hero-caption" aria-live="polite"></p>
-          <button class="sound-btn" id="sound-btn" aria-pressed="true" aria-label="Sound on — click to turn the sound off"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M3.5 9.5v5h3.8l4.7 4V5.5l-4.7 4H3.5z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><g class="waves" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M15.6 9.2a4 4 0 0 1 0 5.6"/><path d="M18.4 6.6a8 8 0 0 1 0 10.8"/></g></svg></button>
-          <div class="video-bar">
-            <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-            <span class="script">A song for Grandma</span>
-            <time id="hero-time">0:00 / 0:28</time>
-            <span class="track" aria-hidden="true"><span id="hero-progress"></span></span>
-          </div>
-        </div>
-        <div class="tv-panel" aria-hidden="true">
-          <span class="knob"><i></i></span><span class="knob"><i></i></span>
-          <span class="grille"></span>
-          <span class="tv-brand">MEMORY LANE</span>
-        </div>
-      </div>
-      <span class="tv-foot left" aria-hidden="true"></span><span class="tv-foot right" aria-hidden="true"></span>
     </div>
   </div>
 </section>
@@ -178,5 +425,21 @@
   </div>
 </footer>
 
+<link rel="stylesheet" href="css/diary-film.css">
+<script src="js/diary-film.js"></script>
+<link rel="stylesheet" href="css/diary-footer.css">
+<script src="js/diary-footer.js"></script>
+<script src="js/footer-launch.js"></script>
+<link rel="stylesheet" href="css/site-ambience.css">
+<script src="js/site-ambience.js"></script>
+<link rel="stylesheet" href="css/footer-lanterns.css">
+<script src="js/footer-lanterns.js"></script>
+<link rel="stylesheet" href="css/footer-credits.css">
+<script src="js/footer-credits.js"></script>
+<link rel="stylesheet" href="css/quiet-spots.css">
+<script src="js/quiet-spots.js"></script>
+<link rel="stylesheet" href="css/home-ambience.css">
+<script src="js/home-ambience.js"></script>
+<script defer src="js/nav-line.js"></script>
 </body>
 </html>

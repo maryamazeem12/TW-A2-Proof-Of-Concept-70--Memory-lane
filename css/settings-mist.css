@@ -1,0 +1,15 @@
+/* =========================================================
+   Memory Lane — SETTINGS page: misted glass over the picture
+   window. Goes with js/settings-mist.js.
+   ========================================================= */
+
+/* the mist takes the place of the curtains */
+.sc-window .sc-curtain, .sc-window .sc-pelmet { display: none; }
+
+.sc-window .mg-fog, .sc-window .mg-rain { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; }
+.sc-window .mg-fog { touch-action: pan-y; cursor: grab; }   /* a phone can still scroll up and down */
+.sc-window .mg-rain { pointer-events: none; }
+
+.mg-hint { position: absolute; z-index: 3; left: 50%; bottom: 14px; translate: -50% 0; padding: 3px 14px; border-radius: 99px; background: rgba(42, 15, 39, .82); color: #F4E6C8; font-family: var(--f-accent); font-style: italic; font-size: .95rem; white-space: nowrap; pointer-events: none; transition: opacity .6s; animation: mg-hint 2.6s ease-in-out infinite; }
+.mg-hint.gone { opacity: 0; }
+@keyframes mg-hint { 50% { translate: -50% -4px; } }

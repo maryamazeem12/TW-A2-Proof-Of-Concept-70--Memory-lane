@@ -1,0 +1,16 @@
+/* About page: background music button (see js/about-music.js) */
+.am-music { position: fixed; left: 18px; bottom: 18px; z-index: 60; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 10px 18px; border: 1.5px solid #E3B86B; border-radius: 999px; background: #7D2128; color: #FBF4E6; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; box-shadow: 0 8px 22px rgba(43, 22, 14, .28); }
+.am-music:focus-visible { outline: 3px solid #E3B86B; outline-offset: 3px; }
+.am-music-bars { display: flex; align-items: flex-end; gap: 3px; height: 16px; }
+.am-music-bars i { width: 3px; height: 5px; border-radius: 2px; background: #E3B86B; }
+.am-music.is-playing .am-music-bars i { animation: am-music 1.6s ease-in-out infinite alternate; }
+.am-music-bars i:nth-child(2) { animation-delay: -.9s !important; }
+.am-music-bars i:nth-child(3) { animation-delay: -.4s !important; }
+.am-music-bars i:nth-child(4) { animation-delay: -1.3s !important; }
+@keyframes am-music { from { height: 4px; } to { height: 16px; } }
+/* phones: just a small round button so it doesn't cover the page */
+@media (max-width: 600px) {
+  .am-music { left: 12px; bottom: 12px; width: 46px; height: 46px; padding: 0; justify-content: center; }
+  .am-music-text { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .am-music.is-playing .am-music-bars i { animation: none; height: 11px; } }

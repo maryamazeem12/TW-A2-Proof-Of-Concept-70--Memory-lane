@@ -1,0 +1,83 @@
+/* =========================================================
+   Memory Lane — SETTINGS page: movement in the realistic
+   picture window. Goes with js/settings-real.js.
+   ========================================================= */
+.sc-window [class^="rs-"] { transform-box: fill-box; transform-origin: center; }
+
+/* hearts fall into the jar with their own weight */
+.rs-drop { animation: rs-drop 5.2s infinite both; }
+@keyframes rs-drop { 0% { translate: 0 24px; rotate: -30deg; opacity: 0; animation-timing-function: cubic-bezier(.45, 0, 1, .6); } 8% { opacity: 1; } 34% { translate: 0 168px; rotate: 10deg; animation-timing-function: ease-out; } 41% { translate: 0 156px; rotate: 4deg; animation-timing-function: ease-in; } 48%, 86% { translate: 0 168px; rotate: 0deg; opacity: 1; } 100% { translate: 0 168px; opacity: 0; } }
+
+/* dust turning in the lamplight, and stars */
+.rs-mote { animation: rs-mote 7s ease-in-out infinite; }
+@keyframes rs-mote { 0%, 100% { translate: 0 0; opacity: .1; } 50% { translate: 5px -12px; opacity: .8; } }
+
+/* sky */
+.rs-rise { animation: rs-rise 2.6s cubic-bezier(.2, .8, .3, 1) both; }
+@keyframes rs-rise { from { translate: 0 46px; } }
+.rs-cloud { animation: rs-cloud 26s ease-in-out infinite alternate; }
+@keyframes rs-cloud { from { translate: -16px 0; } to { translate: 20px 0; } }
+.rs-glint { animation: rs-glint 2.8s ease-in-out infinite; }
+@keyframes rs-glint { 0%, 100% { scale: .45 1; opacity: .15; } 50% { scale: 1 1; opacity: .8; } }
+.rs-bird { animation: rs-bird 16s linear infinite; }
+@keyframes rs-bird { from { translate: -70px 8px; } to { translate: 180px -26px; } }
+
+/* the magnifying glass drifts over the page */
+.rs-look { animation: rs-look 8s ease-in-out infinite alternate; }
+@keyframes rs-look { from { translate: -14px 6px; rotate: -3deg; } to { translate: 14px -8px; rotate: 3deg; } }
+
+/* the record turns and the music rises */
+.rs-groove { stroke-dasharray: .25 .75; opacity: .45; animation: rs-groove 1.8s linear infinite; }
+@keyframes rs-groove { to { stroke-dashoffset: -1; } }
+.rs-note { opacity: 0; animation: rs-note 3.8s ease-out infinite; }
+@keyframes rs-note { 15% { opacity: 1; } 100% { translate: 16px -62px; rotate: 16deg; opacity: 0; } }
+
+/* one photograph melts into the next */
+.rs-fade { animation: rs-fade 9s ease-in-out infinite; }
+@keyframes rs-fade { 0%, 26% { opacity: 1; } 38%, 88% { opacity: 0; } 100% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) { .sc-window [class^="rs-"] { animation: none !important; } .rs-note, .rs-mote { opacity: .8; } }
+html.no-motion .rs-note, html.no-motion .rs-mote { opacity: .8; }
+
+/* ---------- extra movement ---------- */
+.settings-page .sc-window { transition: transform .35s ease-out; }
+.sc-window::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: linear-gradient(112deg, transparent 40%, rgba(255, 245, 225, .2) 49%, rgba(255, 245, 225, .05) 54%, transparent 62%) 0 0 / 340% 100%; animation: rs-pane 6s ease-in-out infinite; }
+@keyframes rs-pane { 0%, 40% { background-position: 100% 0; } 75%, 100% { background-position: 0 0; } }
+
+/* velvet curtains */
+.sc-curtain { position: absolute; z-index: 2; top: 0; bottom: 0; width: 52%; pointer-events: none; background: linear-gradient(rgba(0, 0, 0, .1), rgba(0, 0, 0, .4)), repeating-linear-gradient(90deg, #4A0714 0, #9B2033 11px, #6C0E20 19px, #4A0714 26px); box-shadow: 0 0 18px rgba(0, 0, 0, .55); animation: rs-open-left 1.5s .15s cubic-bezier(.65, 0, .25, 1) both; }
+.sc-curtain.left { left: 0; border-right: 2px solid #E3B86B; transform-origin: left; }
+.sc-curtain.right { right: 0; border-left: 2px solid #E3B86B; transform-origin: right; animation-name: rs-open-right; }
+@keyframes rs-open-left { to { transform: translateX(-102%) scaleX(.5); visibility: hidden; } }
+@keyframes rs-open-right { to { transform: translateX(102%) scaleX(.5); visibility: hidden; } }
+.sc-pelmet { position: absolute; z-index: 2; left: 0; right: 0; top: 0; height: 22%; pointer-events: none; background: radial-gradient(50% 100% at 50% 0, #9B2033 96%, transparent) 0 0 / 25% 100% repeat-x; animation: rs-pelmet 1.9s ease-in both; }
+@keyframes rs-pelmet { 0%, 60% { translate: 0 0; } 100% { translate: 0 -105%; visibility: hidden; } }
+
+.rs-spark { animation: rs-spark 3.4s ease-in-out infinite; }
+@keyframes rs-spark { 0%, 55%, 100% { scale: 0; rotate: 0deg; } 75% { scale: 1.25; rotate: 70deg; } }
+.sc-window .rs-rays { transform-box: view-box; transform-origin: 120px 160px; animation: rs-spin 40s linear infinite; }
+@keyframes rs-spin { to { rotate: 360deg; } }
+.rs-boat { animation: rs-boat 22s linear infinite; }
+@keyframes rs-boat { 0% { translate: -20px 0; rotate: -3deg; } 25% { rotate: 3deg; } 50% { rotate: -3deg; } 75% { rotate: 3deg; } 100% { translate: 260px 0; rotate: -3deg; } }
+.rs-shoot { opacity: 0; animation: rs-shoot 4.5s ease-in infinite; }
+@keyframes rs-shoot { 0% { translate: 196px 36px; opacity: 0; } 5% { opacity: 1; } 24% { translate: 46px 124px; opacity: 0; } 100% { translate: 46px 124px; opacity: 0; } }
+.rs-rise-heart { opacity: 0; animation: rs-rise-heart 6.5s ease-in-out infinite; }
+@keyframes rs-rise-heart { 0% { translate: 0 0; opacity: 0; scale: .5; } 20% { opacity: 1; } 50% { translate: 12px -24px; } 100% { translate: -8px -54px; opacity: 0; scale: 1.2; } }
+.rs-turnpage { transform-origin: left center !important; animation: rs-turnpage 6s cubic-bezier(.6, 0, .3, 1) infinite; }
+@keyframes rs-turnpage { 0%, 55% { scale: 1 1; opacity: 0; } 58% { opacity: 1; } 72% { scale: .06 1.04; opacity: 1; } 86% { scale: -.85 1; opacity: .7; } 92%, 100% { scale: -1 1; opacity: 0; } }
+.rs-wave { opacity: 0; animation: rs-wave 1.8s ease-out infinite; }
+@keyframes rs-wave { 0% { translate: -8px 4px; scale: .5; opacity: 1; } 100% { translate: 12px -6px; scale: 1.3; opacity: 0; } }
+.sc-window .rs-bars rect { transform-box: fill-box; transform-origin: bottom; animation: rs-bar 1s ease-in-out infinite alternate; }
+@keyframes rs-bar { from { scale: 1 .25; } to { scale: 1 1.2; } }
+.rs-chain { transform-origin: top center !important; animation: rs-chain 2.8s ease-in-out infinite alternate; }
+@keyframes rs-chain { from { rotate: -13deg; } to { rotate: 13deg; } }
+.rs-moth { animation: rs-moth 7s ease-in-out infinite; }
+@keyframes rs-moth { 0%, 100% { translate: 40px 80px; } 18% { translate: 96px 150px; } 34% { translate: 160px 122px; } 52% { translate: 172px 62px; } 70% { translate: 104px 52px; } 86% { translate: 62px 142px; } }
+.rs-wing { animation: rs-wing .24s ease-in-out infinite alternate; }
+@keyframes rs-wing { to { scale: .25 1; } }
+.rs-petal { animation: rs-petal 7.5s linear infinite; }
+@keyframes rs-petal { 0% { translate: 0 -40px; rotate: 0deg; opacity: 0; } 10% { opacity: .95; } 50% { translate: 18px 100px; rotate: 210deg; } 90% { opacity: .9; } 100% { translate: -12px 232px; rotate: 420deg; opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) { .sc-window::after, .rs-bars rect { animation: none !important; } .sc-curtain, .sc-pelmet, .rs-turnpage, .rs-shoot, .rs-wave, .rs-rise-heart, .rs-spark, .rs-petal, .rs-moth { display: none; } }
+html.no-motion .sc-window::after, html.no-motion .rs-bars rect { animation: none !important; }
+html.no-motion .sc-curtain, html.no-motion .sc-pelmet, html.no-motion .rs-turnpage, html.no-motion .rs-shoot, html.no-motion .rs-wave, html.no-motion .rs-rise-heart, html.no-motion .rs-spark, html.no-motion .rs-petal, html.no-motion .rs-moth { display: none; }

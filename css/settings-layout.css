@@ -1,0 +1,65 @@
+/* =========================================================
+   Memory Lane — SETTINGS page: golden art deco fans, with two
+   big pieces on top, the dial (and its phone cord) and the
+   picture window. To switch off, remove its line from
+   settings.html.
+   ========================================================= */
+
+/* ---- less on screen ---- */
+.settings-page .se-drift, .settings-page .sparkle, .settings-page .stripes, .settings-page .side-notes { display: none; }
+
+/* ---- the wallpaper: rows of gold fans, drifting very slowly ---- */
+.settings-page { background: #0F3D3E url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cdefs%3E%3Cg id='f' stroke='%23C99A3E' fill='none'%3E%3Ccircle r='40' fill='%230F3D3E' stroke-width='1.3' stroke-opacity='.75'/%3E%3Ccircle r='28' stroke-opacity='.42'/%3E%3Ccircle r='16' stroke-opacity='.42'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23f'/%3E%3Cuse href='%23f' x='80'/%3E%3Cuse href='%23f' x='40' y='40'/%3E%3Cuse href='%23f' y='80'/%3E%3Cuse href='%23f' x='80' y='80'/%3E%3C/svg%3E") repeat; background-size: 80px 80px; animation: sl-drift 24s linear infinite; }
+@keyframes sl-drift { to { background-position: 80px 80px; } }
+
+/* words sit on their own dark plates, so the pattern never fights them */
+.settings-page .center { width: fit-content; max-width: 100%; box-sizing: border-box; margin-inline: auto; padding: 16px 54px 18px; border: 1.5px solid #E3B86B; border-radius: 90px; background: #2A0C12; box-shadow: 0 0 0 5px #2A0C12, 0 0 0 6px rgba(227, 184, 107, .55), 0 14px 30px rgba(0, 0, 0, .35); }
+.settings-page .center h1 { margin-bottom: 10px; }
+.settings-page .back-link, .settings-page .sc-caption, .settings-page .settings-actions .link-underline { background: #0B2A2B; border: 1px solid rgba(227, 184, 107, .55); border-radius: 99px; padding: 6px 16px; }
+.settings-page .back-link { display: inline-block; margin-bottom: 14px; }
+
+/* ---- two large pieces, side by side ---- */
+.settings-page > .container { zoom: .88; }
+.settings-page .who-chip { margin-top: 2px; }
+.settings-page .dial-layout { grid-template-columns: auto auto; justify-content: center; align-items: center; column-gap: 110px; margin-top: 60px; }
+.settings-page .dial-layout > div.sc-stage { position: relative; z-index: 2; width: 340px; }
+.settings-page .sc-window { background: #0B2A2B; box-shadow: 0 0 0 9px #13494A, 0 0 0 10px rgba(227, 184, 107, .7), 0 22px 40px rgba(0, 0, 0, .35); }
+.settings-page .sc-caption { font-size: 1.2rem; margin-top: 28px; }
+.settings-page .settings-actions { margin-top: 74px; padding-bottom: 20px; }
+
+/* a short how-to under the dial */
+.settings-page .dial-wrap::after { content: "Tap a circle to choose a setting"; position: absolute; z-index: 2; left: 50%; translate: -50% 0; top: calc(100% + 30px); white-space: nowrap; padding: 4px 16px; border-radius: 99px; background: #0B2A2B; font-family: var(--f-accent); font-style: italic; font-size: 1.05rem; color: #F4E6C8; }
+
+/* the ON / OFF labels sit on their own buttons, clear of the gold rim */
+.settings-page .hole .tag { top: -9px; z-index: 2; white-space: nowrap; }
+.settings-page .hole.low .tag { top: auto; bottom: -9px; }
+
+/* ---- the picture opens out in a circle each time, and floats ---- */
+.settings-page .sc-window svg { animation: sl-open 1s cubic-bezier(.6, 0, .2, 1); }
+@keyframes sl-open { from { clip-path: circle(0% at 50% 50%); } to { clip-path: circle(90% at 50% 50%); } }
+.settings-page .sc-window { animation: sl-float 7s ease-in-out infinite; }
+@keyframes sl-float { 50% { translate: 0 -10px; } }
+
+@media (max-width: 1000px) {
+  .settings-page .dial-layout { grid-template-columns: minmax(0, 1fr); justify-items: center; row-gap: 80px; }
+  .settings-page .dial-layout > div.sc-stage { order: 1; width: min(280px, 100%); }
+}
+@media (max-width: 900px) {
+  .settings-page .dial-centre .eyebrow { display: none; }
+  .settings-page .dial-centre h2 { font-size: .95rem; line-height: 1.15; max-width: 120px; }
+  .settings-page .dial-centre .api { font-size: .72rem; line-height: 1.15; max-width: 126px; }
+  .settings-page .dial-centre .support { max-width: 104px; font-size: .5rem; line-height: 1.3; }
+}
+@media (max-width: 640px) {
+  .settings-page > .container { zoom: .96; }
+  .settings-page .center { padding: 16px 20px 18px; border-radius: 44px; }
+  .settings-page .dial-layout { margin-top: 46px; row-gap: 76px; }
+  .settings-page .dial-layout > div.sc-stage { width: min(240px, 100%); }
+  .settings-page .settings-actions { margin-top: 44px; }
+  .settings-page .dial-wrap::after { font-size: .95rem; }
+}
+
+html.no-motion .settings-page, html.no-motion .settings-page .sc-window, html.no-motion .settings-page .sc-window svg { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .settings-page, .settings-page .sc-window, .settings-page .sc-window svg { animation: none; }
+}

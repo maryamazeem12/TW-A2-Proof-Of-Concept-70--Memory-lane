@@ -1,0 +1,48 @@
+/* =========================================================
+   Memory Lane — SETTINGS page: more life in the dial.
+   Gold light circling the rim, rings spreading from the
+   middle, an orbit round the chosen setting whose icon draws
+   itself, and the buttons rising in a gentle wave.
+   Goes with js/settings-dial.js. To switch off, remove both
+   lines from settings.html.
+   ========================================================= */
+
+/* two threads of light circling the rim, one each way */
+.sd-sweep { position: absolute; inset: 0; z-index: 2; border-radius: 50%; pointer-events: none;
+  background: conic-gradient(transparent 0 58%, rgba(248, 227, 170, .35) 80%, #FFF1C9 99.5%, transparent 100%);
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
+  mask: radial-gradient(closest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
+  animation: sd-turn 4.5s linear infinite; }
+.sd-sweep + .sd-sweep { inset: 15px; opacity: .65; animation-duration: 7s; animation-direction: reverse; }
+@keyframes sd-turn { to { rotate: 360deg; } }
+
+/* fine rings spreading out from the middle card */
+.sd-halo { position: absolute; left: 50%; top: 50%; width: 0; height: 0; z-index: 0; pointer-events: none; }
+.sd-halo i { position: absolute; left: 0; top: 0; width: var(--sd-size); height: var(--sd-size); translate: -50% -50%; border-radius: 50%; border: 1.5px solid #F3D690; opacity: 0; animation: sd-spread 3.6s ease-out infinite; }
+.sd-halo i + i { animation-delay: -1.8s; }
+@keyframes sd-spread { 0% { scale: 1; opacity: .75; } 100% { scale: 1.45; opacity: 0; } }
+
+/* the buttons rise one after another, round the dial */
+.settings-page .hole { animation: pop-in .6s var(--ease) both, sd-bob 3.6s ease-in-out infinite; }
+.settings-page .hole:nth-of-type(2) { animation-delay: 0s, -3s; }
+.settings-page .hole:nth-of-type(3) { animation-delay: 0s, -2.4s; }
+.settings-page .hole:nth-of-type(4) { animation-delay: 0s, -1.8s; }
+.settings-page .hole:nth-of-type(5) { animation-delay: 0s, -1.2s; }
+.settings-page .hole:nth-of-type(6) { animation-delay: 0s, -.6s; }
+@keyframes sd-bob { 0%, 55%, 100% { translate: 0 0; } 27% { translate: 0 -6px; } }
+
+/* a dotted orbit turns round the chosen setting */
+.settings-page .hole[aria-pressed="true"]::after { content: ""; position: absolute; inset: -11px; border-radius: 50%; border: 2px dashed #FFF1C9; pointer-events: none; animation: sd-turn 9s linear infinite; }
+
+/* its icon draws itself, and again when a button is pointed at */
+.settings-page .hole[aria-pressed="true"] svg *, .settings-page .hole:hover svg * { stroke-dasharray: 1 1; animation: sd-draw 1.1s ease-in-out both; }
+@keyframes sd-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.settings-page .hole:hover svg { animation: sd-wiggle .7s ease-in-out; }
+@keyframes sd-wiggle { 30% { rotate: -12deg; scale: 1.18; } 65% { rotate: 9deg; scale: 1.1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .sd-sweep, .sd-halo { display: none; }
+  .settings-page .hole, .settings-page .hole[aria-pressed="true"]::after, .settings-page .hole svg, .settings-page .hole svg * { animation: none; }
+}
+html.no-motion .sd-sweep, html.no-motion .sd-halo { display: none; }
+html.no-motion .settings-page .hole, html.no-motion .settings-page .hole::after, html.no-motion .settings-page .hole svg, html.no-motion .settings-page .hole svg * { animation: none; }

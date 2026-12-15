@@ -52,6 +52,9 @@ html.high-contrast { --cream: #fff; --paper: #fff; --muted: #160b05; --ink: #000
 /* ---------- 2. Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--f-body); font-size: 1rem; line-height: 1.6; overflow-x: hidden; }
+/* phones: nothing may push the page wider than the screen (the tilted film strip used to) */
+html, body { overflow-x: clip; }
+.site-footer { overflow-x: clip; }
 img { max-width: 100%; display: block; }
 a { color: inherit; }
 button, input, select, textarea { font: inherit; color: inherit; }

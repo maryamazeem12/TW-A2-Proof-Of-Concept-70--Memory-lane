@@ -1,0 +1,24 @@
+/* =========================================================
+   Memory Lane — ABOUT page: the night sky behind the family
+   section. Goes with js/about-stars.js.
+   ========================================================= */
+.section.who.ac-who.st-who { background: linear-gradient(180deg, #050B1F 0%, #0E1B3D 48%, #1B1440 100%); }
+.st-sky { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+.ac-who.st-who .leaf { display: none; }
+.ac-who.st-who .who-grid .num { background: #101C40; box-shadow: 0 0 0 5px rgba(16, 28, 64, .85), 0 0 22px rgba(240, 201, 122, .5); }
+.ac-who.st-who .who-grid .note { color: #D6DCF2; }
+.ac-who.st-who .who-grid .pic { box-shadow: 0 0 44px rgba(240, 201, 122, .22), 0 30px 50px rgba(0, 0, 0, .5); }
+.ac-who.st-who h2 { text-shadow: 0 0 28px rgba(240, 201, 122, .3); }
+
+/* zoomed out slightly: portraits, words and spacing a touch smaller */
+.section.who.ac-who.st-who { padding-top: 70px; padding-bottom: 76px; }
+.ac-who.st-who h2 { font-size: clamp(2.1rem, 4.2vw, 3.3rem); }
+.ac-who.st-who .who-grid { max-width: 850px; margin-top: 46px; gap: clamp(28px, 3.8vw, 50px); }
+.ac-who.st-who .who-grid figure { margin-top: 48px; }
+.ac-who.st-who .who-grid figure:nth-child(2) { margin-top: 0; }
+.ac-who.st-who .who-grid h3 { font-size: clamp(1.35rem, 2vw, 1.7rem); }
+@media (max-width: 800px) {
+  .section.who.ac-who.st-who { padding-top: 58px; padding-bottom: 62px; }
+  .ac-who.st-who .who-grid { max-width: 295px; margin-top: 34px; gap: 42px; }
+  .ac-who.st-who .who-grid figure { margin-top: 0; }
+}

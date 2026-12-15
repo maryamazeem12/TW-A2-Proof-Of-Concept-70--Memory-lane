@@ -1,0 +1,12 @@
+/* =========================================================
+   Memory Lane — RADIO page, slight zoom-out.
+   The content of every section is drawn a little smaller;
+   the backgrounds still fill the full width.
+   To switch off, remove this file's line from radio.html.
+   ========================================================= */
+@media (min-width: 701px) {
+  main > section > .container { zoom: .9; }
+}
+@media (max-width: 700px) {
+  main > section > .container { zoom: .95; }
+}

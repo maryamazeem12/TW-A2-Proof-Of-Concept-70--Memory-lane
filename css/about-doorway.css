@@ -1,0 +1,64 @@
+/* =========================================================
+   Memory Lane — ABOUT page: the evening lane behind the quote.
+   Goes with js/about-doorway.js.
+   ========================================================= */
+.section.quote.dw-night { position: relative; overflow: hidden; isolation: isolate; padding-bottom: 0; color: #F6ECD6; background: linear-gradient(180deg, #0E1530, #1E2250 42%, #3B2B5E 68%, #6A3B57 88%, #2A1C38); }
+.dw-night > .container { position: relative; z-index: 2; }
+.dw-night blockquote { color: #FBF3E0; text-shadow: 0 2px 12px rgba(5, 8, 24, .7); }
+.dw-night blockquote em { color: #F0C97A; }
+.dw-night .quote-mark { color: #E3B86B; }
+.dw-night .script { color: #E9D5B8; }
+.dw-night .swoosh path { stroke: #E3B86B; }
+.dw-night .staff { stroke: #9FA8DA; opacity: .28; }
+.dw-night .note-float { color: #F0C97A; }
+
+/* the sky */
+.dw-sky { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.dw-star { position: absolute; width: var(--s); height: var(--s); border-radius: 50%; background: #FFF6DC; animation: dw-twinkle 4.5s ease-in-out infinite; }
+@keyframes dw-twinkle { 50% { opacity: .15; scale: .6; } }
+.dw-shoot { position: absolute; left: 78%; top: 8%; width: 120px; height: 1.5px; rotate: -24deg; background: linear-gradient(90deg, #FFF6DC, transparent); opacity: 0; animation: dw-shoot 9s ease-in infinite; }
+@keyframes dw-shoot { 0%, 82% { opacity: 0; translate: 0 0; } 85% { opacity: .9; } 95%, 100% { opacity: 0; translate: -260px 116px; } }
+.dw-leaf { position: absolute; top: -16px; width: 11px; height: 7px; border-radius: 0 80% 0 80%; background: var(--c); opacity: 0; animation: dw-leaf var(--t) linear infinite; }
+@keyframes dw-leaf { 8% { opacity: .85; } 50% { translate: var(--x) 300px; rotate: 260deg; } 92% { opacity: .7; } 100% { translate: 0 620px; rotate: 560deg; opacity: 0; } }
+
+/* the street */
+.dw-street { position: relative; z-index: 1; height: clamp(220px, 34vh, 280px); margin-top: 8px; cursor: pointer; }
+.dw-street svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* seen from a little further back: smaller lettering, so the whole scene fits in one view */
+.section.quote.dw-night { padding-top: 40px; }
+.dw-night blockquote { font-size: clamp(1.45rem, 2.5vw, 2.1rem); }
+.dw-night .quote-mark { font-size: 3.6rem; line-height: .9; }
+.dw-night p.script { margin: 4px 0 0; font-size: 1.2rem !important; }
+
+/* the words wait inside the house until the door opens */
+.dw-word { display: inline-block; will-change: transform; }
+.dw-hide .dw-word, .dw-hide .quote-mark, .dw-hide .swoosh, .dw-hide p.script { opacity: 0; }
+
+.dw-door { transform-origin: 438px 252px; transition: transform 1.9s cubic-bezier(.45, .05, .25, 1) .3s, filter 1.9s .3s; }
+.dw-open .dw-door { transform: matrix(.16, -.1, 0, 1, 0, 0); filter: brightness(.7); }
+.dw-inside { filter: brightness(.55); transition: filter 1.6s .4s; }
+.dw-open .dw-inside { filter: brightness(1); }
+.dw-spill { opacity: 0; transition: opacity 1.8s .7s; }
+.dw-open .dw-spill { opacity: 1; animation: dw-spill 4s ease-in-out 2.6s infinite alternate; }
+@keyframes dw-spill { to { opacity: .72; } }
+
+.dw-halo { transform-box: fill-box; transform-origin: center; animation: dw-halo 3.4s ease-in-out infinite alternate; }
+@keyframes dw-halo { to { scale: 1.14; opacity: .75; } }
+.dw-window { animation: dw-window 7s steps(1) infinite; }
+@keyframes dw-window { 0% { opacity: .9; } 55% { opacity: .25; } 75% { opacity: .9; } }
+.dw-vine { animation: dw-vine 5.5s ease-in-out infinite alternate; }
+@keyframes dw-vine { from { rotate: -.6deg; } to { rotate: .8deg; } }
+.dw-note { fill: #FFE3A0; opacity: 0; }
+.dw-open .dw-note { animation: dw-note 5.8s ease-out infinite both; }
+@keyframes dw-note { 0% { opacity: 0; translate: 0 0; } 14% { opacity: 1; } 55% { translate: calc(var(--x) * .45) calc(var(--y) * .7); rotate: -10deg; } 100% { opacity: 0; translate: var(--x) var(--y); rotate: 14deg; } }
+.dw-fly { animation: dw-fly 7s ease-in-out infinite; }
+@keyframes dw-fly { 0%, 100% { opacity: .1; translate: 0 0; } 35% { opacity: 1; translate: 14px -16px; } 70% { opacity: .35; translate: -10px -26px; } }
+
+@media (max-width: 640px) { .dw-street { height: 210px; } .dw-street svg { scale: 1.45; transform-origin: 50% 100%; } }
+@media (prefers-reduced-motion: reduce) {
+  .dw-night * { animation: none !important; transition: none !important; }
+  .dw-shoot, .dw-leaf, .dw-note { display: none; }
+}
+html.no-motion .dw-night * { animation: none !important; transition: none !important; }
+html.no-motion .dw-shoot, html.no-motion .dw-leaf, html.no-motion .dw-note { display: none; }

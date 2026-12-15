@@ -1,0 +1,5 @@
+/* =========================================================
+   Memory Lane — SETTINGS page: room for the line portrait on
+   narrow screens. Goes with js/settings-sketch.js.
+   ========================================================= */
+.settings-page.has-sketch.sg-below { padding-bottom: 370px; }

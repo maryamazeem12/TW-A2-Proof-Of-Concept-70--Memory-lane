@@ -1,0 +1,262 @@
+/* =========================================================
+   The "scrapbook" navigation: each page is a card taped onto
+   the bar, which wiggles and straightens when you point at it.
+   Remove this file and js/nav-dial.js to get the old nav back.
+   ========================================================= */
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap");
+
+/* ---------- The wooden bar (floats into a capsule once you scroll) ---------- */
+.site-header { background: transparent; border-bottom: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.site-header::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    repeating-linear-gradient(94deg, rgba(255, 210, 160, .045) 0 2px, transparent 2px 11px),
+    linear-gradient(180deg, #5d1f1d, #3a100f);
+  border-bottom: 2px solid #C9A053;
+  box-shadow: 0 8px 24px rgba(30, 6, 4, .28);
+  transition: inset .55s cubic-bezier(.34, 1.4, .5, 1), border-radius .55s, box-shadow .55s;
+}
+.site-header.is-floating::before {
+  inset: 5px max(8px, calc(50% - 640px)); border: 2px solid #C9A053; border-radius: 99px;
+  box-shadow: 0 14px 34px rgba(30, 6, 4, .45), 0 0 22px rgba(255, 178, 84, .28);
+}
+.site-header .container { min-height: 76px; }
+
+/* ---------- Logo: a record spins behind the little radio ---------- */
+.site-header .brand-mark { position: relative; isolation: isolate; width: 40px; height: 40px; background: #7a2523; border-color: #E8C77E; }
+.site-header .brand-mark::before {
+  content: ""; position: absolute; inset: -5px; z-index: -1; border-radius: 50%;
+  background:
+    conic-gradient(from 0deg, transparent 0 40deg, rgba(255, 236, 196, .55) 60deg, transparent 85deg 220deg, rgba(255, 236, 196, .4) 240deg, transparent 265deg),
+    repeating-radial-gradient(circle, #1b0c0a 0 1.5px, #34201b 1.5px 3px);
+  animation: nd-spin 5s linear infinite;
+}
+.site-header .brand:hover .brand-mark::before { animation-duration: 1.1s; }
+.site-header .brand-name {
+  background: linear-gradient(100deg, #F3D699 35%, #fffaf0 48%, #F3D699 62%) 0 0 / 260% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 8px rgba(255, 176, 80, .45));
+  padding: .1em .12em .16em 0; animation: nd-shine 5s ease-in-out infinite;
+}
+.nd-eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 16px; margin-left: -4px; }
+.nd-eq i { width: 3px; height: 100%; border-radius: 2px; background: linear-gradient(#FFE3AE, #E0873F); transform-origin: bottom; animation: nd-eq .9s ease-in-out infinite alternate; }
+.nd-eq i:nth-child(2) { animation-delay: -.5s; animation-duration: .7s; }
+.nd-eq i:nth-child(3) { animation-delay: -.2s; animation-duration: 1.1s; }
+.nd-eq i:nth-child(4) { animation-delay: -.7s; animation-duration: .8s; }
+
+/* ---------- Buttons on the right ---------- */
+.site-header .gear-btn { color: #F6DDA6; border-color: #C9A053; background: rgba(255, 220, 160, .08); transition: transform .6s cubic-bezier(.34, 1.56, .64, 1), box-shadow .3s; }
+.site-header .gear-btn:hover { transform: rotate(180deg) scale(1.1); box-shadow: 0 0 16px rgba(255, 190, 90, .7); }
+.site-header .gear-btn svg { stroke: currentColor; }
+.site-header .header-actions .btn {
+  position: relative; isolation: isolate; background: linear-gradient(180deg, #FFE3A8, #E8AC52); color: #3d110f; border: 0;
+  animation: nd-pulse 2.2s ease-out infinite;
+}
+.site-header .header-actions .btn::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .85) 50%, transparent 65%) 130% 0 / 260% 100% no-repeat;
+  animation: nd-sweep 3.4s ease-in-out infinite;
+}
+
+/* ---------- The pages: little white cards, each held up by a strip of tape ---------- */
+.site-header .main-nav li:nth-child(1) { --tilt: -4deg; --tape: rgba(232, 135, 135, .88); --i: 0; }
+.site-header .main-nav li:nth-child(2) { --tilt: 3deg;  --tape: rgba(135, 196, 178, .9);  --i: 1; }
+.site-header .main-nav li:nth-child(3) { --tilt: -2deg; --tape: rgba(240, 190, 92, .9);   --i: 2; }
+.site-header .main-nav li:nth-child(4) { --tilt: 4deg;  --tape: rgba(183, 160, 214, .9);  --i: 3; }
+.site-header .main-nav li:nth-child(5) { --tilt: -3deg; --tape: rgba(150, 190, 230, .9);  --i: 4; }
+.site-header .main-nav a,
+.site-header .main-nav a:hover,
+.site-header .main-nav a[aria-current="page"] {
+  position: relative; display: block; border: 0; border-radius: 2px; color: #3d1a14;
+  background: linear-gradient(#fffefa, #fff8ea);
+  font-family: "Caveat", cursive; font-style: normal; font-weight: 600; font-size: 1.12rem; line-height: 1; white-space: nowrap;
+  box-shadow: 0 3px 8px rgba(10, 0, 0, .38);
+}
+.site-header .main-nav a[aria-current="page"] { color: #8f1d1b; }
+.site-header .main-nav a[aria-current="page"] .nd-word::after { content: " \2665"; color: #c8403a; display: inline-block; animation: nd-beat 1.4s ease-in-out infinite; }
+.site-header .main-nav a::after {
+  content: ""; display: block; position: absolute; top: -6px; left: 50%; right: auto; bottom: auto; width: 28px; height: 10px; margin-left: -14px;
+  background: var(--tape); border-radius: 1px; transform: rotate(-6deg); opacity: 1;
+  transition: transform .35s cubic-bezier(.34, 1.8, .5, 1), width .3s, margin .3s;
+}
+.site-header .main-nav a .nd-word { position: relative; display: inline-block; white-space: nowrap; }
+/* a crayon line that scribbles itself under the name */
+.site-header .main-nav a .nd-word::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 5px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 6' preserveAspectRatio='none'%3E%3Cpath d='M1 4Q9 0 16 3T31 3T46 3T59 2' fill='none' stroke='%23d9534a' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  clip-path: inset(0 100% 0 0); transition: clip-path .45s ease .08s;
+}
+.site-header .main-nav a:hover .nd-word::before,
+.site-header .main-nav a:focus-visible .nd-word::before,
+.site-header .main-nav a[aria-current="page"] .nd-word::before { clip-path: inset(0 0 0 0); }
+/* a little sticker that pops out under the card */
+.nd-doodle {
+  position: absolute; left: 50%; bottom: -17px; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--tape); border: 2px solid #fff; color: #3d1a14; font-size: .75rem; font-style: normal;
+  transform: scale(0) rotate(-140deg); transition: transform .45s cubic-bezier(.34, 1.9, .5, 1); pointer-events: none; z-index: 3;
+}
+
+@media (min-width: 901px) {
+  .site-header .container { min-height: 62px; }
+  .site-header .brand-mark { width: 32px; height: 32px; }
+  .site-header .brand-name { font-size: 1.5rem; }
+  .site-header .gear-btn { width: 34px; height: 34px; }
+  .site-header .header-actions .btn { min-height: 34px; padding: 6px 14px; font-size: .76rem; }
+  .home .hero-toon { height: calc(100svh - 62px); }
+  .site-header .main-nav ul { gap: clamp(10px, 1.2vw, 18px); padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
+  /* each card drops in, then swings gently from its tape */
+  .site-header .main-nav li {
+    transform-origin: 50% -4px; perspective: 300px;
+    animation: nd-drop .7s cubic-bezier(.34, 1.6, .5, 1) calc(var(--i) * .11s) backwards, nd-sway 4.6s ease-in-out calc(var(--i) * -.9s) infinite;
+  }
+  .site-header .main-nav li:hover { animation-play-state: running, paused; z-index: 2; }
+  .site-header .main-nav a,
+  .site-header .main-nav a:hover,
+  .site-header .main-nav a[aria-current="page"] {
+    padding: 6px clamp(8px, .9vw, 13px) 8px; transform: rotate(var(--tilt)); transform-origin: 50% 0;
+    transition: transform .5s cubic-bezier(.34, 1.8, .5, 1), box-shadow .3s;
+  }
+  /* point at a card: it swings up towards you and straightens */
+  .site-header .main-nav a:hover,
+  .site-header .main-nav a:focus-visible { transform: translateY(2px) rotate(0deg) rotateX(-12deg) scale(1.14); box-shadow: 0 12px 18px rgba(10, 0, 0, .45), 0 0 16px rgba(255, 205, 130, .5); }
+  .site-header .main-nav a:hover::after { width: 38px; margin-left: -19px; transform: rotate(3deg); }
+  .site-header .main-nav a:hover .nd-doodle,
+  .site-header .main-nav a:focus-visible .nd-doodle { transform: scale(1) rotate(0deg); }
+  .site-header .main-nav a:active { transform: scale(.94); }
+  .site-header .main-nav a:focus-visible { outline: 2px solid #FFD27A; outline-offset: 3px; }
+}
+@media (max-width: 900px) { .nd-doodle { display: none; } }
+/* tight desktop widths: keep it all on one line */
+@media (min-width: 901px) and (max-width: 1120px) {
+  .nd-eq { display: none; }
+  .site-header .main-nav a { font-size: 1.02rem; }
+  .site-header .header-actions .btn { padding-inline: 11px; }
+}
+/* music notes that pop out of the station you point at */
+.nd-note { position: fixed; z-index: 90; pointer-events: none; font-size: 1.15rem; color: #FFC561; text-shadow: 0 0 8px rgba(120, 30, 10, .9); animation: nd-note 1.1s ease-out forwards; }
+
+/* ---------- Phones: the menu drops down as a list of stations ---------- */
+@media (max-width: 900px) {
+  .site-header .container { min-height: 66px; }
+  .site-header .nav-toggle { background: rgba(255, 220, 160, .1); border-color: #C9A053; }
+  .site-header .nav-toggle span { background: #F6DDA6; }
+  .site-header .main-nav { background: linear-gradient(180deg, #4a1716, #320d0c); border-bottom: 2px solid #C9A053; }
+  .site-header .main-nav ul { gap: 12px; padding-top: 6px; }
+  .site-header .main-nav a,
+  .site-header .main-nav a:hover,
+  .site-header .main-nav a[aria-current="page"] { padding: 11px 18px 13px; font-size: 1.6rem; transform: rotate(calc(var(--tilt) / 3)); }
+}
+@media (max-width: 480px) { .nd-eq { display: none; } }
+
+@keyframes nd-spin { to { transform: rotate(360deg); } }
+@keyframes nd-shine { 0%, 55% { background-position: 100% 0; } 90%, 100% { background-position: 0 0; } }
+@keyframes nd-eq { from { transform: scaleY(.2); } to { transform: scaleY(1); } }
+@keyframes nd-drop { from { opacity: 0; translate: 0 -40px; } }
+@keyframes nd-sway { 0%, 100% { rotate: -2.2deg; } 50% { rotate: 2.2deg; } }
+@keyframes nd-beat { 30% { transform: scale(1.35); } 55% { transform: scale(1); } }
+@keyframes nd-pulse { 0% { box-shadow: 0 0 0 0 rgba(255, 190, 90, .75); } 75%, 100% { box-shadow: 0 0 0 11px rgba(255, 190, 90, 0); } }
+@keyframes nd-sweep { 0%, 45% { background-position: 130% 0; } 80%, 100% { background-position: -30% 0; } }
+@keyframes nd-note { from { opacity: 1; transform: translate(0, 0) rotate(-10deg) scale(.6); } to { opacity: 0; transform: translate(var(--dx), 46px) rotate(18deg) scale(1.2); } }
+
+/* calm mode: same look, nothing moving */
+html.no-motion .site-header *, html.no-motion .site-header *::before, html.no-motion .site-header *::after, html.no-motion .site-header::before { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .site-header *, .site-header *::before, .site-header *::after, .site-header::before { animation: none !important; transition: none !important; }
+}
+
+/* =========================================================
+   Calm look: fewer decorations, more breathing room.
+   Delete everything below to get the busier version back.
+   ========================================================= */
+.site-header::before { background: linear-gradient(180deg, #4d1918, #3f1312); border-bottom: 1px solid rgba(232, 199, 126, .35); box-shadow: 0 6px 20px rgba(30, 6, 4, .18); }
+.site-header.is-floating::before { border: 1px solid rgba(232, 199, 126, .4); box-shadow: 0 10px 28px rgba(30, 6, 4, .3); }
+.nd-eq, .nd-doodle, .site-header .brand-mark::before, .site-header .header-actions .btn::after { display: none; }
+.site-header .brand-name { animation: none; background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #F3DCAA; filter: none; }
+.site-header .brand-mark { background: transparent; border: 1px solid rgba(232, 199, 126, .7); }
+.site-header .brand-mark svg { animation: none; }
+
+/* soft cream cards, all with the same quiet tape; rose tape marks this page */
+.site-header .main-nav li:nth-child(1) { --tilt: -1.5deg; }
+.site-header .main-nav li:nth-child(2) { --tilt: 1deg; }
+.site-header .main-nav li:nth-child(3) { --tilt: -1deg; }
+.site-header .main-nav li:nth-child(4) { --tilt: 1.5deg; }
+.site-header .main-nav li:nth-child(5) { --tilt: -1deg; }
+.site-header .main-nav li:nth-child(n) { --tape: rgba(222, 196, 150, .88); }
+.site-header .main-nav li a[aria-current="page"]::after { background: #dc8f8a; }
+.site-header .main-nav a,
+.site-header .main-nav a:hover,
+.site-header .main-nav a[aria-current="page"] { background: #fffaf0; box-shadow: 0 2px 6px rgba(10, 0, 0, .22); }
+.site-header .main-nav a::after,
+.site-header .main-nav a:hover::after { width: 24px; height: 8px; margin-left: -12px; top: -5px; transform: rotate(-4deg); }
+.site-header .main-nav a[aria-current="page"] .nd-word::after { content: none; }
+
+.site-header .gear-btn { border-color: transparent; background: transparent; }
+.site-header .gear-btn:hover { transform: rotate(60deg); box-shadow: none; }
+.site-header .header-actions .btn { animation: none; background: transparent; color: #F3DCAA; border: 1px solid rgba(232, 199, 126, .7); transition: background .3s, color .3s; }
+.site-header .header-actions .btn:hover { background: #F3DCAA; color: #3d110f; }
+
+@media (min-width: 901px) {
+  .site-header .container { min-height: 66px; }
+  .home .hero-toon { height: calc(100svh - 66px); }
+  .site-header .main-nav ul { gap: clamp(12px, 2.2vw, 32px); }
+  .site-header .main-nav li,
+  .site-header .main-nav li:hover { animation: nd-drop .7s cubic-bezier(.34, 1.4, .5, 1) calc(var(--i) * .09s) backwards; }
+  .site-header .main-nav a:hover,
+  .site-header .main-nav a:focus-visible { transform: translateY(-3px) rotate(0deg); box-shadow: 0 8px 14px rgba(10, 0, 0, .3); }
+}
+
+/* =========================================================
+   Finishing touches: washi tape, framed paper cards, soft glow.
+   ========================================================= */
+.site-header::before {
+  background: radial-gradient(ellipse 55% 150% at 50% -20%, rgba(255, 196, 128, .22), transparent 70%), linear-gradient(180deg, #4a1718, #34100f);
+  border-bottom: 0;
+}
+/* a fine gold thread along the bottom that fades away at both ends */
+.site-header::after { content: ""; position: absolute; left: 6%; right: 6%; bottom: 0; height: 1px; pointer-events: none; background: linear-gradient(90deg, transparent, rgba(240, 208, 140, .85), transparent); transition: opacity .3s; }
+.site-header.is-floating::after { opacity: 0; }
+
+/* each card: warm paper with a thin inner frame, like an old photo mount */
+.site-header .main-nav a,
+.site-header .main-nav a:hover,
+.site-header .main-nav a[aria-current="page"] {
+  font-size: 1.2rem; letter-spacing: .01em; color: #4a2118; border-radius: 3px;
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, .95) 50%, transparent 60%) 150% 0 / 250% 100% no-repeat, linear-gradient(170deg, #fffdf8, #f8ecd8);
+  box-shadow: inset 0 0 0 3px #fffaf0, inset 0 0 0 4px rgba(176, 130, 70, .3), 0 1px 2px rgba(10, 0, 0, .25), 0 6px 14px -4px rgba(10, 0, 0, .45);
+}
+.site-header .main-nav a[aria-current="page"] { color: #9a2a28; }
+
+/* washi tape: see-through, fine stripes, torn ends */
+.site-header .main-nav li:nth-child(1) { --tape: rgba(226, 150, 146, .86); }
+.site-header .main-nav li:nth-child(2) { --tape: rgba(166, 190, 160, .84); }
+.site-header .main-nav li:nth-child(3) { --tape: rgba(232, 196, 128, .84); }
+.site-header .main-nav li:nth-child(4) { --tape: rgba(190, 168, 196, .84); }
+.site-header .main-nav li:nth-child(5) { --tape: rgba(160, 184, 200, .84); }
+.site-header .main-nav li a::after,
+.site-header .main-nav li a:hover::after,
+.site-header .main-nav li a[aria-current="page"]::after {
+  width: 34px; height: 11px; margin-left: -17px; top: -6px; border-radius: 0;
+  background: repeating-linear-gradient(115deg, rgba(255, 255, 255, .42) 0 2px, transparent 2px 6px), var(--tape);
+  clip-path: polygon(0 0, 100% 0, 93% 25%, 100% 50%, 93% 75%, 100% 100%, 0 100%, 7% 75%, 0 50%, 7% 25%);
+  transform: rotate(-5deg);
+}
+.site-header .main-nav li:nth-child(even) a::after { transform: rotate(5deg); }
+
+.site-header .brand-name { text-shadow: 0 0 14px rgba(255, 190, 110, .45); }
+.site-header .header-actions .btn { border-radius: 99px; letter-spacing: .03em; }
+.site-header .header-actions .btn:hover { box-shadow: 0 0 18px rgba(255, 205, 130, .55); }
+
+@media (min-width: 901px) {
+  .site-header .container { min-height: 70px; }
+  .home .hero-toon { height: calc(100svh - 70px); }
+  .site-header .main-nav a,
+  .site-header .main-nav a:hover,
+  .site-header .main-nav a[aria-current="page"] { padding: 8px clamp(10px, 1.1vw, 17px) 9px; transition: transform .45s cubic-bezier(.34, 1.6, .5, 1), background-position .8s ease, box-shadow .35s; }
+  /* hover: the card lifts and a gleam of light passes over it */
+  .site-header .main-nav a:hover,
+  .site-header .main-nav a:focus-visible {
+    background-position: -50% 0, 0 0;
+    box-shadow: inset 0 0 0 3px #fffaf0, inset 0 0 0 4px rgba(176, 130, 70, .45), 0 10px 18px -4px rgba(10, 0, 0, .5), 0 0 18px rgba(255, 205, 140, .4);
+  }
+}
+@media (min-width: 901px) and (max-width: 1120px) { .site-header .main-nav a, .site-header .main-nav a:hover, .site-header .main-nav a[aria-current="page"] { font-size: 1.08rem; } }

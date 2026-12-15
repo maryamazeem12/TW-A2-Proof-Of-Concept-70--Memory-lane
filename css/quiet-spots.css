@@ -1,0 +1,52 @@
+/* =========================================================
+   Memory Lane — gentle life for the quieter spots.
+   About: the Gazette.  Family: the listener card.
+   Diary: the filter bar. Animation only.
+   Goes with js/quiet-spots.js. To switch off on a page,
+   remove both lines from its HTML.
+   ========================================================= */
+
+/* a slow band of light that crosses paper, card and stamps now and then */
+.qs-gleam { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; z-index: 4; }
+.qs-gleam::before { content: ""; position: absolute; top: -20%; bottom: -20%; left: 0; width: 32%; transform: skewX(-20deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 251, 238, .38), transparent);
+  translate: -200% 0; animation: qs-gleam var(--qs-every, 12s) ease-in-out var(--qs-wait, 2s) infinite; }
+.qs-gleam.qs-round::before { width: 45%; background: linear-gradient(90deg, transparent, rgba(255, 244, 214, .55), transparent); }
+@keyframes qs-gleam { 0%, 78% { translate: -200% 0; } 100% { translate: 420% 0; } }
+
+/* Diary filter bar: a gold thread of light runs along its edge */
+.qs-thread { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; overflow: hidden; pointer-events: none; }
+.qs-thread::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 22%;
+  background: linear-gradient(90deg, transparent, rgba(201, 154, 62, .9), transparent); translate: -110% 0; animation: qs-thread 9s ease-in-out 1.5s infinite; }
+@keyframes qs-thread { 0% { translate: -110% 0; } 45%, 100% { translate: 560% 0; } }
+
+/* the chosen filter breathes a soft gold glow */
+.qs-on .chips .chip[aria-pressed="true"] { animation: qs-chosen 3.6s ease-in-out infinite; }
+@keyframes qs-chosen { 50% { box-shadow: 0 0 0 3px rgba(227, 184, 107, .28), 0 0 14px 2px rgba(227, 184, 107, .35); } }
+/* the gliding pill sits under the chips' words */
+.qs-on .chip { z-index: 1; }
+.qs-pill { position: absolute; z-index: 0; border-radius: 999px; pointer-events: none; box-shadow: 0 4px 12px rgba(123, 30, 36, .3); }
+/* chips lift a touch when pointed at; the search box warms when used */
+@media (hover: hover) and (pointer: fine) {
+  .qs-on .chip:hover { translate: 0 -2px; }
+}
+.qs-on .search { transition: box-shadow .5s; border-radius: 999px; }
+.qs-on .search:focus-within { box-shadow: 0 0 0 4px rgba(227, 184, 107, .25), 0 0 18px 2px rgba(227, 184, 107, .3); }
+.qs-on .search button svg { transform-origin: 45% 45%; }
+.qs-ring { position: fixed; z-index: 70; pointer-events: none; border: 1.5px solid rgba(201, 154, 62, .8); }
+
+/* Home: the roman numerals glow softly, one after another */
+.qs-num { animation: qs-num 6s ease-in-out infinite; }
+.arch-card:nth-child(3) .qs-num { animation-delay: 2s; }
+.arch-card:nth-child(4) .qs-num { animation-delay: 4s; }
+@keyframes qs-num { 0%, 60%, 100% { text-shadow: none; } 30% { text-shadow: 0 0 12px rgba(227, 184, 107, .85); } }
+
+/* rest while off screen */
+.qs-idle *, .qs-idle *::before, .qs-idle *::after { animation-play-state: paused !important; }
+
+html.no-motion .qs-gleam, html.no-motion .qs-thread { display: none; }
+html.no-motion .qs-on .chips .chip[aria-pressed="true"] { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .qs-gleam, .qs-thread { display: none; }
+  .qs-on .chips .chip[aria-pressed="true"] { animation: none; }
+}

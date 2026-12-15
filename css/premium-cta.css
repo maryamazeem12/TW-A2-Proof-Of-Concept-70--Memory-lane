@@ -1,0 +1,69 @@
+/* =========================================================
+   Memory Lane — HOMEPAGE "Ready to turn the dial?" band + footer (styles)
+   Pairs with js/premium-cta.js. Everything here only applies when the
+   script has started (html.pm-on / html.pm-cta-*), so reduced motion or
+   "Gentle fades off" shows the plain page.
+   ========================================================= */
+
+/* ---------- Vinyl: GSAP turns it (so it can speed up and be scratched) ---------- */
+html.pm-cta-spin .cta-vinyl { animation: none; }
+html.pm-cta-spin .cta-band .container { z-index: 2; }
+
+/* A fixed light reflection that sits over the grooves while the record turns beneath it */
+html.pm-cta-spin .cta-band::before {
+  content: ""; position: absolute; right: -120px; top: 50%; width: 520px; height: 520px; translate: 0 -50%;
+  border-radius: 50%; pointer-events: none; z-index: 1; mix-blend-mode: screen;
+  background: conic-gradient(from 205deg, transparent 0 8%, rgba(255, 236, 190, .17) 13%, transparent 19%, transparent 52%, rgba(255, 236, 190, .09) 58%, transparent 64%);
+  animation: pm-shine 9s ease-in-out infinite alternate;
+}
+@keyframes pm-shine { from { rotate: -9deg; } to { rotate: 9deg; } }
+@media (max-width: 900px) {
+  html.pm-cta-spin .cta-band::before { top: auto; bottom: -170px; right: -110px; width: 330px; height: 330px; translate: none; }
+}
+html.pm-cta-drag .cta-band { user-select: none; -webkit-user-select: none; }
+
+/* The tonearm that drops onto the record */
+.pm-tonearm { position: absolute; z-index: 3; pointer-events: none; overflow: visible; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .45)); will-change: transform; }
+
+/* ---------- Gold stars ---------- */
+html.pm-cta-spark .cta-band > .sparkle { animation: none; }
+.pm-star { position: absolute; z-index: 1; opacity: 0; pointer-events: none; }
+
+/* ---------- Scalloped red edge: a soft, slow wave ---------- */
+html.pm-on .cta-band.scallop-bottom::after { animation: pm-wave-x 9s linear infinite, pm-wave-y 5s ease-in-out infinite alternate; }
+@keyframes pm-wave-x { to { background-position-x: 40px; } }
+@keyframes pm-wave-y { from { translate: 0 0; } to { translate: 0 4px; } }
+
+/* ---------- Buttons in this band ---------- */
+/* Warm glow, like a radio dial lighting up */
+html.pm-on .cta-band .btn { transition: transform .6s var(--ease), box-shadow .7s var(--ease), filter .7s var(--ease), background-color .35s, color .35s, border-color .35s; }
+html.pm-on .cta-band .btn:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 0 0 4px rgba(227, 184, 107, .28), 0 0 26px 6px rgba(240, 170, 80, .5), 0 0 64px 14px rgba(240, 150, 60, .2);
+}
+/* "Turn on the radio": a tiny equalizer inside the button's left padding (no layout change) */
+html.pm-on .cta-band .btn-primary::before {
+  content: ""; position: absolute; left: 7px; top: 50%; width: 13px; height: 14px; translate: 0 -50%; opacity: 0; transition: opacity .4s;
+  background:
+    linear-gradient(#E3B86B, #E3B86B) 0 100% / 3px 40% no-repeat,
+    linear-gradient(#E3B86B, #E3B86B) 5px 100% / 3px 80% no-repeat,
+    linear-gradient(#E3B86B, #E3B86B) 10px 100% / 3px 55% no-repeat;
+}
+html.pm-on .cta-band .btn-primary:hover::before { opacity: 1; animation: pm-eq 1.1s ease-in-out infinite; }
+@keyframes pm-eq {
+  0%, 100% { background-size: 3px 35%, 3px 90%, 3px 55%; }
+  33% { background-size: 3px 85%, 3px 40%, 3px 100%; }
+  66% { background-size: 3px 50%, 3px 100%, 3px 30%; }
+}
+
+/* ---------- The gold cursor ring drifts gently when held still ---------- */
+html.pm-on .pm-cursor.is-visible { animation: pm-float 3.4s ease-in-out infinite; }
+@keyframes pm-float { 50% { translate: 0 -5px; } }
+
+/* ---------- Footer handwriting ---------- */
+.pm-write { position: absolute; pointer-events: none; overflow: visible; }
+
+/* ---------- Reduced motion / Gentle fades off ---------- */
+html.no-motion .pm-tonearm, html.pm-off .pm-tonearm, html.no-motion .pm-star, html.pm-off .pm-star, html.no-motion .pm-write, html.pm-off .pm-write { display: none; }
+@media (prefers-reduced-motion: reduce) { .pm-tonearm, .pm-star, .pm-write { display: none; } }
+@media (max-width: 800px) { .pm-tonearm { display: none; } }

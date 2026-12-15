@@ -1,0 +1,47 @@
+/* =========================================================
+   Memory Lane — FAMILY page, privacy section: extra touches.
+   Animation only. Goes with js/family-privacy.js (which adds
+   .pv-on). To switch off, remove both lines from family.html.
+   ========================================================= */
+
+/* a soft glint sweeps across the wax seal now and then */
+.pv-on .wax .pv-glint { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; pointer-events: none; }
+.pv-glint::before { content: ""; position: absolute; top: -20%; bottom: -20%; left: 0; width: 45%; transform: skewX(-20deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 236, 190, .55), transparent); translate: -160% 0; animation: pv-glint 7s ease-in-out 2.5s infinite; }
+@keyframes pv-glint { 0%, 70% { translate: -160% 0; } 100% { translate: 320% 0; } }
+
+/* gold light travels outward along the ornament lines from the diamond */
+.pv-on > .container > .cl-rule i { position: relative; overflow: hidden; }
+.pv-on > .container > .cl-rule i::after { content: ""; position: absolute; top: -1px; bottom: -1px; width: 40px; border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #FFE6A8, transparent); box-shadow: 0 0 6px rgba(255, 220, 150, .8); opacity: 0; }
+.pv-on > .container > .cl-rule i:first-child::after { right: 0; animation: pv-out-l 8s ease-in-out 3s infinite; }
+.pv-on > .container > .cl-rule i:last-child::after { left: 0; animation: pv-out-r 8s ease-in-out 3s infinite; }
+@keyframes pv-out-l { 0% { translate: 40px 0; opacity: 0; } 5% { opacity: 1; } 30% { translate: -200px 0; opacity: 0; } 100% { translate: -200px 0; opacity: 0; } }
+@keyframes pv-out-r { 0% { translate: -40px 0; opacity: 0; } 5% { opacity: 1; } 30% { translate: 200px 0; opacity: 0; } 100% { translate: 200px 0; opacity: 0; } }
+
+/* the promise cards: icons float, a sheen crosses each arch */
+.pv-on .mr-promises li { position: relative; }
+.pv-on .mr-promises svg { animation: pv-float 5s ease-in-out infinite; }
+.pv-on .mr-promises li:nth-child(2) svg { animation-delay: -1.7s; }
+.pv-on .mr-promises li:nth-child(3) svg { animation-delay: -3.4s; }
+@keyframes pv-float { 50% { translate: 0 -4px; } }
+.pv-sheen { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; }
+.pv-sheen::before { content: ""; position: absolute; top: -10%; bottom: -10%; left: 0; width: 40%; transform: skewX(-18deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 240, 200, .75), transparent); translate: -180% 0; }
+.pv-on .mr-promises li:hover .pv-sheen::before { animation: pv-sheen 1.1s ease-out; }
+@keyframes pv-sheen { to { translate: 360% 0; } }
+.pv-on .mr-promises li:hover { box-shadow: inset 0 0 0 4px #FFF8E8, inset 0 0 0 5px rgba(201, 154, 62, 1), 0 14px 24px rgba(58, 38, 24, .16), 0 0 26px 4px rgba(233, 191, 110, .5); }
+
+/* "Play." glows softly, like the button it promises */
+.pv-play { animation: pv-play 3.5s ease-in-out infinite; }
+@keyframes pv-play { 50% { text-shadow: 0 0 10px rgba(233, 191, 110, .9), 0 0 2px rgba(233, 191, 110, .6); } }
+
+/* rest while off screen */
+.privacy.pv-idle *, .privacy.pv-idle *::before, .privacy.pv-idle *::after { animation-play-state: paused !important; }
+
+html.no-motion .pv-glint, html.no-motion .pv-sheen { display: none; }
+html.no-motion .pv-play, html.no-motion .pv-on .mr-promises svg, html.no-motion .pv-on > .container > .cl-rule i::after { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .pv-glint, .pv-sheen { display: none; }
+  .pv-play, .pv-on .mr-promises svg, .pv-on > .container > .cl-rule i::after { animation: none; }
+}

@@ -1,0 +1,33 @@
+/* =========================================================
+   Memory Lane — MEMORY DIARY, extra animations (part 2).
+   Goes with js/diary-extra.js.
+   ========================================================= */
+
+/* light beam over the wall */
+.dx-wallbox { position: relative; }
+.dx-beam-clip { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 6; }
+.dx-beam { position: absolute; top: -20%; bottom: -20%; left: 0; width: 26%; translate: -130% 0; rotate: 12deg;
+  background: linear-gradient(90deg, transparent, rgba(255, 232, 170, .22) 45%, rgba(255, 244, 214, .34) 50%, rgba(255, 232, 170, .22) 55%, transparent);
+  mix-blend-mode: soft-light; animation: dx-beam 11s ease-in-out 2s infinite; }
+@keyframes dx-beam { 0% { translate: -130% 0; } 38%, 100% { translate: 520% 0; } }
+
+/* photos lift and straighten when you point at them */
+.dx-on .memory .polaroid { transition: translate .4s cubic-bezier(.3, 1.5, .5, 1), box-shadow .3s, scale .4s cubic-bezier(.3, 1.5, .5, 1); }
+.dx-on .memory:hover .polaroid { translate: 0 -10px; scale: 1.05; box-shadow: 0 24px 40px rgba(0, 0, 0, .45); }
+.dx-on .memory .decade-tape { transition: rotate .4s cubic-bezier(.3, 1.6, .5, 1); }
+.dx-on .memory:hover .decade-tape { rotate: -4deg; }
+
+/* little buttons hop */
+.dx-on .diary-filters .chip, .dx-on .tabs button, .dx-on .mood { transition: translate .3s cubic-bezier(.3, 1.7, .5, 1), background .25s, color .25s, box-shadow .25s; }
+.dx-on .diary-filters .chip:hover, .dx-on .tabs button:hover, .dx-on .mood:hover { translate: 0 -3px; }
+.dx-on .mood i { transition: scale .35s cubic-bezier(.3, 1.8, .5, 1); }
+.dx-on .mood:hover i, .dx-on .mood[aria-pressed="true"] i { scale: 1.35; }
+
+/* the wax seal sends out a soft ring */
+.write .seal-row .wax { position: relative; }
+.write .seal-row .wax::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(123, 30, 36, .55); animation: dx-seal 3s ease-out infinite; }
+@keyframes dx-seal { from { scale: 1; opacity: .9; } to { scale: 1.9; opacity: 0; } }
+
+/* the "pin a new memory" card breathes */
+.dx-on .pin-new { animation: dx-breathe 4s ease-in-out infinite; }
+@keyframes dx-breathe { 0%, 100% { border-color: rgba(227, 184, 107, .5); } 50% { border-color: rgba(227, 184, 107, 1); box-shadow: 0 0 24px rgba(227, 184, 107, .35); } }

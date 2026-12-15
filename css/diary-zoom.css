@@ -1,0 +1,10 @@
+/* =========================================================
+   Memory Lane — DIARY page: the top banner a little smaller.
+   To switch off, remove this file's line from diary.html.
+   ========================================================= */
+.diary-hero > .container { zoom: .86; }
+.wall > .container { zoom: .86; }
+@media (max-width: 700px) {
+  .diary-hero > .container { zoom: .94; }
+  .wall > .container { zoom: .94; }
+}

@@ -72,6 +72,7 @@ async function loadStations() {
     state.stations = stations;
     state.index = -1;
     renderStations();
+    warmUp();
     pill("#pill-radio", "Radio Browser · " + stations.length + " stations", stations.length ? "ok" : "warn");
   } catch (err) {
     state.stations = [];
@@ -123,17 +124,19 @@ function setDecade(decade, { load = true } = {}) {
    Many radio streams do not allow CORS. Web Audio can only
    read CORS-enabled audio, so we try that first and fall back
    to plain playback (music still plays, visualiser goes idle).
+
+   To start instantly, the stations you are likely to press
+   next are already playing silently. Pressing one just turns
+   its sound on.
    ========================================================= */
-// Two audio elements: one wired into Web Audio (needs CORS), one plain.
-// Once an element is connected to Web Audio it can only be heard through it,
-// so a non-CORS stream must play on the separate plain element.
-const audioPlain = $("#player");
-const audioWA = new Audio();
-audioWA.crossOrigin = "anonymous";
-audioWA.preload = "none";
-let audio = audioPlain;
+let audio = null;           // the station you can hear
 let stopNotes = null;
-let ctx = null, analyser = null, gain = null, webAudioLive = false, switching = false;
+let ctx = null, analyser = null, gain = null, webAudioLive = false;
+let muted = false;
+let request = 0;            // the newest press wins
+let loadedUrl = "";         // the stream that is ready to resume
+const noCors = new Set();   // streams that only work as plain audio
+const decks = new Map();    // url → a station that is loading or ready
 
 function setupWebAudio() {
   if (ctx) return true;
@@ -143,88 +146,203 @@ function setupWebAudio() {
   analyser = ctx.createAnalyser();
   analyser.fftSize = 256;
   gain = ctx.createGain();
-  const source = ctx.createMediaElementSource(audioWA);
-  source.connect(gain); gain.connect(analyser); analyser.connect(ctx.destination);
+  gain.connect(analyser); analyser.connect(ctx.destination);
   return true;
 }
 
+// One silent audio element; resolves true once the stream is really playing
+function silentPlayer(url, cors) {
+  const el = new Audio();
+  if (cors) el.crossOrigin = "anonymous";
+  el.muted = true;
+  el.preload = "auto";
+  el.src = url;
+  // Also follow changes made outside the page, such as keyboard media keys
+  el.addEventListener("playing", () => { if (el === audio && loadedUrl && !el.paused) showPlaying(true); });
+  el.addEventListener("pause", () => { if (el === audio && loadedUrl && el.paused && state.playing) showPlaying(false); });
+  return { el, ok: el.play().then(() => true, () => false) };
+}
+
+function unload(el) { el.pause(); el.removeAttribute("src"); el.load(); }
+
+function openDeck(url) {
+  let deck = decks.get(url);
+  if (deck && !(deck.el && (deck.el.error || deck.el.ended))) return deck;
+  if (deck) closeDeck(deck);
+  deck = { url, el: null, cors: false, source: null, closed: false };
+  decks.set(url, deck);
+
+  const canAnalyse = !noCors.has(url) && !!(window.AudioContext || window.webkitAudioContext);
+  deck.players = [];
+
+  deck.ready = new Promise((resolve) => {
+    let done = false;
+    const pick = (player, cors) => {
+      if (done) return;
+      done = true;
+      deck.players.forEach(p => { if (p !== player) unload(p.el); });
+      if (deck.closed) { if (player) unload(player.el); return resolve(false); }
+      if (!player) { decks.delete(url); return resolve(false); }
+      deck.el = player.el; deck.cors = cors;
+      resolve(true);
+    };
+    let waFailed = !canAnalyse, plain = null;
+    const startPlain = () => {
+      if (done || plain || deck.closed) return;
+      plain = silentPlayer(url, false);
+      deck.players.push(plain);
+      plain.ok.then(ok => { if (ok) pick(plain, false); else if (waFailed) pick(null); });
+    };
+    if (!canAnalyse) { startPlain(); return; }
+    // Attempt 1: CORS-enabled stream → Web Audio visualiser works
+    const wa = silentPlayer(url, true);
+    deck.players.push(wa);
+    wa.ok.then(ok => {
+      if (ok) return pick(wa, true);
+      waFailed = true;
+      if (done || deck.closed) return;
+      noCors.add(url);
+      // Attempt 2: plain playback (stream does not allow CORS)
+      if (plain) plain.ok.then(fine => { if (!fine) pick(null); });
+      else startPlain();
+    });
+    setTimeout(startPlain, 4000); // don't wait forever on the first attempt
+  });
+  return deck;
+}
+
+function closeDeck(deck) {
+  deck.closed = true;
+  decks.delete(deck.url);
+  deck.players.forEach(p => unload(p.el));
+  if (deck.source) deck.source.disconnect();
+}
+
+// Get the likely next presses ready: this station, the next and the previous
+function warmUp() {
+  const n = state.stations.length;
+  if (!n || document.hidden || (navigator.connection && navigator.connection.saveData)) return;
+  const i = Math.max(0, state.index);
+  const wanted = new Set([i, (i + 1) % n, (i - 1 + n) % n].map(k => state.stations[k].url_resolved));
+  decks.forEach(deck => { if (!wanted.has(deck.url) && !(audio && deck.el === audio)) closeDeck(deck); });
+  wanted.forEach(openDeck);
+}
+
+// Silent stations are dropped while the page is in the background, to save data
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) { warmUp(); return; }
+  decks.forEach(deck => { if (!(audio && deck.el === audio)) closeDeck(deck); });
+});
+
 function targetVolume() { return Number($("#volume").value) / 100; }
 
-// Gentle fade-in so the music never starts loud ("Soft volume" setting)
+// Tiny fade-in: the music is heard straight away but doesn't click
+let fadeTimer = null;
 function fadeIn() {
-  const seconds = ML.settings().transitions ? 3 : 0.1;
+  const seconds = ML.settings().transitions ? 0.12 : 0.05;
+  clearInterval(fadeTimer);
   if (webAudioLive) {
-    audioWA.volume = 1;
+    audio.volume = 1;
     gain.gain.cancelScheduledValues(ctx.currentTime);
     gain.gain.setValueAtTime(0, ctx.currentTime);
     gain.gain.linearRampToValueAtTime(targetVolume(), ctx.currentTime + seconds);
   } else {
-    audio.volume = 0;
-    const steps = 30, goal = targetVolume();
+    const el = audio, steps = 4, goal = targetVolume();
     let i = 0;
-    const t = setInterval(() => { i++; audio.volume = Math.min(goal, goal * i / steps); if (i >= steps) clearInterval(t); }, seconds * 1000 / steps);
+    el.volume = goal / steps;
+    fadeTimer = setInterval(() => { i++; el.volume = Math.min(goal, goal * i / steps); if (i >= steps) clearInterval(fadeTimer); }, seconds * 1000 / steps);
   }
 }
+
+// Buttons and record react the moment you press, without waiting for the stream
+function showPlaying(on) {
+  const changed = state.playing !== on;
+  state.playing = on;
+  $("#turntable").classList.toggle("playing", on);
+  $("#play").innerHTML = on ? "&#10074;&#10074;" : "&#9654;";
+  $("#play").setAttribute("aria-label", on ? "Pause" : "Play");
+  if (changed) {
+    if (on) ML.wake.request(); // keep the screen on while music plays
+    else ML.wake.release();
+  }
+  if (on && !stopNotes && window.MLNotes) stopNotes = MLNotes($("#turntable"));
+  if (!on && stopNotes) { stopNotes(); stopNotes = null; }
+  renderStations();
+}
+
+function setTuning(on) { $("#turntable").classList.toggle("tuning", on); }
 
 async function playIndex(i) {
   const s = state.stations[i];
   if (!s) return;
+  const mine = ++request;
+  const url = s.url_resolved;
   state.index = i;
-  switching = true;
-  audioWA.pause(); audioPlain.pause();
-  $("#now-name").textContent = "Tuning in…";
-  const hasWA = setupWebAudio();
-  if (ctx && ctx.state === "suspended") await ctx.resume();
+  loadedUrl = "";
+  clearInterval(fadeTimer);
+  if (audio) audio.muted = true;
+  webAudioLive = false;
+  setupWebAudio();
+  if (ctx && ctx.state === "suspended") ctx.resume();
 
-  try {
-    // Attempt 1: CORS-enabled stream → Web Audio visualiser works
-    if (!hasWA) throw new Error("no Web Audio");
-    audioWA.src = s.url_resolved;
-    await audioWA.play();
-    audio = audioWA; webAudioLive = true;
-  } catch (err) {
-    // Attempt 2: plain playback (stream does not allow CORS)
-    audioWA.removeAttribute("src"); audioWA.load();
-    webAudioLive = false;
-    audioPlain.src = s.url_resolved;
-    try { await audioPlain.play(); audio = audioPlain; }
-    catch (err2) {
-      switching = false;
+  $("#now-name").textContent = s.name.trim();
+  $("#fav-now").setAttribute("aria-pressed", String(isFav(s.stationuuid)));
+  $("#fav-now").innerHTML = isFav(s.stationuuid) ? "&#9829;" : "&#9825;";
+
+  const deck = openDeck(url);
+  if (!deck.el) {
+    // Not loaded yet, so show that we are connecting
+    $("#now-meta").textContent = "TUNING IN…";
+    setTuning(true);
+    showPlaying(true);
+    const ok = await deck.ready;
+    if (mine !== request) return; // another button was pressed meanwhile
+    if (!ok) {
+      setTuning(false);
+      showPlaying(false);
       $("#now-name").textContent = "This station isn't broadcasting right now";
       $("#now-meta").textContent = "Try the next one ⏭";
       return;
     }
   }
-  switching = false;
-  pill("#pill-audio", webAudioLive ? "Web Audio · visualiser live" : "Web Audio · basic mode (stream blocks analysis)", webAudioLive ? "ok" : "warn");
+
+  audio = deck.el;
+  webAudioLive = deck.cors && !!ctx;
+  if (webAudioLive && !deck.source) {
+    deck.source = ctx.createMediaElementSource(audio);
+    deck.source.connect(gain);
+  }
   fadeIn();
+  audio.muted = muted;
+  loadedUrl = url;
+  if (audio.paused) audio.play().catch(() => {});
+  setTuning(false);
+  pill("#pill-audio", webAudioLive ? "Web Audio · visualiser live" : "Web Audio · basic mode (stream blocks analysis)", webAudioLive ? "ok" : "warn");
   ML.set("nowPlaying", { name: s.name.trim(), decade: state.decade });
-  $("#now-name").textContent = s.name.trim();
   $("#now-meta").textContent = ((s.country || "Online") + " · " + (s.tags || "").split(",").slice(0, 3).join(" · ")).toUpperCase();
-  $("#fav-now").setAttribute("aria-pressed", String(isFav(s.stationuuid)));
-  $("#fav-now").innerHTML = isFav(s.stationuuid) ? "&#9829;" : "&#9825;";
-  renderStations();
+  showPlaying(true);
+  setTimeout(() => { if (mine === request) warmUp(); }, 600);
 }
 
-[audioWA, audioPlain].forEach(el => {
-  el.addEventListener("playing", () => {
-    state.playing = true;
-    $("#turntable").classList.add("playing");
-    $("#play").innerHTML = "&#10074;&#10074;"; $("#play").setAttribute("aria-label", "Pause");
-    ML.wake.request(); // keep the screen on while music plays
-    if (!stopNotes && window.MLNotes) stopNotes = MLNotes($("#turntable"));
-    renderStations();
-  });
-  el.addEventListener("pause", () => {
-    if (switching) return; // changing station, not a real pause
-    state.playing = false;
-    $("#turntable").classList.remove("playing");
-    $("#play").innerHTML = "&#9654;"; $("#play").setAttribute("aria-label", "Play");
-    ML.wake.release();
-    if (stopNotes) { stopNotes(); stopNotes = null; }
-    renderStations();
-  });
-});
+function stopPlaying() {
+  request++; // cancels a station that is still tuning in
+  clearInterval(fadeTimer);
+  if (audio) audio.pause();
+  setTuning(false);
+  if ($("#now-meta").textContent === "TUNING IN…") $("#now-meta").textContent = "PRESS PLAY TO START";
+  showPlaying(false);
+}
+
+function resumePlaying() {
+  const s = state.stations[state.index];
+  if (!s) { playIndex(0); return; }
+  if (!audio || loadedUrl !== s.url_resolved) { playIndex(state.index); return; }
+  showPlaying(true);
+  if (ctx && ctx.state === "suspended") ctx.resume();
+  if (!webAudioLive) audio.volume = targetVolume();
+  audio.muted = muted;
+  audio.play().catch(() => { const d = decks.get(loadedUrl); if (d) closeDeck(d); playIndex(state.index); });
+}
 
 /* ---------- Screen Wake Lock status on this page ---------- */
 ML.wake.onChange((st, detail) => {
@@ -260,22 +378,27 @@ requestAnimationFrame(draw);
 
 /* ---------- Controls ---------- */
 $("#play").addEventListener("click", () => {
-  if (state.playing) { audio.pause(); return; }
-  if (state.index < 0) playIndex(0); else audio.play().catch(() => playIndex(state.index));
+  if (state.playing) stopPlaying(); else resumePlaying();
 });
 $("#next").addEventListener("click", () => state.stations.length && playIndex((state.index + 1) % state.stations.length));
 $("#prev").addEventListener("click", () => state.stations.length && playIndex((state.index - 1 + state.stations.length) % state.stations.length));
 $("#volume").addEventListener("input", () => {
   const v = targetVolume();
-  if (webAudioLive) gain.gain.setTargetAtTime(v, ctx.currentTime, 0.2); else audio.volume = v;
+  if (webAudioLive) gain.gain.setTargetAtTime(v, ctx.currentTime, 0.2); else if (audio) audio.volume = v;
   ML.saveSettings({ softVolume: Number($("#volume").value) });
 });
+
+["pointerover", "pointerdown"].forEach(type => $("#stations").addEventListener(type, (e) => {
+  const p = e.target.closest("[data-play]");
+  const s = p && state.stations[Number(p.dataset.play)];
+  if (s) openDeck(s.url_resolved);
+}));
 
 $("#stations").addEventListener("click", (e) => {
   const p = e.target.closest("[data-play]"), f = e.target.closest("[data-fav]");
   if (p) {
     const i = Number(p.dataset.play);
-    if (i === state.index && state.playing) audio.pause(); else playIndex(i);
+    if (i !== state.index) playIndex(i); else if (state.playing) stopPlaying(); else resumePlaying();
   }
   if (f) toggleFav(state.stations[Number(f.dataset.fav)]);
 });
@@ -354,8 +477,8 @@ $("#birth").addEventListener("change", () => {
   renderTimeline(y);
 });
 $("#mute").addEventListener("click", () => {
-  const m = !audioPlain.muted;
-  audioWA.muted = m; audioPlain.muted = m;
+  const m = muted = !muted;
+  if (audio) audio.muted = m;
   $("#mute").innerHTML = m ? "&#128263;" : "&#128264;";
   $("#mute").setAttribute("aria-pressed", String(m));
 });

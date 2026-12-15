@@ -1,0 +1,41 @@
+/* =========================================================
+   Memory Lane — MEMORY DIARY top banner, extra animations.
+   Goes with js/diary-hero.js.
+   ========================================================= */
+.dh-on .container { position: relative; z-index: 1; }
+
+/* window light */
+.dh-window { position: absolute; top: -10%; bottom: -10%; left: 0; width: 34%; pointer-events: none; rotate: 14deg; translate: -90% 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 226, 150, .22) 40%, rgba(255, 240, 200, .32) 55%, transparent);
+  animation: dh-window 16s ease-in-out infinite; }
+@keyframes dh-window { 0% { translate: -90% 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { translate: 330% 0; opacity: 0; } }
+
+/* the headline's coloured words glow softly */
+.dh-on .diary-hero h1 em { animation: dh-glow 4.5s ease-in-out 2.5s infinite; }
+@keyframes dh-glow { 0%, 100% { text-shadow: 0 0 0 rgba(217, 164, 65, 0); } 50% { text-shadow: 0 0 22px rgba(217, 164, 65, .65); } }
+
+/* pen nib while the story is being written */
+.dh-nib { display: inline-block; margin-left: 3px; color: #7B1E24; transform: rotate(35deg); animation: dh-scratch .3s ease-in-out infinite alternate; }
+@keyframes dh-scratch { to { transform: rotate(35deg) translate(2px, -3px); } }
+
+/* notes from the cassette */
+.dh-note { position: absolute; z-index: 5; font-size: 1.7rem; line-height: 1; color: #B8893E; text-shadow: 0 2px 0 rgba(123, 30, 36, .25); pointer-events: none; }
+
+/* the postmark */
+.dh-postmark { position: absolute; z-index: 5; right: 3%; top: -26px; width: 104px; height: 104px; border-radius: 50%; border: 3px double #7B1E24; color: #7B1E24; opacity: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--f-label); text-align: center; pointer-events: none; mix-blend-mode: multiply; }
+.dh-postmark b { font-size: .55rem; letter-spacing: .16em; font-weight: 400; }
+.dh-postmark i { font-style: normal; font-size: 1.2rem; line-height: 1.1; }
+.dh-postmark::before, .dh-postmark::after { content: ""; position: absolute; left: -46px; width: 44px; height: 14px; border-top: 3px solid #7B1E24; border-bottom: 3px solid #7B1E24; opacity: .8; }
+.dh-postmark::before { top: 38px; display: none; }
+.dh-postmark::after { display: none; }
+
+/* page corner that lifts */
+.dh-curl { position: absolute; right: 0; bottom: 0; width: 0; height: 0; z-index: 4; pointer-events: none; transition: width .5s cubic-bezier(.3, 1.4, .5, 1), height .5s cubic-bezier(.3, 1.4, .5, 1);
+  background: linear-gradient(135deg, #E9DABA 50%, #FBF3E2 50%); border-radius: 12px 0 0 0; box-shadow: -6px -6px 14px rgba(60, 30, 10, .25); }
+.dh-curl.is-up { width: 64px; height: 64px; }
+
+@media (max-width: 600px) {
+  .dh-postmark { width: 78px; height: 78px; right: 0; top: -30px; }
+  .dh-postmark b { font-size: .45rem; }
+}

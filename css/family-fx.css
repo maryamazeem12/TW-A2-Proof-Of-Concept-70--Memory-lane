@@ -1,0 +1,50 @@
+/* =========================================================
+   Memory Lane — FAMILY page animations: flower crown on the
+   chosen portrait, a listener card that slides from the
+   pocket, and flower vines beside the wax seal.
+   Goes with js/family-fx.js. To switch off, remove both
+   lines from family.html.
+   ========================================================= */
+
+/* ---------- flowers (used by the crown and the vines) ---------- */
+.fx-flower { overflow: visible; }
+.fx-flower ellipse { fill: currentColor; }
+.fx-flower circle { fill: #E9BF6E; }
+.fx-leaf { fill: #6B7A3A; }
+
+/* ---------- the flower crown over the chosen portrait ---------- */
+.fx-crown { position: absolute; pointer-events: none; z-index: 4; }
+.fx-crown > * { position: absolute; transform-origin: 50% 50%; animation: fx-bloom .7s cubic-bezier(.2, 1.7, .4, 1) both, fx-breeze 3.6s ease-in-out infinite alternate; }
+@keyframes fx-bloom { from { scale: 0; opacity: 0; } to { scale: 1; opacity: 1; } }
+@keyframes fx-breeze { from { rotate: -9deg; } to { rotate: 9deg; } }
+
+/* notes rising from the chosen portrait */
+.fx-note { position: absolute; z-index: 5; line-height: 1; font-size: 1.35rem; color: #9A6E22; pointer-events: none; opacity: 0; animation: fx-rise 3.6s ease-in-out infinite; }
+@keyframes fx-rise { 0% { translate: 0 12px; opacity: 0; } 30% { opacity: 1; } 100% { translate: var(--x) -90px; rotate: 20deg; opacity: 0; } }
+
+/* a portrait leans in when you point at it */
+.frame-btn .pic { transition: scale .5s cubic-bezier(.3, 1.6, .5, 1); }
+.frame-btn:hover .pic, .frame-btn:focus-visible .pic { scale: 1.07; }
+
+/* ---------- ink rings and petals when the golden years are stamped ---------- */
+.fx-ring { position: absolute; border: 2px solid #9E2B32; border-radius: 50%; pointer-events: none; animation: fx-ring .9s ease-out forwards; }
+@keyframes fx-ring { from { opacity: .8; scale: .5; } to { opacity: 0; scale: 1.7; } }
+.fx-petal { position: absolute; width: 10px; height: 14px; border-radius: 80% 0 80% 0; pointer-events: none; animation: fx-petal 1.3s cubic-bezier(.15, .7, .4, 1) forwards; }
+@keyframes fx-petal { from { translate: 0 0; opacity: 1; } 70% { opacity: 1; } to { translate: var(--x) var(--y); rotate: 280deg; opacity: 0; } }
+
+/* ---------- the privacy seal and its vines ---------- */
+.privacy { position: relative; }
+.privacy .container { position: relative; z-index: 1; }
+.fx-vine { position: absolute; bottom: 0; width: 210px; height: 100%; max-height: 360px; pointer-events: none; }
+.fx-vine.fx-left { left: 0; }
+.fx-vine.fx-right { right: 0; transform: scaleX(-1); }
+.fx-vine svg.fx-stems { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fx-vine .fx-stems path { fill: none; stroke: #C9973F; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.4s ease-in-out; }
+.fx-grown .fx-stems path { stroke-dashoffset: 0; }
+.fx-vine > span { position: absolute; scale: 0; opacity: 0; transition: scale .7s cubic-bezier(.2, 1.7, .4, 1), opacity .4s; animation: fx-breeze 4s ease-in-out infinite alternate; }
+.fx-grown > span { scale: 1; opacity: 1; }
+.fx-wave { position: absolute; border: 2px solid #C9973F; border-radius: 50%; pointer-events: none; opacity: 0; animation: fx-wave 3s ease-out infinite; }
+@keyframes fx-wave { 0% { scale: 1; opacity: .7; } 70%, 100% { scale: 2.1; opacity: 0; } }
+
+/* on smaller screens the vines sit below the words, not over them */
+@media (max-width: 1000px) { .privacy { padding-bottom: 200px; } .fx-vine { width: 42%; max-width: 210px; height: 190px; } }

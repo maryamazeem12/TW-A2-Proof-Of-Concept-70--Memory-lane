@@ -1,0 +1,28 @@
+/* =========================================================
+   Memory Lane — MEMORY DIARY: gold search button, and the
+   writing diary's silk bookmark and glowing
+   fields. Goes with js/diary-book.js. To switch off, remove
+   both lines from diary.html.
+   ========================================================= */
+
+/* the writing diary, zoomed out a little on computer screens */
+@media (min-width: 901px) { .scrapbook { zoom: .86; margin-inline: auto; } }
+
+/* gold search button */
+#mem-search button, #mem-search button:hover { background: linear-gradient(135deg, #F3D28C, #C9973F); color: #3A0E14; border-color: #C9973F; display: grid; place-items: center; }
+
+/* silk bookmark that grows as you fill in the five steps */
+.bk-mark { position: absolute; left: 50%; top: -14px; width: 34px; height: 86px; margin-left: -17px; z-index: 5; pointer-events: none; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 22px;
+  background: linear-gradient(90deg, #6E1820, #A8343C 50%, #6E1820); color: #F3D28C; font-family: var(--f-display); font-size: .9rem;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 14px), 0 100%); transform-origin: 50% 0;
+  transition: height .7s cubic-bezier(.3, 1.5, .5, 1), background .4s; animation: bk-sway 4s ease-in-out infinite alternate; }
+.bk-mark.bk-full { background: linear-gradient(90deg, #B9863A, #F3D28C 50%, #B9863A); color: #5A1418; }
+@keyframes bk-sway { from { rotate: -2.5deg; } to { rotate: 2.5deg; } }
+
+/* the field you are writing in breathes with a gold glow */
+#memory-form .song-field:focus-within, #memory-form textarea:focus { outline: 2px solid #C9973F; outline-offset: 3px; animation: bk-glow 1.8s ease-in-out infinite alternate; }
+@keyframes bk-glow { from { box-shadow: 0 0 0 3px rgba(233, 191, 110, .25); } to { box-shadow: 0 0 18px 6px rgba(233, 191, 110, .55); } }
+
+@media (max-width: 900px) { .bk-mark { left: auto; right: 16px; margin-left: 0; } }
+html.no-motion .bk-mark, html.no-motion #memory-form .field:focus { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .bk-mark, #memory-form textarea:focus, #memory-form .song-field:focus-within { animation: none !important; } }

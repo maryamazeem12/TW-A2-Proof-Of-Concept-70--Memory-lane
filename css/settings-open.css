@@ -1,0 +1,32 @@
+/* =========================================================
+   Memory Lane — SETTINGS page: an open heading. No box; large
+   lettering, one flowing gold line and the name underneath.
+   To go back to the framed plaque, load css/settings-title.css
+   and js/settings-title.js instead.
+   ========================================================= */
+.settings-page .center { width: fit-content; max-width: 100%; padding: 4px 0 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+
+.settings-page .center .eyebrow { margin: 0 0 12px; font-size: .74rem; letter-spacing: .6em; padding-left: .6em; }  /* the padding keeps spaced letters centred */
+
+.settings-page .center h1 { position: relative; margin: 0; padding-bottom: 30px; font-size: clamp(2.6rem, 5.6vw, 4.6rem); line-height: 1; white-space: nowrap; }
+.settings-page .center h1 em { font-size: 1.16em; }
+.settings-page .center .se-swash { display: none; }
+
+/* one line flowing under the whole heading, drawn from left to right */
+.settings-page .center h1::after { content: ""; position: absolute; left: 14%; right: 14%; bottom: 0; height: 26px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 36' preserveAspectRatio='none'%3E%3Cpath d='M4 22C74 4 186 38 256 12' fill='none' stroke='%23E3B86B' stroke-width='2.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  animation: so-draw 1.6s .9s ease-in-out both; }
+@keyframes so-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+.settings-page .center .who-chip { margin: 16px 0 0; gap: 10px; padding: 3px 6px; background: none; border: 0; color: #F4E6C8; font-family: var(--f-accent); font-style: italic; font-weight: 400; font-size: 1.2rem; transition: color .3s; }
+.settings-page .center .who-chip:hover, .settings-page .center .who-chip:focus-visible { color: #E3B86B; }
+.settings-page .center .who-chip img { width: 34px; height: 34px; border: 1.5px solid #E3B86B; padding: 1.5px; box-sizing: border-box; }
+
+.settings-page .dial-layout { margin-top: 48px; }
+
+@media (max-width: 640px) {
+  .settings-page .center { margin-top: 26px; }  /* clear of the hanging menu */
+  .settings-page .center h1 { font-size: clamp(2.1rem, 10.5vw, 3rem); }
+}
+@media (prefers-reduced-motion: reduce) { .settings-page .center h1::after { animation: none; } }
+html.no-motion .settings-page .center h1::after { animation: none; }

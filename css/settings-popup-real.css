@@ -1,0 +1,38 @@
+/* =========================================================
+   Memory Lane — SETTINGS page: realistic finish for the pop-up
+   storybook. Goes with js/settings-popup-real.js.
+   ========================================================= */
+.sc-window.rp { transition: transform .35s ease-out; }
+.sc-window.rp .pb-page { display: none; }              /* replaced by the curling pages */
+.sc-window.rp .pb-scene { filter: none; }
+.rp-leaves, .rp-burst, .rp-air, .rp-book { pointer-events: none; }
+
+/* card stock: a pale cut edge and a soft shadow behind every piece */
+.sc-window.rp .pb-up { filter: drop-shadow(.8px 1px 0 #8E7248) drop-shadow(4px 4px 3px rgba(14, 3, 16, .5)); animation: rp-up 1.15s cubic-bezier(.3, .7, .4, 1) var(--delay) both; }
+/* hinged paper: it swings up from flat, catches the light and settles */
+@keyframes rp-up {
+  0% { scale: 1 0; transform: skewX(-22deg); filter: brightness(.45) drop-shadow(0 0 0 transparent); }
+  45% { scale: .98 1.12; transform: skewX(6deg); filter: brightness(1.18) drop-shadow(5px 5px 4px rgba(14, 3, 16, .5)); }
+  63% { scale: 1.01 .93; transform: skewX(-3deg); }
+  80% { scale: 1 1.035; transform: skewX(1deg); }
+  100% { scale: 1 1; transform: skewX(0); filter: brightness(1) drop-shadow(.8px 1px 0 #8E7248) drop-shadow(4px 4px 3px rgba(14, 3, 16, .5)); }
+}
+.sc-window.rp .pb-fold .pb-up { animation: rp-down .3s ease-in both; }
+@keyframes rp-down { from { scale: 1 1; transform: skewX(0); } to { scale: 1 0; transform: skewX(18deg); filter: brightness(.5); } }
+.sc-window.rp .pb-still .pb-up { animation: none; }
+
+.rp-shadow { opacity: .3; transform-box: fill-box; transform-origin: center; animation: rp-shadow .8s ease-out both; }
+@keyframes rp-shadow { from { opacity: 0; scale: .3 .3; } to { opacity: .3; scale: 1 1; } }
+.pb-fold .rp-shadow { opacity: 0; animation: none; transition: opacity .3s; }
+
+/* lamp light and dust in the air */
+.rp-beam { animation: rp-beam 7s ease-in-out infinite alternate; }
+@keyframes rp-beam { from { opacity: .6; } to { opacity: 1; translate: 10px 0; } }
+.rp-mote { opacity: 0; animation: rp-mote 11s linear infinite; }
+@keyframes rp-mote { 20% { opacity: .75; } 50% { translate: 9px -18px; opacity: .25; } 75% { opacity: .65; } 100% { translate: -4px -40px; opacity: 0; } }
+.rp-ribbon { transform-origin: 122px 252px; animation: rp-ribbon 5s ease-in-out infinite alternate; }
+@keyframes rp-ribbon { from { rotate: -3deg; } to { rotate: 5deg; } }
+
+@media (prefers-reduced-motion: reduce) { .sc-window.rp .pb-up, .rp-shadow, .rp-beam, .rp-ribbon { animation: none !important; } .rp-mote { display: none; } }
+html.no-motion .sc-window.rp .pb-up, html.no-motion .rp-shadow, html.no-motion .rp-beam, html.no-motion .rp-ribbon { animation: none !important; }
+html.no-motion .rp-mote { display: none; }

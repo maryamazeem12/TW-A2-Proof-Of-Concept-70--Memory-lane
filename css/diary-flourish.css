@@ -1,0 +1,34 @@
+/* =========================================================
+   Memory Lane — MEMORY DIARY: writing section
+   animations. Goes with js/diary-flourish.js. To switch off,
+   remove both lines from diary.html.
+   ========================================================= */
+
+/* ---------- writing section: flower vines on the book ---------- */
+.fl-vine { position: absolute; width: 170px; height: 170px; overflow: visible; pointer-events: none; z-index: 4; }
+.fl-vine.a { left: -44px; top: -44px; }
+.fl-vine.b { right: -44px; bottom: -44px; rotate: 180deg; }
+.fl-stem { fill: none; stroke: #7C8A4E; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2s ease-out; }
+.fl-leaf { fill: #93A066; scale: 0; transition: scale .7s cubic-bezier(.3, 1.5, .5, 1) var(--wait); }
+.fl-bloom { scale: 0; rotate: -90deg; transition: scale .9s cubic-bezier(.3, 1.4, .5, 1) var(--wait), rotate .9s ease var(--wait); }
+.fl-leaf, .fl-bloom { transform-box: fill-box; transform-origin: center; }
+.fl-grown .fl-stem { stroke-dashoffset: 0; }
+.fl-grown .fl-leaf, .fl-grown .fl-bloom { scale: 1; rotate: 0deg; }
+.fl-vine > g { transform-origin: 20px 20px; animation: fl-breathe 6s ease-in-out infinite alternate; }
+@keyframes fl-breathe { from { transform: rotate(-2deg); } to { transform: rotate(3deg); } }
+
+/* a finished step turns gold and gives a little hop */
+#memory-form .step-label b { transition: background .4s, color .4s, box-shadow .4s; }
+#memory-form .fl-done .step-label b { background: #D9A94F; color: #3A0E14; box-shadow: 0 0 0 4px rgba(217, 169, 79, .35); animation: fl-hop .6s ease; }
+@keyframes fl-hop { 40% { translate: 0 -9px; rotate: 14deg; } 70% { translate: 0 2px; rotate: -6deg; } }
+
+/* petals, notes and the paper plane */
+.fl-bit { position: fixed; z-index: 60; pointer-events: none; line-height: 1; font-size: 1.3rem; }
+.fl-plane { position: fixed; z-index: 60; width: 64px; height: 48px; margin: -24px 0 0 -32px; pointer-events: none; }
+
+@media (max-width: 600px) {
+  .fl-vine { width: 104px; height: 104px; }
+  .fl-vine.a { left: -16px; top: -26px; } .fl-vine.b { right: -16px; bottom: -26px; }
+}
+html.no-motion .fl-vine > g { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .fl-vine > g { animation: none !important; } }

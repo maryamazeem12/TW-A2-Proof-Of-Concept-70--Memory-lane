@@ -1,0 +1,59 @@
+/* =========================================================
+   Memory Lane — SETTINGS page: a living picture for each
+   setting on the dial. Goes with js/settings-scenes.js. To
+   switch off, remove both lines from settings.html.
+   ========================================================= */
+.settings-page .dial-layout > div.sc-stage { display: block; justify-self: center; width: min(280px, 100%); text-align: center; }
+@media (max-width: 900px) { .settings-page .dial-layout > div.sc-stage { order: 1; width: min(240px, 100%); } .settings-page .side-notes { order: 2; } }
+
+/* an arched window the picture sits in */
+.sc-window { position: relative; aspect-ratio: 5 / 6; border-radius: 999px 999px 18px 18px; border: 2px solid #E3B86B; background: #2C070B; box-shadow: 0 0 0 7px #3A0A10, 0 0 0 8px rgba(227, 184, 107, .55), 0 18px 34px rgba(0, 0, 0, .35); overflow: hidden; }
+.sc-window svg { display: block; width: 100%; height: 100%; }
+.sc-caption { min-height: 2.6em; margin: 22px 0 0; font-family: var(--f-accent); font-style: italic; font-size: 1.15rem; line-height: 1.3; color: #F4E6C8; }
+.sc-window svg, .sc-caption { animation: sc-in .7s cubic-bezier(.2, .9, .3, 1); }
+@keyframes sc-in { from { opacity: 0; translate: 0 22px; } }
+
+/* gold line art that draws itself */
+.sc-window .sc-line { fill: none; stroke: #E3B86B; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; animation: sc-draw 1.6s ease-in-out backwards; }
+@keyframes sc-draw { from { stroke-dashoffset: 1; } }
+.sc-window .sc-gold { fill: #E3B86B; }
+.sc-window .sc-cream { fill: #F4E6C8; }
+.sc-window .sc-rose { fill: #D9707A; }
+.sc-window text { font-family: var(--f-display); }
+.sc-window [class*="sc-a-"] { transform-box: fill-box; transform-origin: center; }
+
+/* awake: the sun stays up — or the moon dozes */
+.sc-a-sun { animation: sc-rise 1.6s cubic-bezier(.2, 1.2, .4, 1) backwards; }
+@keyframes sc-rise { from { translate: 0 110px; } }
+.sc-window .sc-a-rays { transform-box: view-box; transform-origin: 120px 128px; animation: sc-turn 26s linear infinite; }
+@keyframes sc-turn { to { rotate: 360deg; } }
+.sc-a-star { animation: sc-wink 2.6s ease-in-out infinite alternate; }
+@keyframes sc-wink { from { opacity: .15; scale: .6; } }
+.sc-a-zed { animation: sc-zed 3.6s ease-in-out infinite; opacity: 0; }
+@keyframes sc-zed { 20% { opacity: 1; } 100% { translate: 26px -52px; opacity: 0; scale: 1.5; } }
+
+/* text size: the letters grow under the glass */
+.sc-a-letters { animation: sc-breathe 3.4s ease-in-out infinite alternate; }
+@keyframes sc-breathe { to { scale: 1.07; } }
+.sc-a-glass { animation: sc-look 6s ease-in-out infinite alternate; }
+@keyframes sc-look { from { translate: -16px 6px; } to { translate: 20px -12px; } }
+
+/* volume: notes leave the gramophone */
+.sc-a-note { animation: sc-note 3.2s ease-out infinite; opacity: 0; }
+@keyframes sc-note { 15% { opacity: 1; } 100% { translate: 34px -92px; rotate: 24deg; opacity: 0; } }
+.sc-a-disc { animation: sc-turn 4s linear infinite; }
+
+/* favourites: hearts settle into the jar */
+.sc-a-heart { animation: sc-fall 4.2s cubic-bezier(.4, 0, .6, 1) infinite backwards; }
+@keyframes sc-fall { 0% { translate: 0 -130px; rotate: -20deg; opacity: 0; } 14% { opacity: 1; } 55% { translate: 0 6px; rotate: 6deg; } 65% { translate: 0 -4px; } 75%, 88% { translate: 0 0; rotate: 0deg; opacity: 1; } 100% { translate: 0 0; opacity: 0; } }
+
+/* contrast: light and dark change places */
+.sc-a-halves { animation: sc-turn 12s cubic-bezier(.7, 0, .3, 1) infinite; }
+
+/* fades: circles melt into one another */
+.sc-a-melt { animation: sc-melt 6s ease-in-out infinite; }
+@keyframes sc-melt { 0%, 100% { opacity: .12; translate: 0 0; } 50% { opacity: .85; translate: 0 -12px; } }
+
+html.no-motion .sc-window *, html.no-motion .sc-caption { animation: none !important; }
+html.no-motion .sc-a-note, html.no-motion .sc-a-zed { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .sc-window *, .sc-caption { animation: none !important; } .sc-a-note, .sc-a-zed { opacity: 1; } }

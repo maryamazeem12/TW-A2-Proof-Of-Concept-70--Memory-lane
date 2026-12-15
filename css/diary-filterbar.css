@@ -1,0 +1,71 @@
+/* =========================================================
+   Memory Lane — DIARY filter bar, vintage restyle.
+     listeners  cream ticket stubs with notched sides and a
+                perforated edge; the chosen one is a burgundy
+                ticket, stamped in
+     decades    a little radio tuning window: dark glass, gold
+                tick marks, glowing numbers and a red needle that
+                glides to the chosen decade
+     search     a brass-rimmed pill
+   Goes with js/diary-filterbar.js (adds .fb-on). To switch off,
+   remove both lines from diary.html.
+   ========================================================= */
+
+/* ---- the bar: cream card edged with a fine double gold rule ---- */
+.diary-filters.fb-on { background: linear-gradient(180deg, #FFFBF2, #F6ECD8); border-block: 0;
+  box-shadow: inset 0 1px 0 #D9B46A, inset 0 4px 0 #FFFBF2, inset 0 5px 0 rgba(201, 151, 63, .4),
+              inset 0 -1px 0 #D9B46A, inset 0 -4px 0 #F6ECD8, inset 0 -5px 0 rgba(201, 151, 63, .4); }
+.fb-on > .container { gap: 18px; }
+.fb-on .chips .chip[aria-pressed="true"] { animation: none; }
+
+/* ---- listeners: ticket stubs ---- */
+.fb-on #filter-who { gap: 8px; }
+.fb-on #filter-who .chip { border: 0; border-radius: 4px; padding: 7px 16px 7px 22px; min-height: 36px;
+  font-family: var(--f-accent); font-style: italic; font-weight: 500; font-size: .98rem; color: #5A1418;
+  background: repeating-linear-gradient(180deg, rgba(123, 30, 36, .4) 0 3px, transparent 3px 6px) 12px 0 / 1px 100% no-repeat, #FFF6E2;
+  box-shadow: inset 0 0 0 1px rgba(201, 151, 63, .75), inset 0 0 0 3px #FFF6E2, inset 0 0 0 4px rgba(201, 151, 63, .25);
+  -webkit-mask: radial-gradient(circle 5px at 0 50%, #0000 95%, #000) left / 51% 100% no-repeat, radial-gradient(circle 5px at 100% 50%, #0000 95%, #000) right / 51% 100% no-repeat;
+          mask: radial-gradient(circle 5px at 0 50%, #0000 95%, #000) left / 51% 100% no-repeat, radial-gradient(circle 5px at 100% 50%, #0000 95%, #000) right / 51% 100% no-repeat; }
+.fb-on #filter-who .chip[aria-pressed="true"] { color: #F8E0A4;
+  background: repeating-linear-gradient(180deg, rgba(248, 224, 164, .55) 0 3px, transparent 3px 6px) 12px 0 / 1px 100% no-repeat, linear-gradient(135deg, #93283A, #6A141B);
+  box-shadow: inset 0 0 0 1px #C9973F, inset 0 0 0 3px #7B1E24, inset 0 0 0 4px rgba(248, 224, 164, .35); }
+
+/* ---- decades: the radio tuning window ---- */
+.fb-on #filter-decade { position: relative; gap: 0; padding: 5px 10px 15px; border-radius: 10px;
+  background: radial-gradient(130% 160% at 50% 0%, #432019, #1C0C09);
+  box-shadow: inset 0 0 0 1px #C9973F, inset 0 0 0 3px #2A1410, inset 0 0 0 4px rgba(201, 151, 63, .45), inset 0 8px 16px rgba(0, 0, 0, .55), 0 4px 12px rgba(58, 20, 14, .18); }
+/* tick marks: small every 8px, tall every 40px */
+.fb-on #filter-decade::before { content: ""; position: absolute; left: 14px; right: 14px; bottom: 5px; height: 7px; pointer-events: none;
+  background: repeating-linear-gradient(90deg, rgba(243, 214, 150, .85) 0 1px, transparent 1px 40px) 0 0 / 100% 7px no-repeat,
+              repeating-linear-gradient(90deg, rgba(243, 214, 150, .45) 0 1px, transparent 1px 8px) 0 100% / 100% 4px no-repeat; }
+/* a soft glass gloss over the window */
+.fb-on #filter-decade::after { content: ""; position: absolute; left: 3px; right: 3px; top: 3px; height: 45%; border-radius: 8px 8px 50% 50% / 8px 8px 10px 10px; pointer-events: none;
+  background: linear-gradient(rgba(255, 245, 225, .14), transparent); }
+.fb-on #filter-decade .chip { position: relative; z-index: 1; border: 0; background: transparent; box-shadow: none; padding: 4px 11px; min-height: 30px;
+  font-family: var(--f-label, inherit); font-weight: 600; font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; color: rgba(243, 226, 190, .6); transition: color .4s, text-shadow .4s; }
+.fb-on #filter-decade .chip:hover { color: #F8E0A4; }
+.fb-on #filter-decade .chip[aria-pressed="true"] { background: transparent; color: #FFE6A6; text-shadow: 0 0 8px rgba(255, 196, 110, .95), 0 0 2px rgba(255, 220, 160, .8); }
+/* the red tuning needle (placed by the script) */
+.fb-needle { position: absolute; z-index: 0; /* behind the numbers, so they stay readable */ width: 2px; margin-left: -1px; border-radius: 2px; pointer-events: none;
+  background: linear-gradient(#FF8A70, #D2232E 30%, #A3141F); box-shadow: 0 0 6px 1px rgba(255, 90, 70, .55);
+  transition: left .85s cubic-bezier(.45, 1.55, .45, 1), top .5s ease, height .5s ease; }
+.fb-needle::before { content: ""; position: absolute; left: 50%; top: -4px; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #FFD9A8, #C9973F 60%, #7A5320); box-shadow: 0 1px 2px rgba(0, 0, 0, .4); }
+/* a moment of static while the needle travels */
+.fb-tuning .chip { animation: fb-static .5s steps(6) 1; }
+@keyframes fb-static { 0%, 100% { opacity: 1; } 20% { opacity: .55; } 40% { opacity: .9; } 60% { opacity: .5; } 80% { opacity: .85; } }
+
+/* ---- search: a brass-rimmed pill ---- */
+.diary-filters.fb-on .search { border: 0; border-radius: 999px; background: #FFFBF2;
+  box-shadow: inset 0 0 0 1.5px #C9973F, inset 0 0 0 4px #FFFBF2, inset 0 0 0 5px rgba(201, 151, 63, .35), 0 3px 10px rgba(90, 20, 27, .08); }
+.diary-filters.fb-on .search:focus-within { box-shadow: inset 0 0 0 1.5px #C9973F, inset 0 0 0 4px #FFFBF2, inset 0 0 0 5px rgba(201, 151, 63, .35), 0 0 0 4px rgba(227, 184, 107, .22), 0 0 18px 2px rgba(227, 184, 107, .3); }
+.fb-on .search input { font-family: var(--f-accent); font-style: italic; }
+
+@media (max-width: 600px) {
+  .fb-on #filter-who .chip { font-size: .92rem; padding: 6px 13px 6px 19px; }
+  .fb-on #filter-who .chip { background-position: 10px 0, 0 0; }
+  .fb-on #filter-decade .chip { padding: 4px 8px; }
+}
+html.no-motion .fb-needle { transition: none; }
+html.no-motion .fb-tuning .chip { animation: none; }
+@media (prefers-reduced-motion: reduce) { .fb-needle { transition: none; } .fb-tuning .chip { animation: none; } }

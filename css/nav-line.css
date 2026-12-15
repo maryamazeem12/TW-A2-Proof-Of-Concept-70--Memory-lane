@@ -1,0 +1,94 @@
+/* =========================================================
+   The "photo clothesline" menu. Hidden until you pull the tag.
+   Remove this file and js/nav-line.js to get the top bar back.
+   ========================================================= */
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap");
+
+html.nl-on .site-header { display: none !important; }
+html.nl-on .home .hero-toon { height: 100svh; max-height: none; }
+
+/* ---------- The hanging tag you pull ---------- */
+.nl-tag {
+  position: fixed; z-index: 96; top: 0; right: clamp(14px, 3vw, 40px); display: flex; flex-direction: column; align-items: center;
+  padding: 0; background: none; border: 0; cursor: pointer; transform-origin: 50% 0;
+  animation: nl-breeze 4.5s ease-in-out infinite; transition: top .6s cubic-bezier(.34, 1.3, .5, 1);
+}
+.nl-cord { width: 2px; height: 26px; background: linear-gradient(#8a6a34, #f0d08c); transition: height .35s cubic-bezier(.34, 1.6, .5, 1); }
+.nl-card {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; width: 62px; padding: 12px 6px 6px;
+  background: #fffaf0; border-radius: 3px; box-shadow: 0 8px 18px rgba(10, 0, 0, .45); color: #4a2118;
+}
+.nl-peg { position: absolute; top: -7px; left: 50%; width: 8px; height: 17px; margin-left: -4px; border-radius: 2px; background: linear-gradient(90deg, #e6b473, #c28a48); }
+.nl-bars { display: grid; gap: 4px; width: 100%; padding: 9px 11px; background: #e9a6a0; }
+.nl-bars i { height: 2px; border-radius: 2px; background: #4a2118; transition: transform .35s, opacity .2s; }
+.nl-label { font: 600 1.15rem/1 "Caveat", cursive; }
+.nl-tag:hover .nl-cord { height: 36px; }
+.nl-tag:focus-visible { outline: 0; }
+.nl-tag:focus-visible .nl-card { outline: 3px solid #FFD27A; outline-offset: 3px; }
+.nl-tag.is-pulled .nl-card { animation: nl-tug .55s cubic-bezier(.34, 1.6, .5, 1); }
+.nl-open .nl-tag { top: 196px; animation: none; }
+.nl-open .nl-bars i:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.nl-open .nl-bars i:nth-child(2) { opacity: 0; }
+.nl-open .nl-bars i:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+/* ---------- The menu that drops down ---------- */
+.nl-menu {
+  position: fixed; z-index: 95; left: 0; right: 0; top: -320px; height: 222px; visibility: hidden;
+  background: radial-gradient(ellipse 60% 120% at 50% 0, rgba(255, 196, 128, .22), transparent 70%), linear-gradient(180deg, #4a1718, #34100f);
+  border-bottom: 1px solid rgba(240, 208, 140, .6); border-radius: 0 0 28px 28px; box-shadow: 0 22px 44px rgba(20, 4, 2, .5);
+  transition: top .6s cubic-bezier(.34, 1.25, .5, 1), visibility 0s .6s;
+}
+.nl-open .nl-menu { top: 0; visibility: visible; transition: top .6s cubic-bezier(.34, 1.25, .5, 1); }
+.nl-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px clamp(16px, 3vw, 40px) 0; }
+.nl-brand { font-family: var(--f-script); font-size: 1.9rem; line-height: 1; color: #F3D699; text-decoration: none; text-shadow: 0 0 14px rgba(255, 190, 110, .45); }
+.nl-tools { display: flex; gap: 18px; }
+.nl-tools a { font-size: .82rem; color: #F3DCAA; text-decoration: none; border-bottom: 1px solid transparent; transition: border-color .25s; }
+.nl-tools a:hover, .nl-tools a[aria-current="page"] { border-color: #F3DCAA; }
+
+/* ---------- The string and the photos pegged to it ---------- */
+.nl-line { position: relative; max-width: 760px; margin: 14px auto 0; }
+.nl-string { position: absolute; left: 0; top: 0; width: 100%; height: 40px; overflow: visible; }
+.nl-string path { fill: none; stroke: #e8c77e; stroke-width: 1.5; }
+.nl-line ul { position: relative; display: flex; justify-content: space-evenly; align-items: flex-start; list-style: none; margin: 0; padding: 0; }
+.nl-line li { --drop: 12px; --tilt: -4deg; --pic: #e9a6a0; margin-top: var(--drop); transform-origin: 50% 0; }
+.nl-line li:nth-child(2) { --drop: 20px; --tilt: 3deg; --pic: #bccfb4; }
+.nl-line li:nth-child(3) { --drop: 23px; --tilt: -2deg; --pic: #efd094; }
+.nl-line li:nth-child(4) { --drop: 20px; --tilt: 3deg; --pic: #cfbdd6; }
+.nl-line li:nth-child(5) { --drop: 12px; --tilt: -3deg; --pic: #b8ccd9; }
+/* when the menu opens, each photo swings and settles */
+.nl-open .nl-line li { animation: nl-swing 1.5s ease-out calc(.12s + var(--i) * .08s) backwards; }
+.nl-line a {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 5px; width: 92px; padding: 6px 6px 7px;
+  background: #fffaf0; color: #4a2118; text-decoration: none; border-radius: 2px; box-shadow: 0 8px 16px rgba(10, 0, 0, .4);
+  transform: rotate(var(--tilt)); transform-origin: 50% 0; transition: transform .45s cubic-bezier(.34, 1.7, .5, 1), box-shadow .3s;
+}
+/* the wooden peg */
+.nl-line a::before { content: ""; position: absolute; top: -10px; left: 50%; width: 9px; height: 20px; margin-left: -4.5px; border-radius: 2px; background: linear-gradient(90deg, #e6b473, #c28a48); box-shadow: 0 1px 3px rgba(0, 0, 0, .35); }
+.nl-pic { display: grid; place-items: center; width: 100%; aspect-ratio: 5 / 4; background: var(--pic); }
+.nl-pic svg { width: 46%; height: auto; transition: transform .4s cubic-bezier(.34, 1.8, .5, 1); }
+.nl-name { font: 600 1.15rem/1 "Caveat", cursive; white-space: nowrap; }
+.nl-line a:hover, .nl-line a:focus-visible { transform: rotate(0deg) translateY(4px) scale(1.12); box-shadow: 0 16px 26px rgba(10, 0, 0, .5), 0 0 20px rgba(255, 205, 140, .45); z-index: 2; }
+.nl-line a:hover .nl-pic svg, .nl-line a:focus-visible .nl-pic svg { transform: scale(1.25) rotate(-8deg); }
+.nl-line a:focus-visible { outline: 3px solid #FFD27A; outline-offset: 3px; }
+/* this page gets a red label and a heart */
+.nl-line a[aria-current="page"] { color: #a3302c; }
+.nl-line a[aria-current="page"]::after { content: "\2665"; position: absolute; top: -2px; right: -7px; font-size: 1.1rem; color: #d3453d; animation: nl-beat 1.4s ease-in-out infinite; }
+
+/* ---------- Phones ---------- */
+@media (max-width: 600px) {
+  .nl-menu { height: 206px; }
+  .nl-open .nl-tag { top: 180px; }
+  .nl-tools { gap: 12px; }
+  .nl-tools a { font-size: .74rem; }
+  .nl-brand { font-size: 1.45rem; }
+  .nl-line a { width: 62px; padding: 4px 3px 6px; }
+  .nl-name { font-size: .92rem; white-space: normal; text-align: center; }
+}
+
+@keyframes nl-breeze { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes nl-tug { 35% { transform: translateY(14px); } }
+@keyframes nl-swing { 0% { transform: translateY(-30px) rotate(16deg); opacity: 0; } 25% { transform: rotate(-11deg); opacity: 1; } 45% { transform: rotate(7deg); } 65% { transform: rotate(-4deg); } 82% { transform: rotate(2deg); } 100% { transform: rotate(0); } }
+@keyframes nl-beat { 30% { transform: scale(1.35); } 55% { transform: scale(1); } }
+
+html.no-motion .nl-tag, html.no-motion .nl-tag *, html.no-motion .nl-menu, html.no-motion .nl-menu * { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .nl-tag, .nl-tag *, .nl-menu, .nl-menu * { animation: none !important; transition: none !important; } }

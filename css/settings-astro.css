@@ -1,0 +1,72 @@
+/* =========================================================
+   Memory Lane — SETTINGS page: the dial as a golden astrolabe.
+   Goes with js/settings-astro.js.
+   ========================================================= */
+
+/* quieter layout: no bulbs, finger stop or hint */
+.settings-page .se-bulbs, .settings-page .finger-stop, .settings-page .dial-wrap::after, .settings-page .dial::before { display: none; }
+
+.settings-page .dial { background: radial-gradient(circle at 50% 42%, #4B1B3C, #2A0C24 58%, #1A0719); border: 1.5px solid #E3B86B; box-shadow: 0 0 0 9px #22091C, 0 0 0 10px rgba(227, 184, 107, .5), 0 22px 46px rgba(0, 0, 0, .45); }
+
+/* the engraved face */
+.as-face { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: #E3B86B; stroke-width: 1; pointer-events: none; }
+.as-face g { transform-origin: 250px 250px; }
+.as-face .as-fine { opacity: .35; }
+.as-rosette { opacity: .2; animation: as-turn 90s linear infinite; }
+.as-ticks { opacity: .7; animation: as-turn 120s linear infinite; }
+.as-dots { stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0 14.3; opacity: .65; animation: as-turn 60s linear infinite reverse; }
+.as-orbit { animation: as-turn 14s linear infinite; }
+.as-spark { fill: #FFF1C9; stroke: none; }
+.as-hand { transition: rotate 1.1s cubic-bezier(.3, 1.35, .4, 1); }
+.as-gem { fill: #F3D690; stroke: #22091C; stroke-width: 2; }
+@keyframes as-turn { to { rotate: 360deg; } }
+
+/* the settings are small medallions */
+.settings-page .hole { background: #2A0C24; border: 1.5px solid #E3B86B; color: #F4E6C8; box-shadow: inset 0 0 0 4px #2A0C24, inset 0 0 0 5px rgba(227, 184, 107, .35), 0 8px 16px rgba(0, 0, 0, .4); animation: pop-in .6s var(--ease) both, as-bob 4.2s ease-in-out infinite; }
+.settings-page .hole:hover { background: #4B1B3C; scale: 1.12; }
+.settings-page .hole.off { background: #22091C; color: #B89AAB; border-style: dashed; border-color: rgba(227, 184, 107, .55); }
+.settings-page .hole[aria-pressed="true"] { background: radial-gradient(circle at 42% 32%, #FBE3A6, #E3B86B 55%, #B98A3C); border: 1.5px solid #FFF1C9; color: #2A0C12; box-shadow: inset 0 0 0 4px rgba(42, 12, 36, .14), 0 10px 20px rgba(0, 0, 0, .45); scale: 1.12; }
+.settings-page .hole:nth-of-type(2) { animation-delay: 0s, -3.5s; }
+.settings-page .hole:nth-of-type(3) { animation-delay: 0s, -2.8s; }
+.settings-page .hole:nth-of-type(4) { animation-delay: 0s, -2.1s; }
+.settings-page .hole:nth-of-type(5) { animation-delay: 0s, -1.4s; }
+.settings-page .hole:nth-of-type(6) { animation-delay: 0s, -.7s; }
+@keyframes as-bob { 0%, 55%, 100% { translate: 0 0; } 27% { translate: 0 -5px; } }
+
+/* a ripple leaves the chosen one */
+.settings-page .hole[aria-pressed="true"]::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 1.5px solid #FFF1C9; pointer-events: none; animation: as-ripple 2.4s ease-out infinite; }
+@keyframes as-ripple { from { scale: 1; opacity: .9; } to { scale: 1.45; opacity: 0; } }
+.settings-page .hole[aria-pressed="true"] svg *, .settings-page .hole:hover svg * { stroke-dasharray: 1 1; animation: as-draw 1.1s ease-in-out both; }
+@keyframes as-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* on or off is shown by a small light instead of a label */
+.settings-page .hole .tag, .settings-page .hole.low .tag { display: block; top: -5px; bottom: auto; width: 9px; height: 9px; padding: 0; border: 2px solid #22091C; border-radius: 50%; box-sizing: content-box; font-size: 0; background: #6B4A5E; }  /* sits on the rim, clear of the icon */
+.settings-page .hole .tag.on { background: #FFE3A0; }
+
+/* the middle is a pale moon */
+.settings-page .dial-centre { background: radial-gradient(circle at 42% 34%, #FFFDF6, #F4E6C8); box-shadow: 0 0 0 1.5px #E3B86B, 0 0 0 8px #2A0C24, 0 0 0 9px rgba(227, 184, 107, .6), 0 12px 26px rgba(0, 0, 0, .4); }
+
+/* music rising round the rim */
+.as-waves { stroke-width: 2.2; stroke-linecap: round; opacity: .75; }
+.as-waves path { stroke-dasharray: 1 1; animation: as-wave 1.6s ease-in-out infinite; }
+@keyframes as-wave { 0%, 100% { stroke-dashoffset: .85; opacity: .45; } 50% { stroke-dashoffset: 0; opacity: 1; } }
+
+/* the constellation, with a spark running round it */
+.as-link { stroke-width: 1.2; opacity: .6; }
+.as-runner { stroke: #FFF1C9; stroke-width: 3; stroke-linecap: round; stroke-dasharray: .03 .97; animation: as-run 4s linear infinite; }
+@keyframes as-run { to { stroke-dashoffset: -1; } }
+
+/* beads of light travelling up the cord */
+.settings-page .as-signal { fill: none; stroke: #FFF1C9; stroke-width: 6; stroke-linecap: round; stroke-dasharray: .006 .074; opacity: .85; animation: as-signal 1.8s linear infinite; }
+@keyframes as-signal { to { stroke-dashoffset: .08; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .as-waves path, .as-runner, .settings-page .as-signal { animation: none; }
+  .as-runner, .settings-page .as-signal { display: none; }
+  .as-face g, .settings-page .hole, .settings-page .hole::after, .settings-page .hole svg * { animation: none; }
+  .as-hand { transition: none; }
+}
+html.no-motion .as-face g, html.no-motion .settings-page .hole, html.no-motion .settings-page .hole::after, html.no-motion .settings-page .hole svg * { animation: none; }
+html.no-motion .as-hand { transition: none; }
+html.no-motion .as-waves path { animation: none; }
+html.no-motion .as-runner, html.no-motion .settings-page .as-signal { display: none; }

@@ -1,0 +1,35 @@
+/* =========================================================
+   Memory Lane — RADIO page, extra touches (animation only).
+   Goes with js/radio-ambience.js.
+   ========================================================= */
+
+/* the decade name flips like a split-flap board */
+.ra-flap { display: inline-block; transform-origin: 50% 55%; backface-visibility: hidden; }
+
+/* shelf: the sleeve's sunburst pattern turns slowly while you point at it */
+.ra-sun { position: absolute; inset: 0; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity .6s; z-index: 0; }
+.ra-sun::before { content: ""; position: absolute; left: -22%; top: -22%; width: 144%; height: 144%;
+  background: url(../images/sunburst.jpg) center / cover; animation: ra-turn 40s linear infinite; animation-play-state: paused; }
+.album:hover .ra-sun, .album:focus-visible .ra-sun { opacity: 1; }
+.album:hover .ra-sun::before, .album:focus-visible .ra-sun::before { animation-play-state: running; }
+@keyframes ra-turn { to { rotate: 360deg; } }
+.album .art > .now-tag { position: relative; z-index: 1; }
+
+/* stations: a soft tonearm shadow falls across the record you point at */
+.station .disc { position: relative; }
+.station .disc::before { content: ""; position: absolute; right: 4%; top: -6%; width: 8%; height: 62%; border-radius: 6px; pointer-events: none;
+  background: linear-gradient(rgba(20, 8, 4, .0), rgba(20, 8, 4, .35)); filter: blur(3px); transform-origin: 50% 0;
+  rotate: 18deg; opacity: 0; transition: opacity .5s, rotate .7s cubic-bezier(.3, 1.3, .5, 1); }
+.station:hover .disc::before, .station.is-playing .disc::before { opacity: 1; rotate: 30deg; }
+
+/* finder: sparkles drift down after the gold burst */
+.ra-spark { position: absolute; width: 5px; height: 5px; border-radius: 50%; pointer-events: none; z-index: 3;
+  background: #FFF1C8; box-shadow: 0 0 8px 2px rgba(255, 210, 130, .7); }
+
+/* crate: the "save a station" note flutters as if in a draught */
+.crate-add { transform-origin: 50% 0; animation: ra-note 5s ease-in-out infinite; }
+@keyframes ra-note { 0%, 100% { transform: rotate(0deg) skewX(0deg); } 30% { transform: rotate(2.5deg) skewX(-1.5deg); } 60% { transform: rotate(-1.5deg) skewX(1deg); } }
+
+html.no-motion .ra-sun, html.no-motion .station .disc::before { display: none; }
+html.no-motion .crate-add { animation: none; }
+@media (prefers-reduced-motion: reduce) { .ra-sun { display: none; } .crate-add { animation: none; } }

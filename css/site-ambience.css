@@ -1,0 +1,62 @@
+/* =========================================================
+   Memory Lane — shared ambience, on every page.
+   Animation only: no text, images, colours, fonts or layout
+   change. Goes with js/site-ambience.js.
+   To switch off on a page, remove both lines from its HTML.
+   ========================================================= */
+
+/* ---------- warm fade between pages (browsers that support it) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: sa-out .45s ease-in both; }
+  ::view-transition-new(root) { animation: sa-in .6s ease-out both; }
+}
+@keyframes sa-out { to { opacity: 0; filter: sepia(.6) brightness(1.08); } }
+@keyframes sa-in { from { opacity: 0; filter: sepia(.6) brightness(1.08); } }
+
+/* ---------- film grain and a soft vignette over the whole site ---------- */
+.sa-grain, .sa-vignette, .sa-dust, .sa-progress { position: fixed; pointer-events: none; }
+.sa-grain { inset: -50%; z-index: 93; opacity: .05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .12 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: sa-grain 1.2s steps(6) infinite; }
+@keyframes sa-grain {
+  0% { transform: translate(0, 0); } 17% { transform: translate(-3%, 2%); } 33% { transform: translate(2%, -3%); }
+  50% { transform: translate(-2%, -1%); } 67% { transform: translate(3%, 3%); } 83% { transform: translate(-1%, 3%); }
+}
+.sa-vignette { inset: 0; z-index: 92; background: radial-gradient(ellipse 90% 85% at 50% 50%, transparent 62%, rgba(45, 18, 8, .16) 100%); }
+
+/* ---------- floating gold dust ---------- */
+.sa-dust { inset: 0; z-index: 91; width: 100%; height: 100%; }
+
+/* ---------- thin gold scroll-progress line ---------- */
+.sa-progress { left: 0; top: 0; z-index: 97; width: 100%; height: 2px; transform-origin: 0 50%; transform: scaleX(0);
+  background: linear-gradient(90deg, #B8893E, #F0C97A 60%, #FFF1CF); box-shadow: 0 0 8px rgba(240, 201, 122, .6); }
+
+/* ---------- the "Menu" tag flutters more when you point at it ---------- */
+.nl-tag .nl-card { transform-origin: 50% 0; }
+.nl-tag:hover .nl-card { animation: sa-flutter 1.4s ease-in-out infinite; }
+@keyframes sa-flutter { 0%, 100% { rotate: 0deg; } 25% { rotate: 5deg; } 75% { rotate: -5deg; } }
+
+/* ---------- scalloped edges sway very gently ---------- */
+.scallop-bottom::after, .scallop-top::before { animation: sa-scallop 9s ease-in-out infinite alternate; }
+@keyframes sa-scallop { to { background-position-x: 20px; } }
+
+/* ---------- footer film: photos flicker softly like old film ---------- */
+.fm-frame::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: rgba(255, 236, 200, .08); opacity: 0;
+  animation: sa-flicker 2.6s steps(1) infinite; }
+.fm-frame:nth-child(3n)::after { animation-delay: -.9s; }
+.fm-frame:nth-child(3n+1)::after { animation-delay: -1.7s; }
+@keyframes sa-flicker { 0% { opacity: 0; } 9% { opacity: 1; } 11% { opacity: 0; } 46% { opacity: .6; } 47% { opacity: 0; } 78% { opacity: .9; } 79% { opacity: 0; } }
+
+/* ---------- headings: words rise from a mask ---------- */
+.sa-word { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .08em; margin-bottom: -.08em; }
+.sa-word > span { display: inline-block; }
+
+/* ---------- switched off for reduced motion and "Gentle fades" off ---------- */
+html.no-motion .sa-grain, html.no-motion .sa-dust, html.no-motion .sa-vignette { display: none; }
+html.no-motion .scallop-bottom::after, html.no-motion .scallop-top::before, html.no-motion .fm-frame::after, html.no-motion .nl-tag:hover .nl-card { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .sa-grain { animation: none; }
+  .sa-dust { display: none; }
+  .scallop-bottom::after, .scallop-top::before, .fm-frame::after, .nl-tag:hover .nl-card { animation: none; }
+}

@@ -1,0 +1,8 @@
+/* =========================================================
+   Memory Lane — FAMILY page: the delete button on a portrait.
+   Goes with js/family-remove.js.
+   ========================================================= */
+#frames { position: relative; }
+.fr-drop { position: absolute; z-index: 8; width: 40px; height: 40px; border-radius: 50%; border: 2px solid #E9BF6E; background: #7B1E24; color: #FBF0D8; font: 600 1.5rem/1 var(--f-body, sans-serif); display: grid; place-items: center; padding: 0 0 3px; cursor: pointer; box-shadow: 0 4px 10px rgba(58, 38, 24, .3); transition: scale .25s, rotate .25s, background .25s; }
+.fr-drop:hover { scale: 1.15; rotate: 90deg; background: #9E2B32; }
+.fr-drop:focus-visible { outline: 3px solid #C9973F; outline-offset: 3px; }

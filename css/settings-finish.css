@@ -1,0 +1,51 @@
+/* =========================================================
+   Memory Lane — SETTINGS page: the realistic finish.
+   Goes with js/settings-finish.js.
+   ========================================================= */
+
+/* a papered wall, warmed by a lamp above, darker towards the corners */
+.sf-wall { position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 62% 56% at 50% 26%, rgba(255, 196, 120, .13), transparent 70%),
+    radial-gradient(ellipse 100% 90% at 50% 45%, transparent 52%, rgba(5, 1, 8, .6)),
+    repeating-linear-gradient(90deg, rgba(227, 184, 107, .035) 0 2px, transparent 2px 46px, rgba(0, 0, 0, .12) 46px 69px, transparent 69px 92px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='92' height='128'%3E%3Cg fill='%23E3B86B' fill-opacity='.05'%3E%3Cpath d='M23 14C34 30 38 40 23 56C8 40 12 30 23 14ZM23 60C28 70 38 72 44 66C42 80 30 80 23 72C16 80 4 80 2 66C8 72 18 70 23 60Z'/%3E%3Ccircle cx='23' cy='94' r='3'/%3E%3C/g%3E%3C/svg%3E"); }
+
+/* gold-leaf lettering with a slow gleam */
+.settings-page.sf .center h1 { filter: drop-shadow(0 2px 0 rgba(30, 6, 14, .9)) drop-shadow(0 10px 14px rgba(0, 0, 0, .5)); }
+.settings-page.sf .center h1 .w > span { background: linear-gradient(178deg, #FFFDF6 22%, #F1E2C2 52%, #C9AE82 80%, #F6E9CB); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.settings-page.sf .center h1 em .w > span { padding-right: .08em; background: linear-gradient(105deg, transparent 40%, rgba(255, 252, 232, .9) 50%, transparent 60%) 0 0 / 250% 100%, linear-gradient(178deg, #FFF0BE 18%, #E2B65C 46%, #9A6E24 66%, #F2D58C 92%); -webkit-background-clip: text; background-clip: text; }   /* the page's own gleam still runs across it */
+.settings-page.sf .center .eyebrow { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.settings-page.sf .center .eyebrow::before, .settings-page.sf .center .eyebrow::after { content: ""; width: 46px; height: 1px; background: linear-gradient(90deg, transparent, #E3B86B); }
+.settings-page.sf .center .eyebrow::after { scale: -1 1; margin-left: -.6em; }
+/* the name on a little brass plate */
+.settings-page.sf .center .who-chip { padding: 5px 20px 5px 7px; border-radius: 99px; border: 1px solid #8B6529; background: linear-gradient(180deg, rgba(78, 34, 46, .9), rgba(34, 10, 22, .92)); box-shadow: inset 0 1px 0 rgba(255, 232, 180, .3), 0 0 0 3px rgba(20, 6, 14, .8), 0 0 0 4px rgba(227, 184, 107, .45), 0 10px 18px rgba(0, 0, 0, .45); }
+
+/* the table: polished wood with a rounded front edge and a soft shadow on the wall */
+.sf-table { position: absolute; z-index: -1; pointer-events: none; border-radius: 10px 10px 8px 8px;
+  background:
+    radial-gradient(ellipse 60% 90% at 50% 0, rgba(255, 210, 150, .22), transparent 75%),
+    repeating-linear-gradient(181deg, transparent 0 5px, rgba(30, 10, 4, .28) 6px, transparent 8px 13px, rgba(255, 196, 130, .1) 14px, transparent 16px),
+    repeating-linear-gradient(178.6deg, transparent 0 17px, rgba(30, 10, 4, .22) 19px, transparent 23px),
+    linear-gradient(180deg, #3A1B10, #6A3820 45%, #7C4428 78%, #4A2414);
+  box-shadow: inset 0 1px 0 rgba(255, 214, 160, .3), 0 26px 30px rgba(0, 0, 0, .55); }
+.sf-table::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 16px; margin-top: -4px; border-radius: 0 0 8px 8px; background: linear-gradient(180deg, #C07C48, #6A3820 22%, #2E140A 80%, #170A05); }
+
+/* the telephone's body and the shine on it */
+.sf-base { position: absolute; z-index: 0; left: 0; top: 0; width: 100%; height: 108%; overflow: visible; pointer-events: none; }
+.sf-gloss { position: absolute; z-index: 2; inset: 0; border-radius: 50%; pointer-events: none;
+  background: conic-gradient(from 250deg, transparent, rgba(255, 244, 226, .34) 45deg, transparent 100deg, transparent 185deg, rgba(255, 214, 170, .16) 215deg, transparent 250deg);
+  -webkit-mask: radial-gradient(closest-side, transparent 89%, #000 92%, #000 98%, transparent); mask: radial-gradient(closest-side, transparent 89%, #000 92%, #000 98%, transparent); }
+/* fine turning marks in the brass */
+.ph-brass::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: repeating-radial-gradient(circle, rgba(60, 36, 4, .16) 0 1px, transparent 1px 3px, rgba(255, 244, 210, .14) 3px 4px, transparent 4px 6px); }
+
+/* coiled cords: glossy bakelite with a warm edge of light */
+.settings-page.sf #cordpath { stroke: #5C2C1E; stroke-width: 8.5; }
+.settings-page.sf .ph-cord-shade { stroke-width: 13; opacity: .6; }
+.settings-page.sf .ph-cord-shine { stroke: #D89A62; stroke-width: 2.6; opacity: .9; }
+.sf-glint { fill: none; stroke: #FFF0D4; stroke-width: 1.3; stroke-linecap: round; stroke-dasharray: 5 17; opacity: .8; translate: -1.5px -2.5px; }
+.sf .hs-cord-back { stroke-width: 8; opacity: .6; }
+.sf .hs-cord-line { stroke: #54261E; stroke-width: 5; }
+.sf .hs-cord-shine { stroke: #F0BD86; stroke-width: 1.3; }
+
+@media (max-width: 640px) { .settings-page.sf .center .eyebrow::before, .settings-page.sf .center .eyebrow::after { width: 30px; } }

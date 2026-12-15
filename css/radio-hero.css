@@ -1,0 +1,82 @@
+/* =========================================================
+   Memory Lane — RADIO banner layout
+   Big title and player on the left, record and sleeve on the
+   right, and a vintage tuning dial along the bottom.
+   To go back to the old layout, remove this file's <link> in radio.html.
+   ========================================================= */
+
+.room .room-grid { gap: 0 40px; }
+.room .room-grid > div[data-reveal="zoom"] { display: contents; }
+
+/* ---------- big title ---------- */
+.room .decade-title h1 { font-size: clamp(2.6rem, 4.6vw, 4rem); margin: 6px 0 20px; }
+.room .decade-title h1 em { font-size: clamp(6rem, 14vw, 12.5rem); line-height: .88; letter-spacing: -.02em; white-space: nowrap; }
+
+/* station name on its own little ticket */
+.room .decade-title .now { font-size: 1.45rem; max-width: 460px; padding: 14px 22px 4px; border-left: 4px solid #E3B86B; border-radius: 0 16px 0 0; background: linear-gradient(90deg, rgba(255, 232, 190, .14), rgba(255, 232, 190, .03)); }
+.room .decade-title .meta { max-width: 460px; margin: 0 0 24px; padding: 6px 22px 14px; border-left: 4px solid #E3B86B; border-radius: 0 0 16px 0; background: linear-gradient(90deg, rgba(255, 232, 190, .14), rgba(255, 232, 190, .03)); }
+
+/* ---------- record sliding out of its sleeve ---------- */
+.room .turntable { width: min(500px, 82vw); isolation: isolate; justify-self: center; }
+.room .turntable::before { content: ""; position: absolute; inset: 17%; z-index: -1; border-radius: 10px; pointer-events: none;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, .28), transparent 38%),
+    linear-gradient(color-mix(in srgb, var(--rm-tint, #E3B86B) 45%, transparent), color-mix(in srgb, var(--rm-tint, #E3B86B) 45%, transparent)),
+    url(../images/sunburst.jpg) center / cover;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, .55), inset 0 0 0 10px rgba(255, 244, 220, .85);
+  translate: -26% 4%; rotate: -9deg; transition: translate 1s cubic-bezier(.2, .9, .2, 1), rotate 1s cubic-bezier(.2, .9, .2, 1); }
+.room .turntable.playing::before { translate: -40% 7%; rotate: -15deg; }
+
+/* ---------- player ---------- */
+.room .controls { margin-top: 0; }
+.room .volume { margin-top: 16px; }
+
+/* ---------- vintage tuning dial ---------- */
+.room .presets { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; justify-items: stretch; width: 100%; margin-top: 34px; padding: 34px 18px 20px; border-radius: 22px;
+  background:
+    repeating-linear-gradient(90deg, rgba(74, 38, 20, .55) 0 2px, transparent 2px 20%) 18px 100% / calc(100% - 36px) 16px no-repeat,
+    repeating-linear-gradient(90deg, rgba(74, 38, 20, .35) 0 1px, transparent 1px 2%) 18px 100% / calc(100% - 36px) 9px no-repeat,
+    linear-gradient(#FBEECB, #E7C985);
+  border: 5px solid #5B3418; box-shadow: 0 0 0 2px #C99B4E, 0 18px 40px rgba(0, 0, 0, .45), inset 0 0 30px rgba(150, 95, 30, .35); }
+.room .presets h4 { position: absolute; left: 0; right: 0; top: 10px; margin: 0; text-align: center; color: #7B1E24; }
+.room .presets .preset { width: auto; justify-content: center; flex-direction: column; gap: 0; padding: 6px 4px 14px; border: 0; border-radius: 12px; background: transparent; color: #5A3320; font-size: clamp(1.3rem, 3vw, 2.3rem); transition: translate .3s, color .4s, scale .4s cubic-bezier(.3, 1.5, .5, 1); }
+.room .presets .preset span { display: none; }
+.room .presets .preset:hover { transform: none; translate: 0 -4px; color: #7B1E24; }
+.room .presets .preset[aria-pressed="true"] { color: #8E1F26; scale: 1.14; background: transparent; }
+.room .presets:not(.rm-slides) .preset[aria-pressed="true"] { background: rgba(142, 31, 38, .12); }
+
+/* the red needle that glides to the chosen year */
+.room .rm-pick { background: radial-gradient(closest-side, rgba(255, 255, 255, .85), rgba(255, 255, 255, 0)); box-shadow: none; animation: none; }
+.room .rm-pick::before { content: ""; position: absolute; left: 50%; top: -32px; width: 0; height: 0; translate: -50% 0; border: 10px solid transparent; border-top: 14px solid #B3242C; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .35)); }
+.room .rm-pick::after { content: ""; position: absolute; left: 50%; bottom: -20px; width: 4px; height: 30px; translate: -50% 0; border-radius: 4px; background: #B3242C; box-shadow: 0 0 14px 3px rgba(220, 60, 50, .6); }
+
+/* ---------- computer: two columns ---------- */
+@media (min-width: 901px) {
+  .room .room-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 1fr auto auto auto 1fr auto; justify-items: start; text-align: left;
+    grid-template-areas: ". record" "title record" "controls record" "volume record" ". record" "dial dial"; }
+  .room .decade-title { grid-area: title; text-align: left; }
+  .room .turntable { grid-area: record; align-self: center; width: min(500px, 38vw); translate: 6% 0; }
+  .room .controls { grid-area: controls; justify-content: flex-start; width: max-content; }
+  .room .volume { grid-area: volume; justify-content: flex-start; }
+  .room .presets { grid-area: dial; }
+  .room .rm-lamp { left: 73%; }
+  .room .rm-eq-left { display: none; }
+  .room .rm-eq-right { left: calc(100% + 24px); right: auto; }
+}
+
+/* ---------- zoomed out a bit, so the whole banner fits on screen ---------- */
+@media (min-width: 901px) {
+  .room > .container { zoom: .8; }
+  .rm-on .room { padding-top: 34px; padding-bottom: 70px; }
+}
+@media (max-width: 900px) {
+  .room > .container { zoom: .9; }
+}
+
+/* ---------- phone and tablet ---------- */
+@media (max-width: 900px) {
+  .room .decade-title .now, .room .decade-title .meta { margin-inline: auto; }
+  .room .turntable { width: min(330px, 74vw); translate: 8% 0; }
+  .room .presets { grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 32px 6px 18px; margin-top: 26px; }
+  .room .presets .preset { font-size: clamp(.95rem, 4vw, 1.5rem); padding-inline: 0; }
+}

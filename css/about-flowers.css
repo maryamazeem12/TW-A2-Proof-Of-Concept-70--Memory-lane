@@ -1,0 +1,42 @@
+/* =========================================================
+   Memory Lane — ABOUT page: pressed flowers on warm parchment
+   behind the Gazette and "Why it matters". To go back to the
+   photo album paper, load css/about-album.css instead.
+   ========================================================= */
+
+main > .about-intro + .section,
+main > .about-intro + .section + .section {
+  --rose: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-32 -24 64 92'%3E%3Cg id='s'%3E%3Cpath d='M0 0C7 20 0 42 9 64' fill='none' stroke='%237C7A45' stroke-width='1.6'/%3E%3Cpath d='M3 30C-15 30-22 17-22 17C-8 14 0 20 3 30ZM5 46C20 44 27 30 27 30C11 29 5 36 5 46Z' fill='%238A8A52' opacity='.85'/%3E%3Cpath d='M3 30L-18 19M5 46L23 33' stroke='%235F5E34' stroke-width='.7'/%3E%3C/g%3E%3Cg fill='%23B7536A' opacity='.82'%3E%3Cellipse cy='-11' rx='8' ry='11'/%3E%3Cellipse cy='-11' rx='8' ry='11' transform='rotate(72)'/%3E%3Cellipse cy='-11' rx='8' ry='11' transform='rotate(144)'/%3E%3Cellipse cy='-11' rx='8' ry='11' transform='rotate(216)'/%3E%3Cellipse cy='-11' rx='8' ry='11' transform='rotate(288)'/%3E%3C/g%3E%3Cpath d='M0-4V-19M4-1L18-6M2 3L11 15M-2 3L-11 15M-4-1L-18-6' stroke='%237A2A40' stroke-width='.6' opacity='.6'/%3E%3Ccircle r='4.5' fill='%23C99A3A'/%3E%3C/svg%3E");
+  --daisy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-32 -24 64 92'%3E%3Cpath d='M0 0C-8 22 2 42-7 64' fill='none' stroke='%237C7A45' stroke-width='1.4'/%3E%3Cpath d='M-3 34C13 34 19 22 19 22C5 19-2 25-3 34Z' fill='%238A8A52' opacity='.85'/%3E%3Cg fill='%23D9A441' opacity='.85'%3E%3Cellipse cy='-12' rx='3.6' ry='10'/%3E%3Cellipse cy='-12' rx='3.6' ry='10' transform='rotate(36)'/%3E%3Cellipse cy='-12' rx='3.6' ry='10' transform='rotate(72)'/%3E%3Cellipse cy='-12' rx='3.6' ry='10' transform='rotate(108)'/%3E%3Cellipse cy='-12' rx='3.6' ry='10' transform='rotate(144)'/%3E%3Cellipse cy='-12' rx='3.6' ry='10' transform='rotate(180)'/%3E%3Cellipse cy='-12' rx='3.6' ry='10' transform='rotate(216)'/%3E%3Cellipse cy='-12' rx='3.6' ry='10' transform='rotate(252)'/%3E%3Cellipse cy='-12' rx='3.6' ry='10' transform='rotate(288)'/%3E%3Cellipse cy='-12' rx='3.6' ry='10' transform='rotate(324)'/%3E%3C/g%3E%3Ccircle r='6' fill='%238A5A28'/%3E%3C/svg%3E");
+  --violet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-32 -40 64 92'%3E%3Cpath d='M0 48C-3 24 6 2 0-30M1 16C10 8 14-2 15-12M0 28C-10 20-13 10-14 2' fill='none' stroke='%237C7A45' stroke-width='1.2'/%3E%3Cg fill='%238E6A9E' opacity='.82'%3E%3Ccircle cy='-33' r='5'/%3E%3Ccircle cx='-6' cy='-24' r='5.5'/%3E%3Ccircle cx='5' cy='-19' r='5'/%3E%3Ccircle cx='-3' cy='-11' r='4'/%3E%3Ccircle cx='15' cy='-15' r='5'/%3E%3Ccircle cx='11' cy='-6' r='4'/%3E%3Ccircle cx='-14' cy='0' r='5'/%3E%3Ccircle cx='-8' cy='7' r='3.5'/%3E%3C/g%3E%3Cpath d='M0 40C14 38 18 26 18 26C6 26 0 32 0 40Z' fill='%238A8A52' opacity='.85'/%3E%3C/svg%3E");
+  position: relative;
+  isolation: isolate;
+  background-color: #F0E4C8;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cg stroke='%238A6A40' stroke-width='.8' opacity='.2' fill='none'%3E%3Cpath d='M12 22q6 2 9 8M96 48q-7 1-12 7M151 31q2 7 9 8M33 77q8-1 11-7M128 86q-2 8 3 13M71 112q7 3 14 0M19 139q4-6 11-5M143 172q-6-4-13-2M52 166q1-6 6-9'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(ellipse 75% 70% at 50% 45%, rgba(255, 250, 236, .8), transparent 75%);
+}
+
+/* each bloom is held down with a strip of old tape */
+main > .about-intro + .section > .album-corner,
+main > .about-intro + .section + .section > .album-corner { position: absolute; z-index: -1; width: 112px; height: 160px; pointer-events: none; background: var(--bloom) center / contain no-repeat; filter: drop-shadow(1px 2px 1px rgba(90, 60, 30, .25)); }
+.album-corner::after { content: ""; position: absolute; left: 30%; top: 62%; width: 48px; height: 17px; rotate: -24deg; background: rgba(226, 204, 150, .68); box-shadow: 0 1px 2px rgba(90, 60, 30, .18); }
+.album-corner.tl { --bloom: var(--rose); left: 14px; top: 56px; rotate: -20deg; }
+.album-corner.tr { --bloom: var(--violet); right: 14px; top: 190px; rotate: 16deg; }
+.album-corner.bl { --bloom: var(--daisy); left: 16px; bottom: 36px; rotate: 14deg; }
+.album-corner.br { --bloom: var(--rose); right: 18px; bottom: 62px; rotate: -18deg; }
+/* two smaller sprigs further along the margins */
+main > .about-intro + .section::before, main > .about-intro + .section + .section::before { content: ""; position: absolute; z-index: -1; width: 66px; height: 100px; pointer-events: none; background: center / contain no-repeat; opacity: .85; }
+main > .about-intro + .section::before { background-image: var(--daisy); left: 34px; bottom: 60px; rotate: 24deg; }
+main > .about-intro + .section + .section::before { background-image: var(--violet); right: 46px; top: 4px; rotate: -30deg; }
+
+/* narrow screens: smaller and tucked into the edges, clear of the words */
+@media (max-width: 1100px) {
+  main > .about-intro + .section > .album-corner, main > .about-intro + .section + .section > .album-corner { width: 58px; height: 84px; }
+  .album-corner::after { width: 26px; height: 10px; }
+  .album-corner.tl { left: -6px; top: -4px; }
+  .album-corner.tr { right: -4px; top: -6px; }
+  .album-corner.bl { left: -6px; bottom: -10px; }
+  .album-corner.br { right: -4px; bottom: -8px; }
+  main > .about-intro + .section::before, main > .about-intro + .section + .section::before { display: none; }
+}

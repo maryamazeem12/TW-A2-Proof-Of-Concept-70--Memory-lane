@@ -1,0 +1,85 @@
+/* =========================================================
+   Memory Lane — MEMORY DIARY, the memory wall (bigger, richer look).
+   To switch it off, remove the link to this file in diary.html.
+   ========================================================= */
+
+/* ---------- the wall: green wallpaper, pools of lamp light, soft edges ---------- */
+.wall {
+  background:
+    radial-gradient(ellipse 420px 340px at 16% 34%, rgba(255, 224, 150, .20), transparent 70%),
+    radial-gradient(ellipse 420px 340px at 50% 30%, rgba(255, 224, 150, .16), transparent 70%),
+    radial-gradient(ellipse 420px 340px at 84% 34%, rgba(255, 224, 150, .20), transparent 70%),
+    radial-gradient(ellipse 420px 340px at 30% 82%, rgba(255, 224, 150, .13), transparent 70%),
+    radial-gradient(ellipse 420px 340px at 72% 84%, rgba(255, 224, 150, .13), transparent 70%),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, .028) 0 2px, transparent 2px 30px),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, .028) 0 2px, transparent 2px 30px),
+    radial-gradient(circle at 30% 20%, #46502B, #2A301C 75%);
+  box-shadow: inset 0 0 120px rgba(10, 14, 6, .55);
+}
+
+/* no white light effects on the wall: no passing beam, no shine across
+   the photos, no camera flash */
+.wall .dx-beam-clip, .wall .da-shine, .wall .dm-flash { display: none !important; }
+
+/* ---------- bigger snapshots ---------- */
+.rope-row { gap: 40px; padding-top: 58px; margin-top: 36px; }
+/* four snapshots share each rope, as big as the row allows */
+@media (min-width: 601px) {
+  .wall .rope-row { flex-wrap: nowrap; gap: clamp(16px, 2.6vw, 34px); justify-content: center; }
+  .wall .memory, .wall .memory.selected { width: calc((100% - 3 * clamp(16px, 2.6vw, 34px)) / 4); max-width: 290px; flex: 0 0 auto; }
+  .wall .pin-new { width: calc((100% - 3 * clamp(16px, 2.6vw, 34px)) / 4); max-width: 290px; flex: 0 0 auto; font-size: 1.4rem; }
+}
+
+/* twine rope with little knots of light */
+.wall .rope-row > svg path { stroke: #E8CB92; stroke-width: 3.5px; stroke-dasharray: 7 2; filter: drop-shadow(0 7px 4px rgba(0, 0, 0, .4)); }
+/* the rope carries on, in the same direction, all the way to both edges of the screen */
+.wall .rope-row::before, .wall .rope-row::after { content: ""; position: absolute; top: 4px; height: 3.5px; width: 70vw; pointer-events: none;
+  background: repeating-linear-gradient(90deg, #E8CB92 0 7px, transparent 7px 9px); filter: drop-shadow(0 7px 4px rgba(0, 0, 0, .4)); }
+.wall .rope-row::after { left: 90%; transform-origin: left center; rotate: -8.6deg; }
+.wall .rope-row::before { left: calc(-10% - 70vw); transform-origin: right center; rotate: 8.6deg; }
+.wall .bulb { width: 13px; height: 18px; border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%; box-shadow: 0 0 18px 7px rgba(255, 200, 100, .5); }
+.wall .bulb:nth-of-type(3n+1) { background: #FFE08A; }
+.wall .bulb:nth-of-type(3n+2) { background: #FFB27A; box-shadow: 0 0 18px 7px rgba(255, 150, 90, .5); }
+.wall .bulb:nth-of-type(3n) { background: #FFE9C8; box-shadow: 0 0 18px 7px rgba(255, 235, 190, .5); }
+
+/* ---------- the polaroid itself ---------- */
+.wall .memory .polaroid {
+  padding: 14px 14px 18px; border-radius: 3px;
+  background: linear-gradient(165deg, #FFFEFA, #F8F1E2);
+  box-shadow: 0 2px 0 rgba(255, 255, 255, .6) inset, 0 18px 30px rgba(0, 0, 0, .42), 0 3px 6px rgba(0, 0, 0, .3);
+}
+.wall .memory .polaroid::before { content: ""; position: absolute; left: 14px; right: 14px; top: 14px; aspect-ratio: 1; pointer-events: none; box-shadow: inset 0 0 34px rgba(70, 40, 15, .32), inset 0 0 0 1px rgba(70, 40, 15, .12); }
+.wall .memory .polaroid img { filter: sepia(.12) saturate(1.05); }
+.wall .memory .polaroid figcaption { font-size: 1.55rem; margin-top: 10px; line-height: 1.05; }
+.wall .memory .polaroid small { margin-top: 4px; font-size: .62rem; }
+.wall .memory:nth-child(even) .polaroid { background: linear-gradient(165deg, #FFFDF4, #F4EAD2); }
+
+/* wooden clothes peg */
+.wall .memory .peg { top: -22px; width: 16px; height: 42px; border-radius: 4px 4px 7px 7px; background: linear-gradient(90deg, #B98B4F, #E2BC83 45%, #B98B4F); box-shadow: 0 5px 8px rgba(0, 0, 0, .4); }
+.wall .memory .peg::after { content: ""; position: absolute; left: 50%; top: 52%; width: 2px; height: 40%; translate: -50% 0; background: rgba(60, 35, 10, .5); border-radius: 1px; }
+
+/* washi tape for the decade */
+.wall .memory .decade-tape { top: -8px; right: -16px; padding: 4px 14px 3px; font-size: 1.05rem; rotate: 7deg; color: #5A1418;
+  background: repeating-linear-gradient(135deg, #F5D78F 0 7px, #EBBF6A 7px 14px);
+  clip-path: polygon(0 12%, 4% 0, 8% 14%, 12% 0, 100% 0, 96% 50%, 100% 100%, 12% 100%, 8% 86%, 4% 100%, 0 88%, 3% 50%);
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .3)); }
+
+/* the open story: lined paper with a pin */
+.wall .memory .note-card { font-size: 1.2rem; padding: 18px 18px 14px; border-radius: 3px; outline: 0;
+  background: repeating-linear-gradient(transparent 0 27px, rgba(150, 110, 70, .16) 27px 28px), linear-gradient(#FFFBF0, #F6EBD2);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, .45); }
+.wall .memory.selected .polaroid { box-shadow: 0 0 0 4px #F4D58E, 0 0 44px 8px rgba(255, 214, 130, .6), 0 22px 34px rgba(0, 0, 0, .45); }
+
+/* the "pin a new memory" card matches */
+.wall .pin-new { border-width: 3px; border-radius: 4px; background: rgba(255, 255, 255, .06); }
+.wall .pin-new:hover { background: rgba(255, 255, 255, .14); }
+
+/* heading and caption */
+.wall h2 { font-size: clamp(2.4rem, 5vw, 3.8rem); text-shadow: 0 4px 18px rgba(0, 0, 0, .35); }
+.wall .container > .note { text-shadow: 0 2px 8px rgba(0, 0, 0, .4); }
+
+@media (max-width: 600px) {
+  .wall .memory .polaroid { padding: 10px 10px 14px; }
+  .wall .memory .polaroid::before { left: 10px; right: 10px; top: 10px; }
+  .wall .memory .polaroid figcaption { font-size: 1.2rem; }
+}

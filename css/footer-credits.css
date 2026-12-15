@@ -1,0 +1,72 @@
+/* =========================================================
+   Memory Lane — footer "end credits", on every page.
+   Animation only. Goes with js/footer-credits.js, which adds
+   .fc-on to the footer (nothing here applies without it).
+   To switch off on a page, remove both lines from its HTML.
+   ========================================================= */
+
+/* ---- a warm cinema-screen glow rising from the bottom ---- */
+.fc-glow { position: absolute; left: 0; right: 0; bottom: 0; height: 85%; pointer-events: none; opacity: 0;
+  background: radial-gradient(75% 100% at 50% 100%, rgba(255, 196, 120, .2), rgba(255, 170, 90, .06) 55%, transparent 75%);
+  transition: opacity 2.4s ease-out; }
+.fc-lit .fc-glow { opacity: 1; animation: fc-glow 9s ease-in-out 2.4s infinite alternate; }
+@keyframes fc-glow { to { opacity: .65; } }
+
+/* ---- fairy lights: the wire sways in a light breeze ---- */
+.fc-on .ft-lights { transform-origin: 50% 0; animation: fc-sway 7s ease-in-out infinite alternate; }
+@keyframes fc-sway { from { transform: translateY(0) scaleY(1); } to { transform: translateY(1.5px) scaleY(1.05); } }
+.fc-on .ft-bulb { transition: filter .5s, box-shadow .5s; }
+.fc-on .ft-bulb.fc-near { filter: brightness(1.35); box-shadow: 0 0 14px 5px rgba(255, 214, 140, .6); }
+.fc-spark { position: absolute; width: 4px; height: 4px; border-radius: 50%; pointer-events: none; z-index: 5;
+  background: #FFF0C4; box-shadow: 0 0 6px 2px rgba(255, 210, 130, .7); }
+
+/* ---- "Memory Lane": written by a gold pen, then a shimmer ---- */
+.site-footer.fc-on .brand-name { clip-path: none; transition: none; position: relative; }
+.fc-l { display: inline-block; transition: translate .5s cubic-bezier(.3, 1.4, .5, 1); }
+.fc-pen { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.fc-pen text { font: inherit; }
+.fc-pen .fc-ink { fill: none; stroke: #F3D28C; stroke-width: .7; stroke-linecap: round; stroke-linejoin: round; }
+.fc-pen .fc-shine { fill: url(#fc-shine-grad); }
+@media (hover: hover) and (pointer: fine) {
+  .fc-on .brand-name:hover .fc-l { translate: 0 -4px; }
+}
+
+/* ---- film strip ---- */
+/* the sprocket holes travel with the film (same look as before) */
+.fc-on .fm-strip::before, .fc-on .fm-strip::after { opacity: 0; }
+.fc-on .fm-reel { position: relative; }
+.fc-on .fm-reel::before, .fc-on .fm-reel::after { content: ""; position: absolute; left: 0; right: 0; height: 8px; pointer-events: none;
+  background: repeating-linear-gradient(90deg, rgba(233, 191, 110, .65) 0 9px, transparent 9px 22.75px); }
+.fc-on .fm-reel::before { top: -14px; }
+.fc-on .fm-reel::after { bottom: -14px; }
+@media (max-width: 600px) {
+  .fc-on .fm-reel::before, .fc-on .fm-reel::after { background: repeating-linear-gradient(90deg, rgba(233, 191, 110, .65) 0 9px, transparent 9px 23px); }
+}
+/* hovering slows the film (the script eases it) instead of stopping it */
+.site-footer.fc-on .fm-strip:hover .fm-reel { animation-play-state: running; }
+.fc-on .fm-frame { transition: translate .6s cubic-bezier(.3, 1.3, .5, 1), box-shadow .6s; }
+.fc-on .fm-frame:hover { translate: 0 -6px; box-shadow: 0 0 16px 3px rgba(243, 206, 126, .45); }
+/* soft projector grain over the photos */
+.fc-grain { position: absolute; inset: 0; pointer-events: none; opacity: .14; mix-blend-mode: overlay;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: fc-grain 1.2s steps(4) infinite; }
+@keyframes fc-grain { 25% { background-position: -40px 20px; } 50% { background-position: 30px -30px; } 75% { background-position: -20px -50px; } }
+/* a thin projector beam sweeps across now and then */
+.fc-beam { position: absolute; top: -10%; bottom: -10%; left: 0; width: 150px; pointer-events: none; mix-blend-mode: screen; transform: skewX(-18deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 228, 175, .2), transparent); translate: -300px 0; animation: fc-beam 15s ease-in-out 4s infinite; }
+@keyframes fc-beam { 0%, 60% { translate: -300px 0; } 100% { translate: calc(100vw + 300px) 0; } }
+
+/* ---- the "Play music" button breathes softly when idle ---- */
+.am-music { transition: translate .45s cubic-bezier(.3, 1.3, .5, 1); }
+.fc-music .am-music:not(.is-playing) { animation: fc-breathe 4.5s ease-in-out infinite; }
+@keyframes fc-breathe {
+  0%, 100% { box-shadow: 0 8px 22px rgba(43, 22, 14, .28), 0 0 0 0 rgba(227, 184, 107, 0); }
+  50% { box-shadow: 0 8px 22px rgba(43, 22, 14, .28), 0 0 18px 3px rgba(227, 184, 107, .45); }
+}
+
+/* ---- everything in the footer rests while it is off screen ---- */
+.site-footer.fc-idle *, .site-footer.fc-idle *::before, .site-footer.fc-idle *::after { animation-play-state: paused !important; }
+
+html.no-motion .fc-glow, html.no-motion .fc-beam, html.no-motion .fc-grain, html.no-motion .fc-pen { display: none; }
+html.no-motion .am-music { animation: none; }
+@media (prefers-reduced-motion: reduce) { .fc-beam, .fc-grain, .fc-pen { display: none; } .am-music { animation: none !important; } }
