@@ -44,7 +44,7 @@
   ov.className = "hl-launch";
   ov.setAttribute("role", "dialog");
   ov.setAttribute("aria-modal", "true");
-  ov.setAttribute("aria-label", "Welcome to Memory Lane. Drop the needle to enter.");
+  ov.setAttribute("aria-label", "Welcome to Memory Lane. Spin the record back to 1950 to enter.");
   const caption = "SIDE A — NOW PLAYING";
   let dust = "", rings = "", notes = "";
   for (let i = 0; i < 26; i++) dust += '<i class="hl-mote" style="left:' + rand(8, 92).toFixed(1) + "%;top:" + rand(8, 92).toFixed(1) + "%;--s:" + rand(1.5, 4).toFixed(1) + 'px"></i>';
@@ -352,7 +352,9 @@
     if (spin.paused()) respin(0.6);
 
     const quick = !withMusic;
-    const tl = gsap.timeline({ defaults: { ease: "power3.out" }, onComplete: finish });
+    // force3D:false keeps everything as flat 2D drawing, so the browser redraws it crisp at every size (no blurry stretched bitmap)
+    gsap.set(stage, { rotationX: 0, rotationY: 0, transformPerspective: 0 });
+    const tl = gsap.timeline({ defaults: { ease: "power3.out", force3D: false }, onComplete: finish });
     tl.to([cta, guide, quietBtn, q(".hl-dust")], { opacity: 0, duration: 0.3 }, 0)
       .to(stage, { rotation: 0, duration: 0.3 }, 0)
       .to(arm, { rotation: ON_RECORD, duration: quick ? 0.3 : 0.45, ease: "power2.inOut" }, 0)
@@ -394,16 +396,16 @@
       photos.forEach((p, i) => {
         const ang = (i * 2.4) + rand(-0.4, 0.4), far = Math.max(innerWidth, innerHeight) * rand(0.6, 0.85), t = timeFor(MEMORIES[i][1]);
         tl.fromTo(p,
-          { opacity: 0, scale: 0.05, x: 0, y: 0, rotation: rand(-70, 70), filter: "sepia(1) brightness(1.3)" },
-          { opacity: 1, scale: rand(1.3, 2), x: Math.cos(ang) * far, y: Math.sin(ang) * far, rotation: rand(-18, 18), filter: "sepia(.3) brightness(1)",
+          { opacity: 0, scale: 0.05, x: 0, y: 0, rotation: rand(-70, 70), filter: "sepia(1) brightness(1.2)" },
+          { opacity: 1, scale: rand(0.95, 1.25), x: Math.cos(ang) * far, y: Math.sin(ang) * far, rotation: rand(-18, 18), filter: "sepia(.3) brightness(1)",
             duration: 1.25, ease: "power3.in" }, t)
           .to(p, { opacity: 0, duration: 0.3, ease: "power1.in" }, t + 0.95);
       });
       // big gold decade titles rush past in the middle: 1990s, 1980s ... 1950s
       decades.forEach((d, i) => {
         const t = timeFor(1995 - i * 10);
-        tl.fromTo(d, { opacity: 0, scale: 0.25, filter: "blur(6px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.35, ease: "power2.out" }, t)
-          .to(d, { opacity: 0, scale: 3.2, filter: "blur(8px)", duration: 0.4, ease: "power2.in" }, t + 0.38);
+        tl.fromTo(d, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.24, ease: "power2.out" }, t)   // one title at a time
+          .to(d, { opacity: 0, scale: 1.6, duration: 0.24, ease: "power2.in" }, t + 0.27);
       });
       at = T + DIVE + 0.15;
       tl.to(flash, { opacity: 1, duration: 0.22, ease: "power2.in" }, at - 0.2)                 // a burst of warm light...
