@@ -12,13 +12,30 @@
   cursor: pointer; overflow: hidden;
   -webkit-user-select: none; user-select: none;
 }
-/* soft warm glow behind the record, like a lamp just switched on */
-.hl-launch::before {
-  content: ""; position: absolute; left: 50%; top: 50%;
-  width: 120vmin; height: 120vmin; translate: -50% -50%; border-radius: 50%;
-  background: radial-gradient(circle, rgba(227, 184, 107, .2) 0%, rgba(227, 184, 107, .06) 38%, transparent 66%);
+/* warm lamp glow behind the record: flickers on at the start */
+.hl-glow {
+  position: absolute; left: 50%; top: 50%; width: 130vmin; height: 130vmin; margin: -65vmin 0 0 -65vmin; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 206, 128, .34) 0%, rgba(227, 184, 107, .12) 30%, rgba(227, 184, 107, .04) 50%, transparent 68%);
   pointer-events: none;
 }
+/* dust floating in the lamp light */
+.hl-dust { position: absolute; inset: 0; pointer-events: none; }
+.hl-mote {
+  position: absolute; width: var(--s); height: var(--s); border-radius: 50%;
+  background: #f6d9a0; box-shadow: 0 0 6px 1px rgba(246, 217, 160, .7);
+}
+/* gold sound rings that ripple out of the grooves on the needle drop */
+.hl-ring {
+  position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  border: 1.5px solid rgba(240, 205, 140, .9); box-shadow: 0 0 18px rgba(227, 184, 107, .45);
+}
+/* music notes that spiral off the record */
+.hl-notes { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
+.hl-note {
+  position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; color: #f0cd8c;
+  filter: drop-shadow(0 0 6px rgba(240, 205, 140, .8));
+}
+.hl-note svg { width: 100%; height: 100%; display: block; }
 
 .hl-stage { position: relative; width: min(58vmin, 440px); aspect-ratio: 1; will-change: transform, opacity; }
 
@@ -37,8 +54,13 @@
   box-shadow: 0 0 0 3px #7B1E24 inset, 0 0 0 5px rgba(123, 30, 36, .25) inset;
   color: #7B1E24;
 }
+.hl-label { grid-template-rows: auto auto; justify-items: center; }
+.hl-label b { grid-area: 1 / 1; align-self: center; }
 .hl-label b { font-family: "Pinyon Script", cursive; font-weight: 400; font-size: clamp(16px, 3.4vmin, 27px); line-height: 1; }
-.hl-label small { font-family: "Special Elite", monospace; font-size: clamp(6px, 1.05vmin, 9px); letter-spacing: .22em; margin-top: .45em; }
+/* the decade counter that winds back before the name appears */
+.hl-yearbox { position: absolute; inset: 33.5%; display: grid; place-items: center; padding-bottom: 16%; pointer-events: none; color: #7B1E24; } /* sits above the spindle hole */
+.hl-yearbox .hl-year { display: block; font-family: "Oswald", sans-serif; font-weight: 700; font-size: clamp(14px, 3.3vmin, 27px); line-height: 1; letter-spacing: .06em; opacity: 0; }
+.hl-label small { grid-area: 2 / 1; font-family: "Special Elite", monospace; font-size: clamp(6px, 1.05vmin, 9px); letter-spacing: .22em; margin-top: .45em; }
 .hl-label::after { /* spindle hole */
   content: ""; position: absolute; left: 50%; top: 50%; width: 7%; height: 7%; translate: -50% -50%;
   border-radius: 50%; background: #0d0304; box-shadow: 0 0 0 1px #6e4e1f;
