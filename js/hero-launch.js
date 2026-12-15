@@ -82,12 +82,10 @@
       "</svg>" +
       '<p class="hl-caption" aria-hidden="true">' + caption.split("").map((c) => "<span>" + (c === " " ? "&nbsp;" : c) + "</span>").join("") + "</p>" +
       '<div class="hl-cta">' +
-        // a quiet line between two fine gold rules
-        '<p class="hl-tip"><span>spin the record backwards</span><i>or tap the sign</i></p>' +
-        // ...or a retro neon sign that flickers on: tap it to go back
-        '<button type="button" class="hl-drop" aria-label="Or take me back to ' + TO + '">' +
-          '<span class="hl-neon" aria-hidden="true"><span class="hl-neon-script">Take me back</span><span class="hl-neon-year">to <b>' + TO + "</b></span></span>" +
-        "</button>" +    "</div>" +
+        '<p class="hl-tip">Grab the record and spin it backwards</p>' +
+        '<button type="button" class="hl-drop"><span class="hl-drop-dot" aria-hidden="true"></span>or take me back to ' + TO + "</button>" +
+      "</div>" +
+    "</div>" +
     '<button type="button" class="hl-quiet">Enter quietly</button>';
   const rim = document.createElement("div");
   rim.className = "hl-rim"; rim.setAttribute("aria-hidden", "true");
@@ -201,7 +199,7 @@
   motes.forEach((m) => gsap.to(m, { x: rand(-40, 40), y: rand(-60, -10), duration: rand(3, 5), ease: "sine.inOut", repeat: -1, yoyo: true }));
 
   /* ---------- Acts 1 + 2: the lamp flickers on, the record rolls in like a wheel, then it waits ---------- */
-  const intro = gsap.timeline({ defaults: { ease: "power3.out" }, onComplete: invite });
+  const intro = gsap.timeline({ defaults: { ease: "power3.out", force3D: false }, onComplete: invite });
   intro.to(glow, { keyframes: [{ opacity: 0.55, duration: 0.07 }, { opacity: 0.08, duration: 0.09 }, { opacity: 0.8, duration: 0.06 }, { opacity: 0.3, duration: 0.12 }, { opacity: 1, duration: 0.3 }], ease: "none" }, 0.1)
     .to(motes, { opacity: () => rand(0.35, 0.9), duration: 0.8, stagger: 0.02 }, 0.35)
     // rolls in from the left, overshoots a touch, rocks back and settles
@@ -244,7 +242,7 @@
       whenYr.textContent = yr;
       if (Math.floor(yr / 10) !== Math.floor(lastYr / 10)) { // a new decade: click, pop, new photo behind
         tick();
-        gsap.fromTo(whenYr, { scale: 1.22, color: "#fff4dc" }, { scale: 1, color: "#f0cd8c", duration: 0.45, ease: "back.out(3)", overwrite: true });
+        gsap.fromTo(whenYr, { scale: 1.22, color: "#fff4dc" }, { scale: 1, color: "#f0cd8c", duration: 0.45, ease: "back.out(3)", overwrite: true, force3D: false });
       }
       lastYr = yr;
     }
@@ -260,7 +258,7 @@
   function arrive() { // 1950: the year flares, then the needle drops by itself
     arrivedAt1950 = true; spinning = false;
     if (scr) scr.g.gain.setTargetAtTime(0, actx.currentTime, 0.05);
-    gsap.fromTo(whenYr, { scale: 1.6, textShadow: "0 0 30px rgba(255,214,140,.9)" }, { scale: 1, textShadow: "0 0 0 rgba(0,0,0,0)", duration: 0.7, ease: "expo.out" });
+    gsap.fromTo(whenYr, { scale: 1.6, textShadow: "0 0 30px rgba(255,214,140,.9)" }, { scale: 1, textShadow: "0 0 0 rgba(0,0,0,0)", duration: 0.7, ease: "expo.out", force3D: false });
     drop(true);
   }
 
