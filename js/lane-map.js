@@ -116,6 +116,8 @@
       return [p[0] + (ty / l) * wob, p[1] - (tx / l) * wob];
     });
   })();
+  const TRACK = (() => { const cx = 600, cy = 410; return COAST0.map(([x, y]) => [cx + (x - cx) * 0.88, cy + (y - cy) * 0.86]); })();
+  const trackD = dense([TRACK[TRACK.length - 1], ...TRACK, TRACK[0], TRACK[1]], 6);
   const insideC = (x, y) => {
     let ok = false;
     for (let i = 0, j = COAST.length - 1; i < COAST.length; j = i++) {
@@ -145,6 +147,7 @@
     h = 1.7 + (h - 1.7) * smoothstep(0, 70, dc);                              // land slopes down to the shore
     const dl = distTo(laneD, px, py);
     h -= (h - base * 0.8) * 0.65 * (1 - smoothstep(18, 80, dl));               // the lane keeps to gentle ground
+    h -= (h - base * 0.75) * 0.85 * (1 - smoothstep(10, 46, distTo(trackD, px, py)));   // and so does the railway
     for (const p of PLACES) { const d = Math.hypot(p.x - px, p.y - py); if (d < 60) h += (base * 0.85 - h) * (1 - smoothstep(18, 60, d)) * 0.8; }
     const dr = Math.min(distTo(riverD[0], px, py), distTo(riverD[1], px, py));
     const lake = Math.hypot((px - 544) / 62, (py - 318) / 32);
@@ -214,14 +217,14 @@
     const mx = x * 0.75, my = y * 0.75;
     const field = vn(mx / 14, my / 9), patch = vn(mx / 55 + 9, my / 55 + 9), fine = vn(mx / 2.2, my / 2.2), grain = vn(x / 1.1, y / 1.1);
     const tint = vn(mx / 30 + 50, my / 30 + 50);
-    let c = mix([86, 110, 50], [122, 138, 66], field);                                        // meadow, varying softly
-    c = mix(c, [156, 148, 92], smoothstep(0.62, 0.82, tint) * 0.55);                           // dry, golden patches
-    c = mix(c, [64, 90, 40], smoothstep(0.32, 0.12, tint) * 0.5);                              // lush, damp hollows
+    let c = mix([62, 124, 42], [100, 158, 56], field);                                        // meadow, varying softly
+    c = mix(c, [138, 160, 74], smoothstep(0.62, 0.82, tint) * 0.35);                           // dry, golden patches
+    c = mix(c, [44, 102, 36], smoothstep(0.32, 0.12, tint) * 0.5);                              // lush, damp hollows
     c = mix(c, [c[0] * 0.92, c[1] * 0.95, c[2] * 0.9], vn(mx / 1.4, my / 1.4) * 0.6);          // grass tufts
     c = mix(c, [62, 90, 44], smoothstep(0.45, 0.78, patch));                                 // darker woods
 
     c = mix(c, [74, 86, 52], smoothstep(0.35, 1.1, s) * 0.35);                                 // shaded slopes
-    c = mix(c, [96, 112, 66], smoothstep(4, 7, h) * 0.6);                                      // higher meadows
+    c = mix(c, [78, 118, 54], smoothstep(4, 7, h) * 0.6);                                      // higher meadows
     c = mix(c, mix([124, 116, 104], [92, 86, 78], vn(x / 3, y / 12)), smoothstep(0.6, 1.3, s) * smoothstep(2.5, 5, h));   // rock faces with strata
     c = mix(c, [150, 140, 122], smoothstep(5.5, 7.5, h) * 0.6);
     c = mix(c, [236, 240, 244], smoothstep(7, 9, h + fine * 1.6) * (1 - smoothstep(1.6, 2.6, s) * 0.5));   // snow
@@ -233,6 +236,9 @@
   // the dirt path under the glowing lane
   tctx.setTransform(TW / 1200, 0, 0, TH / 760, 0, 0);
   tctx.lineCap = tctx.lineJoin = "round";
+  [[10, "rgba(70,62,54,.55)"], [6, "rgba(128,118,104,.9)"]].forEach(([w, col]) => {
+    tctx.beginPath(); trackD.forEach(([a, b], k) => { k ? tctx.lineTo(a, b) : tctx.moveTo(a, b); }); tctx.closePath(); tctx.lineWidth = w; tctx.strokeStyle = col; tctx.stroke();
+  });
   [[11, "rgba(120,100,62,.55)"], [6, "rgba(214,196,150,.85)"]].forEach(([w, col]) => {
     tctx.beginPath(); laneD.forEach(([a, b], k) => { k ? tctx.lineTo(a, b) : tctx.moveTo(a, b); }); tctx.lineWidth = w; tctx.strokeStyle = col; tctx.stroke();
   });
@@ -404,7 +410,7 @@
   for (let tries = 0; spots.length < 1900 && tries < 40000; tries++) {
     const px2 = 20 + rnd() * 1160, py2 = 10 + rnd() * 740, x = toX(px2), z = toZ(py2), h = hAt(x, z);
     const s = Math.hypot(hAt(x + 0.5, z) - hAt(x - 0.5, z), hAt(x, z + 0.5) - hAt(x, z - 0.5));
-    if (!insideC(px2, py2) || distTo(COAST, px2, py2) < 14) continue;
+    if (!insideC(px2, py2) || distTo(COAST, px2, py2) < 14 || distTo(trackD, px2, py2) < 14) continue;
     if (h < WATER + 0.5 || h > 6.2 || s > 1.4) continue;
     if (fbm(px2 / 110 + 5, py2 / 110 + 5, 3) < 0.52 && rnd() > 0.04) continue;
     if (distTo(laneD, px2, py2) < 18) continue;
@@ -501,6 +507,79 @@
     const bob = walker.going ? Math.abs(Math.cos(walker.step)) * 0.04 : 0;
     gran.position.y += bob; gran.rotation.z = walker.going ? s * 0.04 : 0;
   }
+
+  /* ---------- the railway and its little steam train ---------- */
+  const NT = 900, railPts = [], railTan = [];
+  { const base = new T.CatmullRomCurve3(TRACK.map(([a, b]) => new T.Vector3(toX(a), 0, toZ(b))), true, "centripetal");
+    for (let k = 0; k < NT; k++) { const p = base.getPointAt(k / NT); p.userData = hAt(p.x, p.z) < WATER + 0.25; p.y = Math.max(hAt(p.x, p.z), WATER + 0.75) + 0.08; railPts.push(p); } }
+  const railCurve = new T.CatmullRomCurve3(railPts, true), railLen = railCurve.getLength();
+  for (let k = 0; k < NT; k++) railTan.push(railCurve.getTangentAt(k / NT));
+  const steel = new T.MeshStandardMaterial({ color: 0x8a8580, metalness: 0.8, roughness: 0.35 });
+  [-0.24, 0.24].forEach((o) => {
+    const pts = railPts.map((p, k) => new T.Vector3(p.x - railTan[k].z * o, p.y + 0.1, p.z + railTan[k].x * o));
+    const m = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts, true), NT * 2, 0.035, 5, true), steel); m.castShadow = true; world.add(m);
+  });
+  { const n = Math.floor(railLen / 0.42), sl = new T.InstancedMesh(new T.BoxGeometry(0.78, 0.08, 0.16), M(0x5a4030), n), o = new T.Object3D();
+    const deckList = [];
+    for (let k = 0; k < n; k++) { const u = k / n, p = railCurve.getPointAt(u), tg = railCurve.getTangentAt(u); o.position.set(p.x, p.y + 0.04, p.z); o.rotation.set(0, Math.atan2(tg.x, tg.z), 0); o.updateMatrix(); sl.setMatrixAt(k, o.matrix); if (hAt(p.x, p.z) < WATER + 0.25) deckList.push(o.matrix.clone()); }
+    sl.castShadow = sl.receiveShadow = true; world.add(sl);
+    if (deckList.length) {   // a stone viaduct where the line crosses the river
+      const dk = new T.InstancedMesh(new T.BoxGeometry(1.3, 0.5, 0.44), M(0xb5a58a), deckList.length);
+      deckList.forEach((mx, k) => { const m2 = mx.clone(); m2.multiply(new T.Matrix4().makeTranslation(0, -0.3, 0)); dk.setMatrixAt(k, m2); });
+      dk.castShadow = dk.receiveShadow = true; world.add(dk);
+      [0.2, 0.5, 0.8].forEach((f) => { const mx = deckList[Math.floor(deckList.length * f)], pp = new T.Vector3().setFromMatrixPosition(mx);
+        const pier = new T.Mesh(new T.CylinderGeometry(0.32, 0.4, pp.y - WATER + 0.6, 10), M(0xa8977c)); pier.position.set(pp.x, (pp.y + WATER) / 2 - 0.5, pp.z); pier.castShadow = true; world.add(pier); });
+    }
+  }
+  const tpart = (g, geo, col, x, y, z, rx) => { const m = new T.Mesh(geo, M(col)); m.position.set(x, y, z); if (rx) m.rotation.x = rx; m.castShadow = true; g.add(m); return m; };
+  const wheels = (g, zs, col) => zs.forEach((z) => [-0.3, 0.3].forEach((x) => { const w = tpart(g, new T.CylinderGeometry(0.17, 0.17, 0.07, 14), col, x, 0.2, z); w.rotation.z = Math.PI / 2; }));
+  const loco = new T.Group();
+  tpart(loco, new T.BoxGeometry(0.62, 0.14, 1.9), 0x1c1c1e, 0, 0.32, 0);                               // frame
+  tpart(loco, new T.CylinderGeometry(0.3, 0.3, 1.15, 18), 0x1f4d3a, 0, 0.66, 0.3, Math.PI / 2);         // green boiler
+  tpart(loco, new T.CylinderGeometry(0.31, 0.31, 0.12, 18), 0xc9a24a, 0, 0.66, 0.5, Math.PI / 2);       // brass bands
+  tpart(loco, new T.CylinderGeometry(0.31, 0.31, 0.12, 18), 0xc9a24a, 0, 0.66, 0.05, Math.PI / 2);
+  tpart(loco, new T.CylinderGeometry(0.32, 0.32, 0.16, 18), 0x222224, 0, 0.66, 0.9, Math.PI / 2);       // smokebox
+  const chimney = tpart(loco, new T.CylinderGeometry(0.1, 0.07, 0.42, 12), 0x222224, 0, 1.1, 0.72);
+  tpart(loco, new T.CylinderGeometry(0.14, 0.14, 0.06, 12), 0x222224, 0, 1.32, 0.72);
+  tpart(loco, new T.SphereGeometry(0.11, 12, 8), 0xc9a24a, 0, 0.98, 0.28);                             // dome
+  tpart(loco, new T.BoxGeometry(0.66, 0.7, 0.6), 0x7b1e24, 0, 0.82, -0.55);                            // burgundy cab
+  tpart(loco, new T.BoxGeometry(0.76, 0.06, 0.72), 0x222224, 0, 1.2, -0.55);                           // cab roof
+  tpart(loco, new T.BoxGeometry(0.3, 0.22, 0.02), 0xffe7b0, 0, 0.95, -0.24).material = new T.MeshBasicMaterial({ color: 0xffe2a0 });   // warm cab window
+  const lamp = tpart(loco, new T.SphereGeometry(0.07, 10, 8), 0xffe9b8, 0, 0.62, 0.99); lamp.material = new T.MeshBasicMaterial({ color: 0xfff1c8 });
+  tpart(loco, new T.ConeGeometry(0.3, 0.3, 4), 0x7b1e24, 0, 0.32, 1.02, Math.PI / 2).rotation.y = Math.PI / 4;   // cow-catcher
+  wheels(loco, [0.55, 0.05, -0.5], 0x7b1e24);
+  const car = (body) => { const g = new T.Group();
+    tpart(g, new T.BoxGeometry(0.6, 0.12, 1.5), 0x1c1c1e, 0, 0.32, 0);
+    tpart(g, new T.BoxGeometry(0.62, 0.55, 1.42), body, 0, 0.66, 0);
+    tpart(g, new T.BoxGeometry(0.64, 0.12, 1.5), 0xf3ead6, 0, 0.98, 0);
+    for (let k = -2; k <= 2; k++) [-0.315, 0.315].forEach((x) => { const w = tpart(g, new T.BoxGeometry(0.02, 0.2, 0.18), 0xffe2a0, x, 0.72, k * 0.26); w.material = new T.MeshBasicMaterial({ color: 0xffe2a0 }); });
+    wheels(g, [0.45, -0.45], 0x2a2a2c); return g; };
+  const trainCars = [loco, car(0x7b1e24), car(0x1f4d3a)];
+  const TS = 1.05, gaps = [0, 1.95, 3.6];
+  trainCars.forEach((g) => { g.scale.setScalar(TS); world.add(g); });
+  const sc2 = document.createElement("canvas"); sc2.width = sc2.height = 64;
+  { const c = sc2.getContext("2d"), r = c.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, "rgba(255,255,255,.95)"); r.addColorStop(0.5, "rgba(236,236,236,.55)"); r.addColorStop(1, "rgba(230,230,230,0)"); c.fillStyle = r; c.fillRect(0, 0, 64, 64); }
+  const smokeTex = new T.CanvasTexture(sc2);
+  const puffs = Array.from({ length: 22 }, () => { const s = new T.Sprite(new T.SpriteMaterial({ map: smokeTex, transparent: true, depthWrite: false, opacity: 0, color: 0xe9e6e2 })); s.userData.life = 1; world.add(s); return s; });
+  let trainD = railLen * 0.62, puffClock = 0, puffI = 0;
+  const cpos = new T.Vector3();
+  function runTrain(dt) {
+    trainD = (trainD + dt * 3.2) % railLen;
+    trainCars.forEach((g, k) => {
+      const u = (((trainD - gaps[k] * TS) % railLen) + railLen) % railLen / railLen, p = railCurve.getPointAt(u), tg = railCurve.getTangentAt(u);
+      g.position.set(p.x, p.y - 0.02, p.z); g.rotation.set(-Math.asin(Math.max(-1, Math.min(1, tg.y))) * 0.9, Math.atan2(tg.x, tg.z), 0, "YXZ");
+    });
+    puffClock += dt;
+    if (puffClock > 0.16) {
+      puffClock = 0; const s = puffs[puffI++ % puffs.length];
+      chimney.getWorldPosition(cpos); world.worldToLocal(cpos);
+      s.position.set(cpos.x, cpos.y + 0.35, cpos.z); s.userData.life = 0; s.userData.vx = (Math.random() - 0.5) * 0.3; s.userData.vz = (Math.random() - 0.5) * 0.3;
+    }
+    puffs.forEach((s) => { const d = s.userData; if (d.life >= 1) { s.material.opacity = 0; return; }
+      d.life = Math.min(1, d.life + dt / 2.6); s.position.x += (d.vx + 0.35) * dt; s.position.z += d.vz * dt; s.position.y += dt * (1.1 - d.life * 0.6);
+      s.scale.setScalar(0.45 + d.life * 2.1); s.material.opacity = 0.85 * Math.sin(Math.min(1, d.life * 1.15) * Math.PI) * (1 - d.life * 0.4); });
+  }
+  runTrain(0);
 
   /* ---------- clouds ---------- */
   const cc = document.createElement("canvas"); cc.width = 256; cc.height = 160;
@@ -660,7 +739,7 @@
       const p = laneCurve.getPointAt(travel); traveller.position.set(p.x, p.y + 0.35, p.z);
       traveller.material.opacity = Math.min(1, Math.min(travel, 1 - travel) * 20);
       clouds.forEach((c, k) => { c.position.x = c.userData.x + Math.sin(clock * 0.05 + k * 1.7) * 6; });
-      anim.forEach((f) => f(clock));
+      anim.forEach((f) => f(clock)); runTrain(dt);
       placeGroups.forEach((g) => { const pop = g.userData.pop === undefined ? 1 : g.userData.pop, s = SCALE * pop * (g.userData.hover ? 1.14 : 1); g.scale.setScalar(introOn ? s : g.scale.x + (s - g.scale.x) * 0.15); });
     }
     if (drag && active < 0 && !down) { drag *= 0.99; if (Math.abs(drag) < 0.002) drag = 0; }
