@@ -163,3 +163,10 @@
 .lane-map::after { opacity: .22; }
 .mm-panel { background: linear-gradient(170deg, rgba(62, 18, 26, .6), rgba(22, 6, 10, .74)); border-color: rgba(240, 201, 119, .14); }
 .mm-head .mm-how { background: rgba(0, 0, 0, .18); }
+/* ===== launch: smaller heading, sun rays open up, the card's gold line draws in ===== */
+.lane-map .mm-head h2 { font-size: clamp(26px, 3vw, 42px); }
+.mm-head .mm-how { margin-top: 6px; padding: 5px 12px; font-size: 10.5px; }
+.lane-map::after { scale: .4; opacity: 0; transition: scale 3.5s cubic-bezier(.2, .7, .2, 1), opacity 2.5s; }
+.lane-map.mm-live::after { scale: 1; opacity: .22; }
+.mm-panel::before { width: 0; transition: width 1s .9s cubic-bezier(.2, .7, .2, 1); }
+.lane-map.mm-live .mm-panel::before { width: 34px; }

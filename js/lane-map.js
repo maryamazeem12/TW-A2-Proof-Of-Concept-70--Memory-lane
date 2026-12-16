@@ -661,7 +661,7 @@
       traveller.material.opacity = Math.min(1, Math.min(travel, 1 - travel) * 20);
       clouds.forEach((c, k) => { c.position.x = c.userData.x + Math.sin(clock * 0.05 + k * 1.7) * 6; });
       anim.forEach((f) => f(clock));
-      placeGroups.forEach((g) => { const s = SCALE * (g.userData.hover ? 1.14 : 1); g.scale.setScalar(g.scale.x + (s - g.scale.x) * 0.15); });
+      placeGroups.forEach((g) => { const pop = g.userData.pop === undefined ? 1 : g.userData.pop, s = SCALE * pop * (g.userData.hover ? 1.14 : 1); g.scale.setScalar(introOn ? s : g.scale.x + (s - g.scale.x) * 0.15); });
     }
     if (drag && active < 0 && !down) { drag *= 0.99; if (Math.abs(drag) < 0.002) drag = 0; }
     placeGran(dt); place(); placePins();
@@ -675,20 +675,48 @@
   resize(); Object.assign(rig, home);
   if (window.gsap && !calm()) {
     const fullIdx = laneGeo.index.count, glowIdx = glowGeo.index.count, lp = { t: 0 };
-    world.scale.y = 0.02; world.position.y = -10;
+    const heads = pins.map((p) => p.querySelector(".mm-pin-head")), labels = pins.map((p) => p.querySelector(".mm-pin-label")).filter(Boolean);
+    const cards = [".mm-panel-top", ".mm-title", ".mm-sub", ".mm-text"].map((s) => panel.querySelector(s));
+    const bars = [...route.querySelectorAll("button")], goDot = panel.querySelector(".mm-go svg"), goText = panel.querySelector(".mm-go span"), nav = panel.querySelector(".mm-nav");
+    const how = root.querySelector(".mm-how");
+    // the starting pose: the island is sunk and flat, seen from high up and turned away
+    world.scale.y = 0.02; world.position.y = -16;
     laneGeo.setDrawRange(0, 0); glowGeo.setDrawRange(0, 0);
-    gsap.set(pins, { opacity: 0 }); gsap.set(panel, { opacity: 0, x: -30 });
-    rig.r = home.r * 1.45; rig.pol = 0.62; rig.az = -0.55;
-    const intro = gsap.timeline({ paused: true, onStart: () => { introOn = true; loop(); }, onComplete: () => { introOn = false; } })
-      .to(world.position, { y: 0, duration: 1.6, ease: "power3.out" }, 0)
-      .to(world.scale, { y: 1, duration: 2.2, ease: "power2.inOut" }, 0.4)
-      .to(rig, { r: () => home.r, pol: home.pol, az: home.az, duration: 3.2, ease: "power2.inOut" }, 0)
-      .to(lp, { t: 1, duration: 2.6, ease: "power1.inOut", onUpdate: () => { laneGeo.setDrawRange(0, Math.floor(fullIdx * lp.t / 3) * 3); glowGeo.setDrawRange(0, Math.floor(glowIdx * lp.t / 3) * 3); } }, 2.2)
-      .to(panel, { opacity: 1, x: 0, duration: 0.9, ease: "power3.out" }, 2.4)
-      .to(pins, { opacity: 1, duration: 0.6, stagger: 0.3 }, 2.4)
-      .fromTo(pins.map((p) => p.querySelector(".mm-pin-head")), { y: -26 }, { y: 0, duration: 0.8, stagger: 0.3, ease: "bounce.out" }, 2.4);
+    placeGroups.forEach((g) => { g.userData.pop = 0; });
+    gran.visible = false;
+    clouds.forEach((c) => { c.userData.op = c.material.opacity; c.material.opacity = 0; });
+    gsap.set(pins, { opacity: 0 });
+    gsap.set(panel, { opacity: 0, y: 40, clipPath: "inset(100% 0% 0% 0% round 20px)" });
+    gsap.set(cards, { opacity: 0, y: 16, filter: "blur(6px)" });
+    gsap.set(bars, { scaleX: 0, transformOrigin: "0 50%" });
+    gsap.set([goText, nav], { opacity: 0, x: -10 }); gsap.set(goDot, { scale: 0 });
+    if (how) gsap.set(how, { opacity: 0, y: 10, filter: "blur(4px)" });
+    rig.r = home.r * 1.75; rig.pol = 0.38; rig.az = home.az - 1.9;
+    const intro = gsap.timeline({ paused: true, onStart: () => { introOn = true; root.classList.add("mm-live"); loop(); }, onComplete: () => { introOn = false; } })
+      // the camera sweeps round and down while the island rises out of the dusk
+      .to(rig, { r: () => home.r, pol: home.pol, az: home.az, duration: 3.8, ease: "power3.inOut" }, 0)
+      .to(world.position, { y: 0, duration: 2.2, ease: "expo.out" }, 0.15)
+      .to(world.scale, { y: 1, duration: 2.4, ease: "elastic.out(1, 0.75)" }, 0.5)
+      .to(clouds.map((c) => c.material), { opacity: (k) => clouds[k].userData.op, duration: 2, stagger: 0.3 }, 1.2)
+      .to(how || {}, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.9, ease: "power3.out" }, 0.4)
+      // the seven places pop up one after another along the lane
+      .to(placeGroups.map((g) => g.userData), { pop: 1, duration: 0.8, stagger: 0.22, ease: "back.out(2.6)" }, 1.7)
+      // the lane draws itself from the first stop to the last, pins dropping as it passes
+      .to(lp, { t: 1, duration: 2.2, ease: "power1.inOut", onUpdate: () => { laneGeo.setDrawRange(0, Math.floor(fullIdx * lp.t / 3) * 3); glowGeo.setDrawRange(0, Math.floor(glowIdx * lp.t / 3) * 3); } }, 2.1)
+      .to(pins, { opacity: 1, duration: 0.4, stagger: 0.3 }, 2.2)
+      .fromTo(heads, { y: -40, scale: 0.4 }, { y: 0, scale: 1, duration: 0.9, stagger: 0.3, ease: "bounce.out" }, 2.2)
+      .fromTo(labels, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.3 }, 2.5)
+      // grandma pops out onto the lane with a little hop
+      .add(() => { gran.visible = true; }, 3.7)
+      .fromTo(gran.scale, { x: 0, y: 0, z: 0 }, { x: 1.9, y: 1.9, z: 1.9, duration: 0.7, ease: "back.out(3)" }, 3.7)
+      // the guide card unfolds, then fills in line by line
+      .to(panel, { opacity: 1, y: 0, clipPath: "inset(0% 0% 0% 0% round 20px)", duration: 1.1, ease: "expo.out" }, 2.6)
+      .to(cards, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.7, stagger: 0.09, ease: "power3.out" }, 2.9)
+      .to(bars, { scaleX: 1, duration: 0.45, stagger: 0.07, ease: "power2.out" }, 3.3)
+      .to(goDot, { scale: 1, duration: 0.6, ease: "back.out(3)" }, 3.7)
+      .to([goText, nav], { opacity: 1, x: 0, duration: 0.6, stagger: 0.1, ease: "power3.out" }, 3.75)
+      .add(() => { gsap.set([panel, ...cards], { clearProps: "clipPath,filter" }); });
     if (window.ScrollTrigger) ScrollTrigger.create({ trigger: stage, start: "top 75%", once: true, onEnter: () => intro.play() });
     else intro.play();
-  }
-  loop();
+  } else root.classList.add("mm-live");  loop();
 })();
