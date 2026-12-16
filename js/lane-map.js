@@ -50,34 +50,40 @@
     if (window.gsap && !calm()) gsap.fromTo(panel.querySelectorAll(".mm-title, .mm-sub, .mm-text"), { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, stagger: 0.05, ease: "power3.out", overwrite: true });
   }
   show(0);
-  // going in: the camera flies down to the place and through its door into warm light, then the page opens
-  let entering = false;
+  // going in: the camera walks up to the place, steps through the door, looks round the room inside, then the page opens
+  let entering = false, inside = false, room3d = null;
   function visit(i) {
     const href = PLACES[i].href;
-    if (calm() || !window.gsap || entering) { if (!entering) location.href = href; return; }
+    if (calm() || !window.gsap || !room3d || entering) { if (!entering) location.href = href; return; }
     entering = true;
     if (active !== i) { active = i; show(i); pins.forEach((p, k) => p.classList.toggle("is-active", k === i)); }
     root.classList.add("is-zoomed", "is-entering");
-    const g = placeGroups[i], door = document.createElement("div");
-    door.className = "mm-door"; document.body.appendChild(door);
-    const aim = () => {   // where the house is on screen right now
-      const v = g.position.clone(); v.y = (v.y + 0.8) * world.scale.y + world.position.y; v.project(camera);
-      const r = canvas.getBoundingClientRect();
-      door.style.setProperty("--x", r.left + (v.x + 1) / 2 * r.width + "px"); door.style.setProperty("--y", r.top + (1 - v.y) / 2 * r.height + "px");
-    };
+    const g = placeGroups[i], shade = document.createElement("div"), cap = document.createElement("div");
+    shade.className = "mm-door"; document.body.appendChild(shade);
+    cap.className = "mm-inside-cap"; cap.innerHTML = `<span>Stepping inside</span><b>${PLACES[i].name}</b>`; stage.appendChild(cap);
     rig.az += drag; drag = 0;
-    gsap.timeline({ onUpdate: () => { need = true; aim(); } })
-      .to([panel, pinsBox, root.querySelector(".mm-drag")], { opacity: 0, duration: 0.4, ease: "power1.out" }, 0)
-      .to(rig, { tx: g.position.x, ty: g.position.y + 0.9, tz: g.position.z, r: 22, pol: 1.0, duration: 0.9, ease: "power2.inOut", overwrite: true }, 0)
-      .to(rig, { r: 3.6, pol: 1.3, duration: 1.15, ease: "power3.in" }, 0.85)
-      .fromTo(door, { "--r": "0vmax", opacity: 0 }, { "--r": "170vmax", opacity: 1, duration: 0.8, ease: "power2.in" }, 1.3)
-      .add(() => { location.href = href; }, 2.1);
+    const cam = room3d.cam, look = room3d.look;
+    gsap.timeline({ onUpdate: () => { need = true; } })
+      .to([panel, pinsBox, root.querySelector(".mm-drag")], { opacity: 0, duration: 0.6, ease: "power1.out" }, 0)
+      // walk up the lane to the front of the place
+      .to(rig, { tx: g.position.x, ty: g.position.y + 0.9, tz: g.position.z, r: 20, pol: 1.02, duration: 2.1, ease: "power2.inOut", overwrite: true }, 0)
+      .to(rig, { r: 4.6, pol: 1.28, duration: 1.5, ease: "power2.in" }, 2.0)
+      // through the doorway: a short dark moment, then the room
+      .to(shade, { opacity: 1, duration: 0.45, ease: "power1.in" }, 3.15)
+      .add(() => { room3d.build(i); inside = true; cam.position.set(0, 1.65, 4.6); look.set(-0.6, 1.5, -4); need = true; }, 3.62)
+      .to(shade, { opacity: 0, duration: 0.9, ease: "power1.out" }, 3.7)
+      // a slow look round the room
+      .to(cam.position, { z: 1.2, x: 0.3, y: 1.55, duration: 3.6, ease: "sine.inOut" }, 3.7)
+      .to(look, { x: 0.8, y: 1.35, duration: 3.6, ease: "sine.inOut" }, 3.7)
+      .fromTo(cap, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.9, ease: "power3.out" }, 4.2)
+      // and the page opens
+      .to(shade, { opacity: 1, duration: 0.7, ease: "power1.in" }, 6.7)
+      .add(() => { location.href = href; }, 7.45);
   }
-  addEventListener("pageshow", (e) => {
-    document.querySelectorAll(".mm-door, .mm-leave").forEach((d) => d.remove());
-    if (entering) { entering = false; root.classList.remove("is-entering"); if (window.gsap) gsap.set([panel, pinsBox, root.querySelector(".mm-drag")], { opacity: 1 }); unfocus(); }
-  });
-  panel.querySelector(".mm-go").addEventListener("click", (e) => { e.preventDefault(); visit(shown); });
+  addEventListener("pageshow", () => {
+    document.querySelectorAll(".mm-door, .mm-leave, .mm-inside-cap").forEach((d) => d.remove());
+    if (entering) { entering = false; inside = false; root.classList.remove("is-entering"); if (window.gsap) gsap.set([panel, pinsBox, root.querySelector(".mm-drag")], { opacity: 1 }); unfocus(); }
+  });  panel.querySelector(".mm-go").addEventListener("click", (e) => { e.preventDefault(); visit(shown); });
 
   const T = window.THREE;
   let gl = null;
@@ -569,6 +575,85 @@
     gran.position.y += bob; gran.rotation.z = walker.going ? s * 0.04 : 0;
   }
 
+  /* ---------- inside each place: a small furnished room ---------- */
+  {
+    const rs = new T.Scene(), cam = new T.PerspectiveCamera(55, 2, 0.05, 60), look = new T.Vector3(), spin = [];
+    rs.background = new T.Color(0x1a0f0c);
+    rs.add(new T.HemisphereLight(0xfff0d8, 0x3a2418, 0.9));
+    const lampL = new T.PointLight(0xffc98a, 30, 0, 1.6); lampL.position.set(0, 4.2, -1); rs.add(lampL);
+    const winL = new T.DirectionalLight(0xdfeaff, 1.2); winL.position.set(-2, 4, -6); rs.add(winL);
+    const cv = (w, h, paint) => { const c = document.createElement("canvas"); c.width = w; c.height = h; paint(c.getContext("2d"), w, h); const tx = new T.CanvasTexture(c); tx.colorSpace = T.SRGBColorSpace; return tx; };
+    const wallTex = cv(256, 256, (c, w, h) => { c.fillStyle = "#e8d9bd"; c.fillRect(0, 0, w, h); for (let x = 0; x < w; x += 32) { c.fillStyle = "rgba(123,30,36,.10)"; c.fillRect(x, 0, 12, h); }
+      for (let y = 20; y < h; y += 48) for (let x = 16; x < w; x += 32) { c.fillStyle = "rgba(160,120,60,.22)"; c.beginPath(); c.arc(x + (y % 96 ? 16 : 0), y, 3, 0, 7); c.fill(); } });
+    wallTex.wrapS = wallTex.wrapT = T.RepeatWrapping; wallTex.repeat.set(3, 1.4);
+    const floorTex = cv(256, 256, (c, w, h) => { for (let y = 0; y < h; y += 32) { c.fillStyle = `hsl(25,${38 + Math.random() * 10}%,${26 + Math.random() * 8}%)`; c.fillRect(0, y, w, 31); c.fillStyle = "rgba(0,0,0,.35)"; c.fillRect(0, y + 31, w, 1); c.fillRect((y * 37) % w, y, 1, 32); } });
+    floorTex.wrapS = floorTex.wrapT = T.RepeatWrapping; floorTex.repeat.set(3, 3);
+    const shell = new T.Group(); rs.add(shell);
+    const W2 = 10, H2 = 4.6, D2 = 10;
+    const wall = new T.Mesh(new T.BoxGeometry(W2, H2, D2), new T.MeshStandardMaterial({ map: wallTex, side: T.BackSide, roughness: 0.95 })); wall.position.y = H2 / 2; shell.add(wall);
+    const floor = new T.Mesh(new T.PlaneGeometry(W2, D2), new T.MeshStandardMaterial({ map: floorTex, roughness: 0.7 })); floor.rotation.x = -Math.PI / 2; floor.position.y = 0.01; shell.add(floor);
+    const bx = (p, w, h, d, col, x, y, z, ry) => { const m = new T.Mesh(new T.BoxGeometry(w, h, d), M(col)); m.position.set(x, y, z); if (ry) m.rotation.y = ry; p.add(m); return m; };
+    const cy = (p, r1, r2, h, col, x, y, z, seg = 20) => { const m = new T.Mesh(new T.CylinderGeometry(r1, r2, h, seg), M(col)); m.position.set(x, y, z); p.add(m); return m; };
+    const glow = (p, geo, col, x, y, z) => { const m = new T.Mesh(geo, new T.MeshBasicMaterial({ color: col })); m.position.set(x, y, z); p.add(m); return m; };
+    bx(shell, W2, 0.9, 0.06, 0x5a3a26, 0, 0.45, -D2 / 2 + 0.04);   // wainscot
+    bx(shell, 0.06, 0.9, D2, 0x5a3a26, -W2 / 2 + 0.04, 0.45, 0); bx(shell, 0.06, 0.9, D2, 0x5a3a26, W2 / 2 - 0.04, 0.45, 0);
+    // a window on the back wall with soft daylight
+    glow(shell, new T.PlaneGeometry(1.8, 1.6), 0xcfe3f0, -2.6, 2.6, -D2 / 2 + 0.05);
+    [[0, 0.82, 1.9, 0.08], [0, -0.82, 1.9, 0.08], [-0.92, 0, 0.08, 1.7], [0.92, 0, 0.08, 1.7], [0, 0, 0.05, 1.6], [0, 0, 1.8, 0.05]].forEach(([x, y, w, h]) => bx(shell, w, h, 0.06, 0xf3ead6, -2.6 + x, 2.6 + y, -D2 / 2 + 0.08));
+    // a ceiling lamp and a round rug
+    cy(shell, 0.01, 0.01, 0.6, 0x222222, 0, 4.3, -1); glow(shell, new T.SphereGeometry(0.14, 12, 10), 0xffe2a8, 0, 3.95, -1); cy(shell, 0.05, 0.42, 0.32, 0x7b1e24, 0, 4.05, -1, 24);
+    cy(shell, 2.2, 2.2, 0.02, 0x7b1e24, 0, 0.02, -0.6, 40); cy(shell, 1.9, 1.9, 0.025, 0xc9a24a, 0, 0.02, -0.6, 40); cy(shell, 1.7, 1.7, 0.03, 0x8e2a30, 0, 0.02, -0.6, 40);
+    const props = new T.Group(); rs.add(props);
+    const table = (x, z, w = 2, d = 1, h = 1) => { bx(props, w, 0.08, d, 0x6b4428, x, h, z); [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => bx(props, 0.08, h, 0.08, 0x5a3a22, x + a * (w / 2 - 0.1), h / 2, z + b * (d / 2 - 0.1))); };
+    const shelf = (x, z, ry, fill) => { const g = new T.Group(); g.position.set(x, 0, z); g.rotation.y = ry; props.add(g);
+      bx(g, 3, 3.4, 0.5, 0x4e321f, 0, 1.7, 0); for (let r = 0; r < 4; r++) { bx(g, 2.9, 0.06, 0.5, 0x6b4428, 0, 0.35 + r * 0.8, 0.02); fill(g, 0.38 + r * 0.8); } return g; };
+    const books = (g, y) => { let x = -1.35; while (x < 1.3) { const w = 0.06 + Math.random() * 0.08, h = 0.45 + Math.random() * 0.22; bx(g, w, h, 0.36, [0x7b1e24, 0x1f4d3a, 0x2c3e5c, 0xc9a24a, 0x6b2a22, 0x3d2a1e][Math.floor(Math.random() * 6)], x + w / 2, y + h / 2, 0.1); x += w + 0.01; } };
+    const armchair = (x, z, ry, col) => { const g = new T.Group(); g.position.set(x, 0, z); g.rotation.y = ry; props.add(g);
+      bx(g, 1.1, 0.45, 1, col, 0, 0.35, 0); bx(g, 1.1, 0.9, 0.22, col, 0, 0.8, -0.42); bx(g, 0.18, 0.6, 1, col, -0.5, 0.6, 0); bx(g, 0.18, 0.6, 1, col, 0.5, 0.6, 0); bx(g, 0.9, 0.12, 0.8, 0xf3ead6, 0, 0.62, 0.05); };
+    const frame = (x, y, z, w, h, col) => { bx(props, w + 0.12, h + 0.12, 0.05, 0xc9a24a, x, y, z); bx(props, w, h, 0.06, col, x, y, z + 0.01); };
+    const plant = (x, z, s = 1) => { cy(props, 0.22 * s, 0.16 * s, 0.4 * s, 0xb5643a, x, 0.2 * s, z); for (let k = 0; k < 6; k++) { const m = new T.Mesh(new T.SphereGeometry(0.2 * s, 10, 8), M(0x3f7a36)); m.position.set(x + Math.cos(k) * 0.15 * s, 0.55 * s + (k % 3) * 0.14 * s, z + Math.sin(k) * 0.15 * s); props.add(m); } };
+    const BUILD = [
+      () => { table(0.6, -3, 2.4, 1); const r = bx(props, 1.6, 1, 0.7, 0x6b3f22, 0.6, 1.54, -3.1); cy(props, 0.3, 0.3, 0.04, 0xf3ead6, 0.25, 1.6, -2.74).rotation.x = Math.PI / 2;
+        glow(props, new T.PlaneGeometry(0.6, 0.22), 0xffb347, 1.0, 1.72, -2.74); bx(props, 0.02, 0.2, 0.01, 0x7b1e24, 0.95, 1.72, -2.73); cy(props, 0.008, 0.008, 1.4, 0x777777, 1.25, 2.6, -3.2);
+        armchair(-2.4, -1.6, 0.6, 0x7b1e24); frame(2.8, 2.6, -4.94, 1.2, 0.9, 0x2c3e5c); plant(3.6, -3.6); },
+      () => { shelf(-3.6, -2, Math.PI / 2, (g, y) => { for (let x = -1.3; x < 1.3; x += 0.06) bx(g, 0.04, 0.5, 0.42, [0x7b1e24, 0xc9a24a, 0x1f4d3a, 0x2c3e5c, 0xe8c27a, 0x111111][Math.floor(Math.random() * 6)], x, y + 0.25, 0.08); });
+        shelf(3.6, -2, -Math.PI / 2, (g, y) => { for (let x = -1.3; x < 1.3; x += 0.06) bx(g, 0.04, 0.5, 0.42, [0x7b1e24, 0xc9a24a, 0x1f4d3a, 0x2c3e5c, 0xe8c27a][Math.floor(Math.random() * 5)], x, y + 0.25, 0.08); });
+        bx(props, 2.6, 1.05, 0.9, 0x5a3a22, 0.4, 0.52, -3.2); bx(props, 0.9, 0.14, 0.7, 0x2a2a2a, 0.4, 1.12, -3.2);
+        const rec = cy(props, 0.3, 0.3, 0.02, 0x111111, 0.4, 1.21, -3.2, 32); spin.push(rec); cy(props, 0.1, 0.1, 0.022, 0x7b1e24, 0.4, 1.215, -3.2).userData.s = 1; spin.push(props.children[props.children.length - 1]);
+        frame(0.4, 2.9, -4.94, 1.6, 1, 0xc9a24a); },
+      () => { const fp = new T.Group(); fp.position.set(0, 0, -4.6); props.add(fp); bx(fp, 2.6, 2.2, 0.7, 0xb8a68a, 0, 1.1, 0); bx(fp, 1.4, 1.1, 0.72, 0x1a0e0a, 0, 0.75, 0.01); bx(fp, 3, 0.16, 0.9, 0x6b4428, 0, 2.25, 0.05);
+        const fire = glow(fp, new T.ConeGeometry(0.35, 0.7, 8), 0xff9a3a, 0, 0.6, 0.15); spin.push(Object.assign(fire, { userData: { flick: 1 } }));
+        const fl = new T.PointLight(0xff8a3a, 12, 0, 1.8); fl.position.set(0, 0.9, -3.8); props.add(fl); spin.push(Object.assign(fl, { userData: { flickL: 1 } }));
+        const sofa = new T.Group(); sofa.position.set(-3.3, 0, -2); sofa.rotation.y = Math.PI / 2; props.add(sofa);
+        bx(sofa, 2.6, 0.5, 1, 0x7d9c86, 0, 0.35, 0); bx(sofa, 2.6, 0.9, 0.25, 0x7d9c86, 0, 0.8, -0.42); bx(sofa, 0.25, 0.65, 1, 0x7d9c86, -1.25, 0.6, 0); bx(sofa, 0.25, 0.65, 1, 0x7d9c86, 1.25, 0.6, 0);
+        frame(-1, 3, -4.94, 0.7, 0.9, 0x8a6a4a); frame(0.2, 3.2, -4.94, 0.9, 0.7, 0x5a6a7a); frame(1.4, 2.95, -4.94, 0.6, 0.8, 0x7a5a5a); plant(-3.4, -3.8); armchair(2.6, -2.4, -0.7, 0x7b1e24); },
+      () => { shelf(-3.6, -2.2, Math.PI / 2, books); shelf(3.6, -2.2, -Math.PI / 2, books); shelf(1.2, -4.6, 0, books);
+        table(-1.4, -2.6, 1.8, 1); bx(props, 0.5, 0.02, 0.36, 0xf6efe0, -1.65, 1.06, -2.6, 0.1); bx(props, 0.5, 0.02, 0.36, 0xf6efe0, -1.15, 1.06, -2.6, -0.1);
+        cy(props, 0.02, 0.02, 0.5, 0xc9a24a, -0.75, 1.3, -2.9); cy(props, 0.06, 0.2, 0.18, 0x1f4d3a, -0.75, 1.6, -2.9); },
+      () => { bx(props, 5, 1.1, 0.9, 0x5a3a22, 0, 0.55, -2.4); bx(props, 5.1, 0.08, 1, 0x7b5a3a, 0, 1.12, -2.4);
+        const ph = new T.Group(); ph.position.set(0, 1.4, -4.9); props.add(ph); bx(ph, 4.4, 2.4, 0.4, 0x4e321f, 0, 0.9, 0);
+        for (let r = 0; r < 4; r++) for (let c = 0; c < 8; c++) { bx(ph, 0.48, 0.5, 0.04, 0x2e1d12, -1.9 + c * 0.54, 0.1 + r * 0.56, 0.2); if (Math.random() > 0.35) bx(ph, 0.36, 0.24, 0.05, 0xf6efe0, -1.9 + c * 0.54, 0.02 + r * 0.56, 0.24); }
+        cy(props, 0.32, 0.32, 1.3, 0xb01e24, 3.3, 0.65, -3.4); const dome = new T.Mesh(new T.SphereGeometry(0.32, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), M(0xb01e24)); dome.position.set(3.3, 1.3, -3.4); props.add(dome); bx(props, 0.4, 0.05, 0.05, 0x111111, 3.3, 1.05, -3.08);
+        for (let k = 0; k < 6; k++) bx(props, 0.4, 0.02, 0.26, 0xf6efe0, -1.5 + k * 0.22, 1.18 + k * 0.01, -2.3, k * 0.3); },
+      () => { const ck = new T.Group(); ck.position.set(1.4, 2.9, -4.92); props.add(ck); const face = cy(ck, 0.9, 0.9, 0.08, 0xf3ead6, 0, 0, 0, 40); face.rotation.x = Math.PI / 2; const rim2 = cy(ck, 0.98, 0.98, 0.06, 0xc9a24a, 0, 0, -0.02, 40); rim2.rotation.x = Math.PI / 2;
+        const hh = bx(ck, 0.06, 0.5, 0.02, 0x1a1a1a, 0, 0.22, 0.06), mh = bx(ck, 0.04, 0.75, 0.02, 0x1a1a1a, 0, 0.34, 0.07); hh.geometry.translate(0, 0, 0); spin.push(Object.assign(mh, { userData: { hand: 1 } }));
+        table(-1.2, -2.8, 2.6, 1.1); bx(props, 0.6, 0.3, 0.45, 0x222222, -1.8, 1.2, -2.8); for (let k = 0; k < 4; k++) bx(props, 0.55, 0.12, 0.4, 0xeee6d4, -0.6, 1.1 + k * 0.12, -2.8, k * 0.15);
+        for (let k = 0; k < 7; k++) bx(props, 0.6, 0.1, 0.42, 0xeee6d4, 2.8, 0.05 + k * 0.1, -2.2, k * 0.12); plant(-3.6, -4); },
+      () => { wall.material.color.set(0xdfe9d4); for (let k = 0; k < 9; k++) plant(-3.6 + (k % 3) * 0.6 + (k > 5 ? 6.6 : 0), -4.2 + Math.floor(k / 3) * 1.1 * (k > 5 ? 0 : 1), 1 + (k % 2) * 0.4);
+        const bench = new T.Group(); bench.position.set(0, 0, -3.6); props.add(bench); for (let k = 0; k < 4; k++) bx(bench, 2.4, 0.06, 0.14, 0x8a5a32, 0, 0.6, -0.2 + k * 0.16); bx(bench, 2.4, 0.5, 0.06, 0x8a5a32, 0, 0.95, -0.32); [-1, 1].forEach((s) => bx(bench, 0.08, 0.6, 0.5, 0x2a2a2a, s * 1.1, 0.3, 0));
+        for (let k = 0; k < 30; k++) { const m = new T.Mesh(new T.SphereGeometry(0.06, 8, 6), M([0xe85a7a, 0xf3c94a, 0xf6efe0, 0xc06ad0][k % 4])); m.position.set(-4 + Math.random() * 8, 0.5 + Math.random() * 0.6, -4.4 + Math.random() * 0.5); props.add(m); } },
+    ];
+    room3d = {
+      cam, look,
+      build(i) { spin.length = 0; props.clear(); wall.material.color.set(0xffffff); BUILD[i](); },
+      render(dt, now) {
+        spin.forEach((m) => { if (m.userData.flick) m.scale.y = 0.85 + Math.sin(now * 0.02) * 0.1 + Math.random() * 0.08; else if (m.userData.flickL) m.intensity = 10 + Math.random() * 4; else if (m.userData.hand) m.rotation.z -= dt * 0.4; else m.rotation.y += dt * 3; });
+        cam.aspect = canvas.clientWidth / canvas.clientHeight; cam.updateProjectionMatrix(); cam.lookAt(look);
+        renderer.render(rs, cam);
+      },
+    };
+  }
+
   /* ---------- the railway and its little steam train ---------- */
   const NT = 900, railPts = [], railTan = [];
   { const base = new T.CatmullRomCurve3(TRACK.map(([a, b]) => new T.Vector3(toX(a), 0, toZ(b))), true, "centripetal");
@@ -806,7 +891,7 @@
     if (drag && active < 0 && !down) { drag *= 0.99; if (Math.abs(drag) < 0.002) drag = 0; }
     placeGran(dt); place(); placePins();
     renderer.shadowMap.needsUpdate = introOn || frames++ % 30 === 0;
-    renderer.render(scene, camera);
+    if (inside) room3d.render(dt, now); else renderer.render(scene, camera);
     need = false;
     if (moving || introOn || drag) loop();
   }

@@ -184,3 +184,9 @@
 .lane-map.is-entering .mm-pins, .lane-map.is-entering .mm-panel, .lane-map.is-entering .mm-drag { opacity: 0; pointer-events: none; }
 .mm-door { position: fixed; inset: 0; z-index: 10050; pointer-events: none; opacity: 0; --r: 0px;
   background: radial-gradient(circle var(--r) at var(--x) var(--y), #fff6dc 0%, #ffd98f 35%, #f3ead6 70%, rgba(243, 234, 214, 0) 100%); }
+/* walking in: a dark doorway moment instead of a flash of light, and a caption inside */
+.mm-door { background: #120709; }
+.mm-inside-cap { position: absolute; z-index: 6; left: 50%; bottom: clamp(28px, 6%, 60px); translate: -50% 0; display: grid; justify-items: center; gap: 4px; pointer-events: none; opacity: 0;
+  padding: 12px 26px; border-radius: 16px; background: rgba(18, 7, 9, .55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); text-align: center; }
+.mm-inside-cap span { font: 10.5px/1 var(--f-label); letter-spacing: .2em; text-transform: uppercase; color: rgba(243, 234, 214, .7); }
+.mm-inside-cap b { font: 400 clamp(22px, 2.4vw, 32px)/1.1 var(--f-display); color: #fbf3dc; }
