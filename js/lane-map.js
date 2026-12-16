@@ -21,6 +21,15 @@
   const LANE = [[150, 640], [250, 520], [330, 446], [400, 392], [482, 470], [560, 545], [632, 440], [692, 330], [760, 420], [822, 492], [884, 380], [922, 262], [992, 322], [1032, 412]];
   const RIVER = [[[480, 250], [500, 280], [528, 306]], [[560, 332], [598, 400], [640, 462], [690, 522], [730, 592], [768, 680], [786, 790]]];
   const pad = (n) => String(n).padStart(2, "0");
+  const ICONS = [
+    '<path d="M12 3v3M7.5 7.5a6 6 0 0 1 9 0M5 5a9.5 9.5 0 0 1 14 0"/><path d="M12 9l-4 12M12 9l4 12M9.3 17h5.4"/>',
+    '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5" opacity=".45"/><circle cx="12" cy="12" r="1.8"/>',
+    '<path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/>',
+    '<path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/>',
+    '<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6.5L20.5 7"/>',
+    '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+    '<path d="M12 20v-7"/><path d="M12 13c-3.5 0-5-2.2-5-5 2.8 0 5 1.5 5 5zM12 11c0-3.2 1.8-5.5 5-5.5 0 3-1.8 5.5-5 5.5z"/><path d="M7 20h10"/>'
+  ];
 
   /* ---------- the corner panel and its route of seven stops (works even without 3D) ---------- */
   route.innerHTML = PLACES.map((p, i) => `<li><button type="button" data-i="${i}" aria-label="Stop ${i + 1}: ${p.name}"><span>${pad(i + 1)}</span><em>${p.name}</em></button></li>`).join("");
@@ -34,10 +43,12 @@
     panel.querySelector(".mm-title").textContent = p.name;
     panel.querySelector(".mm-sub").textContent = p.sub;
     panel.querySelector(".mm-text").textContent = p.text;
+    panel.querySelector(".mm-icon").innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ICONS[i]}</svg>`;
+    route.style.setProperty("--p", i / (PLACES.length - 1));
     const go = panel.querySelector(".mm-go");
     go.href = p.href; go.querySelector("span").textContent = p.go;
     routeBtns.forEach((b, k) => { b.classList.toggle("is-on", k === i); b.classList.toggle("is-past", k < i); });
-    if (window.gsap && !calm()) gsap.fromTo(panel.querySelectorAll(".mm-title, .mm-sub, .mm-text, .mm-big"), { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, stagger: 0.05, ease: "power3.out", overwrite: true });
+    if (window.gsap && !calm()) gsap.fromTo(panel.querySelectorAll(".mm-icon, .mm-title, .mm-sub, .mm-text, .mm-big"), { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, stagger: 0.05, ease: "power3.out", overwrite: true });
   }
   show(0);
   function visit(i, from) {
@@ -116,15 +127,16 @@
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   renderer.outputColorSpace = T.SRGBColorSpace;
-  renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
+  renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
+  let frames = 0;
   const scene = new T.Scene();
   scene.fog = new T.Fog(0x14191a, 170, 330);
   const camera = new T.PerspectiveCamera(30, 2, 1, 900);
-  scene.add(new T.HemisphereLight(0xd8e8ff, 0x3a2a1a, 0.75));
+  scene.add(new T.HemisphereLight(0xdfeaff, 0x40301c, 0.85));
   const sun = new T.DirectionalLight(0xfff0d8, 2.6);
   sun.position.set(-55, 80, 40); sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.mapSize.set(innerWidth > 900 ? 4096 : 2048, innerWidth > 900 ? 4096 : 2048);
   Object.assign(sun.shadow.camera, { left: -75, right: 75, top: 55, bottom: -55, near: 10, far: 260 });
   sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.04;
   scene.add(sun);
@@ -148,33 +160,52 @@
   };
 
   // painted colour for the land: fields, forests, rock and snow, with fine detail
-  const TW = 1200, TH = 760;
+  const TW = 1600, TH = 1014;
   const tc = document.createElement("canvas"); tc.width = TW; tc.height = TH;
   const tctx = tc.getContext("2d"), img = tctx.createImageData(TW, TH), px = img.data;
   const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
   for (let y = 0; y < TH; y++) for (let x = 0; x < TW; x++) {
     const wx = x / TW * W - W / 2, wz = y / TH * D - D / 2, h = hAt(wx, wz);
     const s = Math.hypot(hAt(wx + 0.4, wz) - hAt(wx - 0.4, wz), hAt(wx, wz + 0.4) - hAt(wx, wz - 0.4)) / 0.8;
-    const field = vn(x / 14, y / 9), patch = vn(x / 55 + 9, y / 55 + 9), fine = vn(x / 2.2, y / 2.2);
-    let c = field > 0.55 ? [118, 158, 62] : field > 0.32 ? [92, 140, 52] : [138, 166, 74];   // fields
-    c = mix(c, [64, 104, 44], smoothstep(0.45, 0.75, patch));                                // darker woods
-    c = mix(c, [150, 160, 96], 0.18 * Math.sin(h * 9 + field * 3) ** 2);                       // terrace lines
+    const mx = x * 0.75, my = y * 0.75;
+    const field = vn(mx / 14, my / 9), patch = vn(mx / 55 + 9, my / 55 + 9), fine = vn(mx / 2.2, my / 2.2), grain = vn(x / 1.1, y / 1.1);
+    let c = field > 0.58 ? [118, 142, 70] : field > 0.36 ? [96, 126, 58] : field > 0.2 ? [136, 148, 84] : [150, 146, 92];   // fields
+    c = mix(c, [62, 90, 44], smoothstep(0.45, 0.78, patch));                                 // darker woods
+    c = mix(c, [146, 152, 98], 0.16 * Math.sin(h * 9 + field * 3) ** 2);                       // terrace lines
+    c = mix(c, [74, 86, 52], smoothstep(0.35, 1.1, s) * 0.35);                                 // shaded slopes
     c = mix(c, [84, 92, 60], smoothstep(5, 10, h) * 0.7);                                      // higher meadows
-    c = mix(c, [118, 112, 100], smoothstep(0.75, 1.5, s) * smoothstep(3, 7, h));               // rock faces
+    c = mix(c, mix([124, 116, 104], [92, 86, 78], vn(x / 3, y / 12)), smoothstep(0.75, 1.5, s) * smoothstep(3, 7, h));   // rock faces with strata
     c = mix(c, [150, 140, 122], smoothstep(10, 14, h) * 0.6);
     c = mix(c, [236, 240, 244], smoothstep(13.5, 17, h + fine * 2.2) * (1 - smoothstep(1.6, 2.6, s) * 0.5));   // snow
     c = mix(c, [176, 160, 120], smoothstep(WATER + 0.9, WATER + 0.2, h));                      // sandy banks
-    const g = 0.9 + fine * 0.2, i = (y * TW + x) * 4;
+    const g = 0.86 + fine * 0.16 + grain * 0.1, i = (y * TW + x) * 4;
     px[i] = c[0] * g; px[i + 1] = c[1] * g; px[i + 2] = c[2] * g; px[i + 3] = 255;
   }
   tctx.putImageData(img, 0, 0);
   // the dirt path under the glowing lane
+  tctx.setTransform(TW / 1200, 0, 0, TH / 760, 0, 0);
   tctx.lineCap = tctx.lineJoin = "round";
   [[11, "rgba(120,100,62,.55)"], [6, "rgba(214,196,150,.85)"]].forEach(([w, col]) => {
     tctx.beginPath(); laneD.forEach(([a, b], k) => { k ? tctx.lineTo(a, b) : tctx.moveTo(a, b); }); tctx.lineWidth = w; tctx.strokeStyle = col; tctx.stroke();
   });
   const landTex = new T.CanvasTexture(tc); landTex.colorSpace = T.SRGBColorSpace; landTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-  const land = new T.Mesh(geo, new T.MeshStandardMaterial({ map: landTex, roughness: 0.92, metalness: 0 }));
+  const NB = 256, nb = document.createElement("canvas"); nb.width = nb.height = NB;
+  { const c = nb.getContext("2d"), d = c.createImageData(NB, NB), hh = new Float32Array(NB * NB);
+    const tv = (x, y, cells) => {   // value noise that wraps around the tile
+      const s = NB / cells, gx = x / s, gy = y / s, xi = Math.floor(gx), yi = Math.floor(gy), u = fade(gx - xi), v = fade(gy - yi);
+      const at = (a, b) => perm[perm[(a % cells + cells) % cells] + ((b % cells + cells) % cells)] / 255;
+      const a = at(xi, yi), b = at(xi + 1, yi), cc = at(xi, yi + 1), dd = at(xi + 1, yi + 1);
+      return a + (b - a) * u + (cc - a) * v + (a - b - cc + dd) * u * v;
+    };
+    for (let y = 0; y < NB; y++) for (let x = 0; x < NB; x++) hh[y * NB + x] = tv(x, y, 16) * 0.5 + tv(x, y, 32) * 0.3 + tv(x, y, 64) * 0.2;
+    for (let y = 0; y < NB; y++) for (let x = 0; x < NB; x++) {
+      const l = hh[y * NB + ((x + NB - 1) % NB)], r = hh[y * NB + ((x + 1) % NB)], u = hh[((y + NB - 1) % NB) * NB + x], w = hh[((y + 1) % NB) * NB + x];
+      let nx = (l - r) * 6, ny = (u - w) * 6, nz = 1; const len = Math.hypot(nx, ny, nz); const i = (y * NB + x) * 4;
+      d.data[i] = (nx / len * 0.5 + 0.5) * 255; d.data[i + 1] = (ny / len * 0.5 + 0.5) * 255; d.data[i + 2] = (nz / len * 0.5 + 0.5) * 255; d.data[i + 3] = 255;
+    }
+    c.putImageData(d, 0, 0); }
+  const bumpTex = new T.CanvasTexture(nb); bumpTex.wrapS = bumpTex.wrapT = T.RepeatWrapping; bumpTex.repeat.set(30, 19);
+  const land = new T.Mesh(geo, new T.MeshStandardMaterial({ map: landTex, normalMap: bumpTex, normalScale: new T.Vector2(0.7, 0.7), roughness: 0.95, metalness: 0 }));
   land.castShadow = land.receiveShadow = true;
   world.add(land);
 
@@ -324,8 +355,8 @@
     if (PLACES.some((p) => Math.hypot(p.x - px2, p.y - py2) < 55)) continue;
     spots.push([x, h, z]);
   }
-  const pineGeo = new T.ConeGeometry(0.42, 1.5, 7); pineGeo.translate(0, 0.75, 0);
-  const roundGeo = new T.IcosahedronGeometry(0.5, 1); roundGeo.translate(0, 0.75, 0);
+  const pineGeo = new T.LatheGeometry([[0, 0.05], [0.12, 0.05], [0.12, 0.22], [0.52, 0.3], [0.2, 0.62], [0.42, 0.66], [0.15, 1.0], [0.3, 1.03], [0.0, 1.75]].map(([a, b]) => new T.Vector2(a, b)), 7);
+  const roundGeo = new T.IcosahedronGeometry(0.52, 1); { const p = roundGeo.attributes.position; for (let k = 0; k < p.count; k++) { const j = 0.88 + ((k * 7919) % 13) / 13 * 0.24; p.setXYZ(k, p.getX(k) * j, p.getY(k) * j * 1.08, p.getZ(k) * j); } roundGeo.computeVertexNormals(); } roundGeo.translate(0, 0.82, 0);
   const forest = (geo2, list, cols) => {
     const m = new T.InstancedMesh(geo2, new T.MeshStandardMaterial({ roughness: 0.9, flatShading: true }), list.length);
     const o = new T.Object3D(), c = new T.Color();
@@ -336,8 +367,8 @@
     });
     m.castShadow = m.receiveShadow = true; world.add(m); return m;
   };
-  forest(pineGeo, spots.filter((_, k) => k % 3), ["#2f5a2a", "#285024", "#36632e", "#3d6a30"]);
-  forest(roundGeo, spots.filter((_, k) => !(k % 3)), ["#4a7a34", "#567f38", "#3f6d2e", "#6b8a3c"]);
+  forest(pineGeo, spots.filter((_, k) => k % 3), ["#2b4d27", "#244422", "#30552b", "#38602f"]);
+  forest(roundGeo, spots.filter((_, k) => !(k % 3)), ["#4a6e30", "#587a36", "#3d6229", "#6d8238", "#7a8a3e"]);
 
   /* ---------- the lane: a glowing dashed line on the land, with bridges over the river ---------- */
   const lanePts = dense(LANE, 3).map(([a, b]) => { const x = toX(a), z = toZ(b); return new T.Vector3(x, Math.max(hAt(x, z), WATER + 0.5) + 0.18, z); });
@@ -497,6 +528,7 @@
     }
     if (drag && active < 0 && !down) { drag *= 0.99; if (Math.abs(drag) < 0.002) drag = 0; }
     place(); placePins();
+    renderer.shadowMap.needsUpdate = introOn || frames++ % 30 === 0;
     renderer.render(scene, camera);
     need = false;
     if (moving || introOn || drag) loop();
