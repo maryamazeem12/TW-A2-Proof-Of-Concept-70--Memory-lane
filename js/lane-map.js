@@ -18,7 +18,7 @@
     { x: 922, y: 262, name: "Gazette Tower", sub: "Our story", text: "Why Memory Lane exists, who it's for, and how it was made.", href: "about.html", go: "Read our story", build: clocktower },
     { x: 1032, y: 412, name: "Comfort Garden", sub: "Dial up comfort", text: "Bigger text, calmer motion and softer sound, set just the way you like.", href: "settings.html", go: "Open settings", build: garden }
   ];
-  const LANE = [[150, 640], [250, 520], [330, 446], [400, 392], [482, 470], [560, 545], [632, 440], [692, 330], [760, 420], [822, 492], [884, 380], [922, 262], [992, 322], [1032, 412]];
+  const LANE = [[182, 604], [250, 520], [330, 446], [400, 392], [482, 470], [560, 545], [632, 440], [692, 330], [760, 420], [822, 492], [884, 380], [922, 262], [992, 322], [1032, 412]];
   const RIVER = [[[-900, -900], [-901, -901]], [[560, 332], [598, 400], [640, 462], [690, 522], [730, 592], [768, 680], [786, 790]]];
   const pad = (n) => String(n).padStart(2, "0");
   const ICONS = [
@@ -105,15 +105,45 @@
     return out;
   };
   const laneD = dense(LANE, 6), riverD = RIVER.map((r) => dense(r, 6));
+  const COAST0 = [[110, 560], [86, 470], [138, 398], [126, 330], [206, 286], [298, 298], [330, 226], [420, 204], [500, 246], [560, 196], [640, 164], [722, 196], [782, 146], [872, 112], [962, 132], [1044, 176], [1112, 248], [1124, 330], [1082, 392], [1124, 452], [1094, 522], [1012, 548], [952, 604], [870, 604], [800, 644], [700, 622], [620, 664], [520, 642], [440, 684], [340, 664], [258, 694], [176, 654]].map(([x, y]) => [600 + (x - 600) * 1.05, 400 + (y - 400) * 1.06]);
+  const COAST = (() => {
+    const n = COAST0.length, ring = dense([COAST0[n - 1], ...COAST0, COAST0[0], COAST0[1]], 5);
+    const a = ring.findIndex((p) => Math.hypot(p[0] - COAST0[0][0], p[1] - COAST0[0][1]) < 0.01), b = ring.length - 1 - [...ring].reverse().findIndex((p) => Math.hypot(p[0] - COAST0[0][0], p[1] - COAST0[0][1]) < 0.01);
+    const loop = ring.slice(a, b);
+    return loop.map((p, k) => {
+      const q = loop[(k + 1) % loop.length], o = loop[(k - 1 + loop.length) % loop.length];
+      const tx = q[0] - o[0], ty = q[1] - o[1], l = Math.hypot(tx, ty) || 1;
+      const wob = (fbm(p[0] / 40, p[1] / 40, 3) - 0.5) * 34 + (vn(p[0] / 9, p[1] / 9) - 0.5) * 7;
+      return [p[0] + (ty / l) * wob, p[1] - (tx / l) * wob];
+    });
+  })();
+  const insideC = (x, y) => {
+    let ok = false;
+    for (let i = 0, j = COAST.length - 1; i < COAST.length; j = i++) {
+      const [xi, yi] = COAST[i], [xj, yj] = COAST[j];
+      if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) ok = !ok;
+    }
+    return ok;
+  };
+  const nearestC = (x, y) => {
+    let best = null, m = 1e18;
+    for (let i = 0; i < COAST.length; i++) {
+      const [ax, ay] = COAST[i], [bx, by] = COAST[(i + 1) % COAST.length], dx = bx - ax, dy = by - ay;
+      const t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1))), cx = ax + dx * t, cy = ay + dy * t, d = (cx - x) ** 2 + (cy - y) ** 2;
+      if (d < m) { m = d; best = [cx, cy]; }
+    }
+    return best;
+  };
   const distTo = (pts, x, y) => { let m = 1e9; for (let i = 0; i < pts.length; i++) { const d = (pts[i][0] - x) ** 2 + (pts[i][1] - y) ** 2; if (d < m) m = d; } return Math.sqrt(m); };
-  const PEAKS = [[590, 60, 110, 11], [800, 50, 120, 13.5], [400, 80, 100, 8], [1040, 100, 110, 10], [210, 130, 110, 7], [700, 140, 80, 4.5], [950, 150, 80, 5], [330, 180, 70, 3], [1120, 330, 80, 4], [90, 380, 80, 4], [300, 640, 90, 2.4], [980, 640, 90, 2.6]];
+  const PEAKS = [[812, 178, 62, 10], [760, 150, 90, 3], [430, 250, 90, 3], [290, 340, 80, 2.6], [1010, 250, 90, 3.6], [660, 210, 80, 2.6], [420, 610, 90, 1.6], [960, 560, 90, 2]];
   function height(px, py) {
     const n = fbm(px / 170, py / 170, 5);
-    const base = 1.6 + n * 3.2;
+    const base = 1.3 + n * 2.2;
     const ridged = 1 - Math.abs(2 * fbm(px / 70 + 30, py / 70 + 30, 4) - 1);
     let h = base;
     for (const [x, y, r, a] of PEAKS) h += a * Math.exp(-((px - x) ** 2 + (py - y) ** 2) / (2 * r * r)) * (0.7 + 0.45 * ridged);
-    h += 2.5 * smoothstep(200, -40, py) * ridged;                  // a range along the back
+    const dc = insideC(px, py) ? Math.sqrt(distTo(COAST, px, py) ** 2) : 0;
+    h = 0.95 + (h - 0.95) * smoothstep(0, 70, dc);                              // land slopes down to the shore
     const dl = distTo(laneD, px, py);
     h -= (h - base * 0.8) * 0.65 * (1 - smoothstep(18, 80, dl));               // the lane keeps to gentle ground
     for (const p of PLACES) { const d = Math.hypot(p.x - px, p.y - py); if (d < 60) h += (base * 0.85 - h) * (1 - smoothstep(18, 60, d)) * 0.8; }
@@ -131,7 +161,7 @@
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
   let frames = 0;
   const scene = new T.Scene();
-  scene.fog = new T.Fog(0x14191a, 170, 330);
+  scene.fog = new T.Fog(0x0d1a2a, 200, 380);
   const camera = new T.PerspectiveCamera(30, 2, 1, 900);
   scene.add(new T.HemisphereLight(0xdfeaff, 0x40301c, 0.85));
   const sun = new T.DirectionalLight(0xfff0d8, 2.6);
@@ -148,7 +178,8 @@
   const geo = new T.PlaneGeometry(W, D, SX, SZ); geo.rotateX(-Math.PI / 2);
   const pos = geo.attributes.position, H = new Float32Array((SX + 1) * (SZ + 1));
   for (let i = 0; i < pos.count; i++) {
-    const px = pos.getX(i) * 10 + 600, py = pos.getZ(i) * 10 + 380;
+    let px = pos.getX(i) * 10 + 600, py = pos.getZ(i) * 10 + 380;
+    if (!insideC(px, py)) { [px, py] = nearestC(px, py); pos.setX(i, (px - 600) / 10); pos.setZ(i, (py - 380) / 10); }
     H[i] = height(px, py); pos.setY(i, H[i]);
   }
   geo.computeVertexNormals();
@@ -169,14 +200,14 @@
     const s = Math.hypot(hAt(wx + 0.4, wz) - hAt(wx - 0.4, wz), hAt(wx, wz + 0.4) - hAt(wx, wz - 0.4)) / 0.8;
     const mx = x * 0.75, my = y * 0.75;
     const field = vn(mx / 14, my / 9), patch = vn(mx / 55 + 9, my / 55 + 9), fine = vn(mx / 2.2, my / 2.2), grain = vn(x / 1.1, y / 1.1);
-    let c = field > 0.58 ? [118, 142, 70] : field > 0.36 ? [96, 126, 58] : field > 0.2 ? [136, 148, 84] : [150, 146, 92];   // fields
+    let c = field > 0.58 ? [124, 156, 66] : field > 0.36 ? [106, 142, 58] : field > 0.2 ? [140, 162, 80] : [152, 160, 92];   // fields
     c = mix(c, [62, 90, 44], smoothstep(0.45, 0.78, patch));                                 // darker woods
     c = mix(c, [146, 152, 98], 0.16 * Math.sin(h * 9 + field * 3) ** 2);                       // terrace lines
     c = mix(c, [74, 86, 52], smoothstep(0.35, 1.1, s) * 0.35);                                 // shaded slopes
-    c = mix(c, [84, 92, 60], smoothstep(5, 10, h) * 0.7);                                      // higher meadows
-    c = mix(c, mix([124, 116, 104], [92, 86, 78], vn(x / 3, y / 12)), smoothstep(0.75, 1.5, s) * smoothstep(3, 7, h));   // rock faces with strata
-    c = mix(c, [150, 140, 122], smoothstep(8, 11, h) * 0.6);
-    c = mix(c, [236, 240, 244], smoothstep(10.5, 13.5, h + fine * 2.2) * (1 - smoothstep(1.6, 2.6, s) * 0.5));   // snow
+    c = mix(c, [96, 112, 66], smoothstep(4, 7, h) * 0.6);                                      // higher meadows
+    c = mix(c, mix([124, 116, 104], [92, 86, 78], vn(x / 3, y / 12)), smoothstep(0.6, 1.3, s) * smoothstep(2.5, 5, h));   // rock faces with strata
+    c = mix(c, [150, 140, 122], smoothstep(5.5, 7.5, h) * 0.6);
+    c = mix(c, [236, 240, 244], smoothstep(7, 9, h + fine * 1.6) * (1 - smoothstep(1.6, 2.6, s) * 0.5));   // snow
     c = mix(c, [176, 160, 120], smoothstep(WATER + 0.9, WATER + 0.2, h));                      // sandy banks
     const g = 0.86 + fine * 0.16 + grain * 0.1, i = (y * TW + x) * 4;
     px[i] = c[0] * g; px[i + 1] = c[1] * g; px[i + 2] = c[2] * g; px[i + 3] = 255;
@@ -209,44 +240,51 @@
   land.castShadow = land.receiveShadow = true;
   world.add(land);
 
-  // the cut sides of the block: earth in layers
-  const sc = document.createElement("canvas"); sc.width = 8; sc.height = 256;
-  const sctx = sc.getContext("2d"), sg = sctx.createLinearGradient(0, 0, 0, 256);
-  sg.addColorStop(0, "#5a4632"); sg.addColorStop(0.08, "#3e2f22"); sg.addColorStop(0.5, "#2a2019"); sg.addColorStop(1, "#141010");
-  sctx.fillStyle = sg; sctx.fillRect(0, 0, 8, 256);
-  for (let k = 0; k < 26; k++) { sctx.fillStyle = `rgba(${k % 2 ? "255,230,190" : "0,0,0"},${0.03 + Math.random() * 0.05})`; sctx.fillRect(0, 20 + k * 9 + Math.random() * 4, 8, 2 + Math.random() * 4); }
-  const sideTex = new T.CanvasTexture(sc); sideTex.colorSpace = T.SRGBColorSpace;
-  const sideMat = new T.MeshStandardMaterial({ map: sideTex, roughness: 1 });
-  const TOP = 24;
-  function side(pts) {
-    const v = [], uv = [], idx = [];
-    pts.forEach(([x, z], k) => {
-      const h = Math.max(hAt(x, z), WATER - 0.05);
-      v.push(x, h, z, x, BASE, z);
-      uv.push(k / pts.length, (TOP - h) / (TOP - BASE), k / pts.length, 1);
+  // the island's cut sides: grass lip, then earth and rock streaked by rain
+  const sc = document.createElement("canvas"); sc.width = 512; sc.height = 256;
+  { const c = sc.getContext("2d"), g2 = c.createLinearGradient(0, 0, 0, 256);
+    g2.addColorStop(0, "#4f6a2c"); g2.addColorStop(0.05, "#3c4f22"); g2.addColorStop(0.09, "#5b4330"); g2.addColorStop(0.45, "#3a2a1f"); g2.addColorStop(1, "#161010");
+    c.fillStyle = g2; c.fillRect(0, 0, 512, 256);
+    for (let k = 0; k < 420; k++) { const x = Math.random() * 512, y = 18 + Math.random() * 200, l = 10 + Math.random() * 60; c.fillStyle = `rgba(${Math.random() < 0.5 ? "0,0,0" : "190,150,110"},${0.05 + Math.random() * 0.1})`; c.fillRect(x, y, 1 + Math.random() * 3, l); }
+    for (let k = 0; k < 60; k++) { c.fillStyle = `rgba(140,120,100,${0.15 + Math.random() * 0.2})`; c.beginPath(); c.ellipse(Math.random() * 512, 40 + Math.random() * 190, 2 + Math.random() * 6, 2 + Math.random() * 4, 0, 0, 7); c.fill(); }
+    for (let k = 0; k < 160; k++) { c.fillStyle = `rgba(70,96,40,${0.4 + Math.random() * 0.4})`; c.fillRect(Math.random() * 512, 8 + Math.random() * 10, 2, 2 + Math.random() * 10); } }
+  const sideTex = new T.CanvasTexture(sc); sideTex.colorSpace = T.SRGBColorSpace; sideTex.wrapS = T.RepeatWrapping;
+  const sideMat = new T.MeshStandardMaterial({ map: sideTex, roughness: 1, side: T.DoubleSide });
+  {
+    const v = [], uv = [], idx = [], ring = [...COAST, COAST[0]];
+    let run = 0;
+    ring.forEach(([px, py], k) => {
+      if (k) run += Math.hypot(px - ring[k - 1][0], py - ring[k - 1][1]);
+      const x = (px - 600) / 10, z = (py - 380) / 10, h = Math.max(height(px, py), WATER) + 0.02;
+      const bottomY = BASE + (fbm(px / 30, py / 30, 2) - 0.5) * 3;
+      v.push(x, h, z, x, bottomY, z);
+      uv.push(run / 160, 0, run / 160, 1);
       if (k) { const a = (k - 1) * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
     });
     const g = new T.BufferGeometry();
     g.setAttribute("position", new T.Float32BufferAttribute(v, 3)); g.setAttribute("uv", new T.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
-    const m = new T.Mesh(g, sideMat); m.material.side = T.DoubleSide; m.castShadow = true; world.add(m);
+    const m = new T.Mesh(g, sideMat); m.castShadow = true; m.receiveShadow = true; world.add(m);
   }
-  const edge = (n, f) => Array.from({ length: n + 1 }, (_, k) => f(k / n));
-  side(edge(SX, (t) => [-W / 2 + t * W, D / 2]));
-  side(edge(SX, (t) => [W / 2 - t * W, -D / 2]));
-  side(edge(SZ, (t) => [W / 2, D / 2 - t * D]));
-  side(edge(SZ, (t) => [-W / 2, -D / 2 + t * D]));
-  const bottom = new T.Mesh(new T.PlaneGeometry(W, D), new T.MeshBasicMaterial({ color: 0x0d0a08 })); bottom.rotation.x = Math.PI / 2; bottom.position.y = BASE; world.add(bottom);
+  const coastShape = (flip) => new T.Shape(COAST.map(([px, py]) => new T.Vector2((px - 600) / 10, flip * (py - 380) / 10)));
+  const bottomGeo = new T.ShapeGeometry(coastShape(1)); bottomGeo.rotateX(Math.PI / 2);
+  const bottom = new T.Mesh(bottomGeo, new T.MeshBasicMaterial({ color: 0x120c09, side: T.DoubleSide })); bottom.position.y = BASE - 1.5; world.add(bottom);
+  // a soft shadow far below, as if the island floats
+  const shc = document.createElement("canvas"); shc.width = 600; shc.height = 400;
+  { const c = shc.getContext("2d"); c.filter = "blur(22px)"; c.fillStyle = "#000"; c.beginPath();
+    COAST.forEach(([px, py], k) => { const x = 60 + px * 0.4, y = 48 + py * 0.4; k ? c.lineTo(x, y) : c.moveTo(x, y); }); c.fill(); }
+  const shadowPlane = new T.Mesh(new T.PlaneGeometry(150, 100), new T.MeshBasicMaterial({ map: new T.CanvasTexture(shc), transparent: true, opacity: 0.6, depthWrite: false }));
+  shadowPlane.rotation.x = -Math.PI / 2; shadowPlane.position.set(5, BASE - 9, 6); world.add(shadowPlane);
 
-  // water: river and lake, glassy and moving
-  const water = new T.Mesh(new T.PlaneGeometry(W - 0.02, D - 0.02), new T.MeshStandardMaterial({ color: 0x2c7d94, roughness: 0.12, metalness: 0.25, transparent: true, opacity: 0.9 }));
-  water.rotation.x = -Math.PI / 2; water.position.y = WATER; water.receiveShadow = true; world.add(water);
+  // water: river and lake, glassy and moving, only inside the island
+  const waterGeo = new T.ShapeGeometry(coastShape(-1)); waterGeo.rotateX(-Math.PI / 2);
+  const water = new T.Mesh(waterGeo, new T.MeshStandardMaterial({ color: 0x2c7d94, roughness: 0.12, metalness: 0.25, transparent: true, opacity: 0.92 }));
+  water.position.y = WATER; water.receiveShadow = true; world.add(water);
   const wc = document.createElement("canvas"); wc.width = wc.height = 256;
   { const c = wc.getContext("2d"); c.strokeStyle = "rgba(255,255,255,.55)"; c.lineCap = "round";
     for (let k = 0; k < 70; k++) { const x = Math.random() * 256, y = Math.random() * 256, l = 6 + Math.random() * 16; c.lineWidth = 0.8 + Math.random(); c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + l / 2, y - 2, x + l, y); c.stroke(); } }
-  const ripTex = new T.CanvasTexture(wc); ripTex.wrapS = ripTex.wrapT = T.RepeatWrapping; ripTex.repeat.set(14, 9);
-  const ripples = new T.Mesh(new T.PlaneGeometry(W - 0.02, D - 0.02), new T.MeshBasicMaterial({ map: ripTex, transparent: true, opacity: 0.35, depthWrite: false }));
-  ripples.rotation.x = -Math.PI / 2; ripples.position.y = WATER + 0.02; world.add(ripples);
-
+  const ripTex = new T.CanvasTexture(wc); ripTex.wrapS = ripTex.wrapT = T.RepeatWrapping; ripTex.repeat.set(0.12, 0.12);
+  const ripples = new T.Mesh(waterGeo, new T.MeshBasicMaterial({ map: ripTex, transparent: true, opacity: 0.35, depthWrite: false }));
+  ripples.position.y = WATER + 0.02; world.add(ripples);
   /* ---------- little buildings ---------- */
   const mats = {};
   const M = (c, e) => mats[c + "_" + (e || 0)] || (mats[c + "_" + (e || 0)] = new T.MeshStandardMaterial({ color: c, roughness: 0.75, emissive: e ? c : 0x000000, emissiveIntensity: e || 0 }));
@@ -346,11 +384,12 @@
   let seed = 21;
   const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
   const spots = [];
-  for (let tries = 0; spots.length < 2600 && tries < 40000; tries++) {
+  for (let tries = 0; spots.length < 1900 && tries < 40000; tries++) {
     const px2 = 20 + rnd() * 1160, py2 = 10 + rnd() * 740, x = toX(px2), z = toZ(py2), h = hAt(x, z);
     const s = Math.hypot(hAt(x + 0.5, z) - hAt(x - 0.5, z), hAt(x, z + 0.5) - hAt(x, z - 0.5));
-    if (h < WATER + 0.5 || h > 9 || s > 1.4) continue;
-    if (fbm(px2 / 120 + 5, py2 / 120 + 5, 3) < 0.47 && rnd() > 0.08) continue;
+    if (!insideC(px2, py2) || distTo(COAST, px2, py2) < 14) continue;
+    if (h < WATER + 0.5 || h > 6.2 || s > 1.4) continue;
+    if (fbm(px2 / 110 + 5, py2 / 110 + 5, 3) < 0.52 && rnd() > 0.04) continue;
     if (distTo(laneD, px2, py2) < 18) continue;
     if (PLACES.some((p) => Math.hypot(p.x - px2, p.y - py2) < 55)) continue;
     spots.push([x, h, z]);
@@ -400,7 +439,7 @@
     for (let k = 0; k < 22; k++) { const x = 40 + Math.random() * 176, y = 60 + Math.random() * 50 - Math.abs(x - 128) * 0.15, r = 18 + Math.random() * 30;
       const g2 = c.createRadialGradient(x, y, 0, x, y, r); g2.addColorStop(0, "rgba(255,255,255,.9)"); g2.addColorStop(0.6, "rgba(240,244,248,.5)"); g2.addColorStop(1, "rgba(230,236,242,0)"); c.fillStyle = g2; c.fillRect(0, 0, 256, 160); } }
   const cloudTex = new T.CanvasTexture(cc); cloudTex.colorSpace = T.SRGBColorSpace;
-  const clouds = [[-14, 20, -32, 26], [26, 23, -34, 22], [-42, 17, -30, 16]].map(([x, y, z, s], k) => {
+  const clouds = [[22, 15, -21, 13], [-6, 10, -7, 8], [-34, 12, 12, 9]].map(([x, y, z, s], k) => {
     const sp = new T.Sprite(new T.SpriteMaterial({ map: cloudTex, transparent: true, depthWrite: false, opacity: 0.85 }));
     sp.position.set(x, y, z); sp.scale.set(s, s * 0.62, 1); sp.userData.x = x; world.add(sp); return sp;
   });
@@ -413,13 +452,13 @@
   const pinWorld = PLACES.map((p, i) => new T.Vector3(placeGroups[i].position.x, placeGroups[i].position.y + p.top + 0.6, placeGroups[i].position.z));
 
   /* ---------- camera rig ---------- */
-  const rig = { tx: 0, ty: 3, tz: 0, r: 120, pol: 0.86, az: 0.2 };
-  const home = { tx: 0, ty: 3, tz: 0, r: 120, pol: 0.86, az: 0.2 };
+  const rig = { tx: 0, ty: 3, tz: 0, r: 120, pol: 0.82, az: 0.3 };
+  const home = { tx: 0, ty: 3, tz: 0, r: 120, pol: 0.82, az: 0.3 };
   let drag = 0, active = -1, need = true, visible = false, clock = 0, last = performance.now(), travel = 0, down = null;
   // fit the whole model (mountain tops, pins and the bottom of the block) inside the view, clear of the panel
   const fitPts = [];
-  for (let iz = 0; iz <= SZ; iz += 10) for (let ix = 0; ix <= SX; ix += 10) fitPts.push(new T.Vector3(-W / 2 + ix / SX * W, Math.max(H[iz * (SX + 1) + ix], WATER), -D / 2 + iz / SZ * D));
-  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => fitPts.push(new T.Vector3(a * W / 2, BASE, b * D / 2)));
+  for (let i = 0; i < pos.count; i += 7) fitPts.push(new T.Vector3(pos.getX(i), Math.max(pos.getY(i), WATER), pos.getZ(i)));
+  COAST.forEach(([px, py], k) => { if (!(k % 6)) fitPts.push(new T.Vector3((px - 600) / 10, BASE - 1.5, (py - 380) / 10)); });
   pinWorld.forEach((p) => fitPts.push(p.clone().add(new T.Vector3(0, 3, 0))));
   const fv = new T.Vector3(), right = new T.Vector3(), upv = new T.Vector3();
   function bounds(s) {
@@ -479,7 +518,7 @@
     pins.forEach((p, k) => p.classList.toggle("is-active", k === i));
     show(i);
     rig.az += drag; drag = 0;
-    const to = { tx: g.position.x, ty: g.position.y + 1.5, tz: g.position.z, r: canvas.clientWidth < 640 ? 48 : 42, pol: 0.86, az: 0.2 + (g.position.x / W) * 0.4 };
+    const to = { tx: g.position.x, ty: g.position.y + 1.5, tz: g.position.z, r: canvas.clientWidth < 640 ? 48 : 42, pol: 0.86, az: 0.3 + (g.position.x / W) * 0.4 };
     if (window.gsap && !calm()) gsap.to(rig, { ...to, duration: 1.7, ease: "power3.inOut", overwrite: true });
     else Object.assign(rig, to);
     need = true; loop();

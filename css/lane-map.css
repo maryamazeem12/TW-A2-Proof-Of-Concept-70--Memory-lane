@@ -184,3 +184,29 @@
 @media (max-width: 900px) { .mm-panel { width: min(520px, calc(100% - 28px)); } }
 @media (prefers-reduced-motion: reduce) { .mm-panel::before, .mm-needle-i, .mm-icon::after { animation: none; } }
 .no-motion .mm-panel::before, .no-motion .mm-needle-i, .no-motion .mm-icon::after { animation: none; }
+/* ===== night-blue theme with a warm sun rising behind the island ===== */
+.lane-map {
+  background:
+    radial-gradient(38% 46% at 62% 30%, rgba(255, 214, 140, .34), rgba(255, 190, 110, .12) 40%, transparent 70%),
+    radial-gradient(60% 50% at 15% 90%, rgba(64, 120, 160, .22), transparent 70%),
+    radial-gradient(120% 80% at 50% 50%, #142a40 0%, #0c1a2b 55%, #070f1a 100%);
+}
+.lane-map::after {   /* soft sun rays */
+  content: ""; position: absolute; left: 62%; top: 30%; width: 140vmax; height: 140vmax; translate: -50% -50%; pointer-events: none; opacity: .18; mix-blend-mode: screen;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 220, 160, .55) 0deg 2deg, transparent 2deg 11deg);
+  -webkit-mask: radial-gradient(circle, #000 0%, transparent 38%); mask: radial-gradient(circle, #000 0%, transparent 38%);
+  animation: mm-rays 90s linear infinite;
+}
+@keyframes mm-rays { to { rotate: 360deg; } }
+.mm-head { margin-bottom: 0; }
+.lane-map .mm-head h2 { font-size: clamp(34px, 4.4vw, 58px); text-shadow: 0 4px 30px rgba(0, 0, 0, .5); }
+.mm-head .mm-how { display: inline-flex; margin-top: 10px; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(240, 201, 119, .3); background: rgba(255, 255, 255, .04);
+  font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: rgba(243, 234, 214, .8); }
+.mm-panel { background:
+    radial-gradient(120% 70% at 0% 0%, rgba(240, 201, 119, .14), transparent 55%),
+    radial-gradient(90% 60% at 100% 100%, rgba(60, 120, 170, .25), transparent 60%),
+    linear-gradient(165deg, rgba(20, 34, 52, .82), rgba(8, 16, 28, .9)); }
+.mm-route button { background: #0b1626; }
+.mm-route button.is-past { background: #1c2636; }
+@media (prefers-reduced-motion: reduce) { .lane-map::after { animation: none; } }
+.no-motion .lane-map::after { animation: none; }
