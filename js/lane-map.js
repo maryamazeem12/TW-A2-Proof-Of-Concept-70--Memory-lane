@@ -142,7 +142,7 @@
     let h = base;
     for (const [x, y, r, a] of PEAKS) h += a * Math.exp(-((px - x) ** 2 + (py - y) ** 2) / (2 * r * r)) * (0.7 + 0.45 * ridged);
     const dc = insideC(px, py) ? Math.sqrt(distTo(COAST, px, py) ** 2) : 0;
-    h = 0.95 + (h - 0.95) * smoothstep(0, 70, dc);                              // land slopes down to the shore
+    h = 1.7 + (h - 1.7) * smoothstep(0, 70, dc);                              // land slopes down to the shore
     const dl = distTo(laneD, px, py);
     h -= (h - base * 0.8) * 0.65 * (1 - smoothstep(18, 80, dl));               // the lane keeps to gentle ground
     for (const p of PLACES) { const d = Math.hypot(p.x - px, p.y - py); if (d < 60) h += (base * 0.85 - h) * (1 - smoothstep(18, 60, d)) * 0.8; }
@@ -160,7 +160,7 @@
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
   let frames = 0;
   const scene = new T.Scene();
-  scene.fog = new T.Fog(0x0d1a2a, 200, 380);
+  scene.fog = new T.Fog(0x2a0e14, 200, 380);
   const camera = new T.PerspectiveCamera(30, 2, 1, 900);
   scene.add(new T.HemisphereLight(0xdfeaff, 0x40301c, 0.4));
   {
@@ -177,13 +177,13 @@
     scene.environment = pm.fromScene(sky, 0.04).texture;
     pm.dispose();
   }
-  const sun = new T.DirectionalLight(0xfff0d8, 2.6);
-  sun.position.set(-55, 80, 40); sun.castShadow = true;
+  const sun = new T.DirectionalLight(0xffdcae, 2.9);
+  sun.position.set(-70, 58, 34); sun.castShadow = true;
   sun.shadow.mapSize.set(innerWidth > 900 ? 4096 : 2048, innerWidth > 900 ? 4096 : 2048);
   Object.assign(sun.shadow.camera, { left: -75, right: 75, top: 55, bottom: -55, near: 10, far: 260 });
   sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.04;
   scene.add(sun);
-  const rim = new T.DirectionalLight(0x9fc4ff, 0.5); rim.position.set(60, 30, -60); scene.add(rim);
+  const rim = new T.DirectionalLight(0xffb59a, 0.45); rim.position.set(60, 30, -60); scene.add(rim);
   const world = new T.Group(); scene.add(world);
 
   // terrain mesh
@@ -214,11 +214,12 @@
     const mx = x * 0.75, my = y * 0.75;
     const field = vn(mx / 14, my / 9), patch = vn(mx / 55 + 9, my / 55 + 9), fine = vn(mx / 2.2, my / 2.2), grain = vn(x / 1.1, y / 1.1);
     const tint = vn(mx / 30 + 50, my / 30 + 50);
-    let c = field > 0.58 ? [112, 146, 60] : field > 0.36 ? (tint > 0.6 ? [164, 158, 92] : [96, 132, 54]) : field > 0.2 ? [134, 156, 74] : (tint > 0.5 ? [150, 148, 88] : [120, 148, 64]);   // fields
-    c = mix(c, [c[0] * 0.9, c[1] * 1.02, c[2] * 0.85], vn(mx / 4, my / 1.6));                  // mowing / ploughing lines inside a field
+    let c = mix([86, 110, 50], [122, 138, 66], field);                                        // meadow, varying softly
+    c = mix(c, [156, 148, 92], smoothstep(0.62, 0.82, tint) * 0.55);                           // dry, golden patches
+    c = mix(c, [64, 90, 40], smoothstep(0.32, 0.12, tint) * 0.5);                              // lush, damp hollows
+    c = mix(c, [c[0] * 0.92, c[1] * 0.95, c[2] * 0.9], vn(mx / 1.4, my / 1.4) * 0.6);          // grass tufts
     c = mix(c, [62, 90, 44], smoothstep(0.45, 0.78, patch));                                 // darker woods
-    const edge = Math.min(Math.abs(field - 0.58), Math.abs(field - 0.36), Math.abs(field - 0.2));
-    c = mix(c, [50, 72, 34], (1 - smoothstep(0.004, 0.016, edge)) * (1 - smoothstep(4, 6, h)) * 0.85);   // hedgerows
+
     c = mix(c, [74, 86, 52], smoothstep(0.35, 1.1, s) * 0.35);                                 // shaded slopes
     c = mix(c, [96, 112, 66], smoothstep(4, 7, h) * 0.6);                                      // higher meadows
     c = mix(c, mix([124, 116, 104], [92, 86, 78], vn(x / 3, y / 12)), smoothstep(0.6, 1.3, s) * smoothstep(2.5, 5, h));   // rock faces with strata
@@ -453,7 +454,53 @@
   const gc = document.createElement("canvas"); gc.width = gc.height = 64;
   { const c = gc.getContext("2d"), r = c.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, "rgba(255,250,230,1)"); r.addColorStop(0.25, "rgba(255,210,120,.7)"); r.addColorStop(1, "rgba(255,180,80,0)"); c.fillStyle = r; c.fillRect(0, 0, 64, 64); }
   const traveller = new T.Sprite(new T.SpriteMaterial({ map: new T.CanvasTexture(gc), transparent: true, depthWrite: false, blending: T.AdditiveBlending }));
-  traveller.scale.setScalar(2.6); world.add(traveller);
+  traveller.scale.setScalar(2.6); traveller.visible = false; world.add(traveller);
+
+  const gran = new T.Group(), limb = (r1, r2, h, col) => { const g = new T.Group(), m = new T.Mesh(new T.CylinderGeometry(r1, r2, h, 10), M(col)); m.position.y = -h / 2; m.castShadow = true; g.add(m); return g; };
+  const part = (geo, col, x, y, z) => { const m = new T.Mesh(geo, M(col)); m.position.set(x, y, z); m.castShadow = true; gran.add(m); return m; };
+  const legL = limb(0.06, 0.055, 0.42, 0x5a4a44), legR = limb(0.06, 0.055, 0.42, 0x5a4a44);
+  legL.position.set(-0.08, 0.44, 0); legR.position.set(0.08, 0.44, 0); gran.add(legL, legR);
+  part(new T.SphereGeometry(0.07, 8, 6), 0x2a1d17, -0.08, 0.03, 0.03).scale.set(1, 0.6, 1.5);
+  part(new T.SphereGeometry(0.07, 8, 6), 0x2a1d17, 0.08, 0.03, 0.03).scale.set(1, 0.6, 1.5);
+  part(new T.CylinderGeometry(0.17, 0.29, 0.56, 16), 0x7b1e24, 0, 0.66, 0);                 // burgundy skirt
+  part(new T.CylinderGeometry(0.15, 0.19, 0.42, 14), 0xe8c27a, 0, 1.1, 0);                  // mustard cardigan
+  part(new T.SphereGeometry(0.15, 14, 10), 0xe8c27a, 0, 1.29, 0).scale.set(1.15, 0.55, 0.95);   // shoulders
+  part(new T.CylinderGeometry(0.05, 0.06, 0.08, 8), 0xf0c9a5, 0, 1.38, 0);                  // neck
+  part(new T.SphereGeometry(0.13, 16, 12), 0xf0c9a5, 0, 1.52, 0.01);                       // head
+  part(new T.SphereGeometry(0.138, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.55), 0xf2f0ec, 0, 1.53, -0.012);   // white hair
+  part(new T.SphereGeometry(0.075, 12, 10), 0xf2f0ec, 0, 1.62, -0.1);                      // bun
+  part(new T.TorusGeometry(0.04, 0.008, 6, 14), 0x8a6a3a, -0.05, 1.53, 0.125);              // glasses
+  part(new T.TorusGeometry(0.04, 0.008, 6, 14), 0x8a6a3a, 0.05, 1.53, 0.125);
+  const armL = limb(0.045, 0.04, 0.4, 0xe8c27a), armR = limb(0.045, 0.04, 0.4, 0xe8c27a);
+  armL.position.set(-0.2, 1.27, 0); armR.position.set(0.2, 1.27, 0); gran.add(armL, armR);
+  const cane = new T.Mesh(new T.CylinderGeometry(0.018, 0.018, 0.95, 6), M(0x5b3a22)); cane.position.set(0, -0.62, 0.06); cane.castShadow = true; armR.add(cane);
+  const bag = new T.Mesh(new T.BoxGeometry(0.14, 0.12, 0.06), M(0x3d2a1e)); bag.position.set(0, -0.44, 0); armL.add(bag);
+  gran.scale.setScalar(1.9); world.add(gran);
+  // where each place sits along the lane (0..1)
+  const placeU = PLACES.map((p) => { const x = toX(p.x), z = toZ(p.y); let best = 0, m = 1e9; for (let k = 0; k <= 600; k++) { const q = laneCurve.getPointAt(k / 600), d = (q.x - x) ** 2 + (q.z - z) ** 2; if (d < m) { m = d; best = k / 600; } } return best; });
+  const walker = { u: placeU[0] - 0.03, step: 0, going: 0, face: 0 };
+  const gTan = new T.Vector3();
+  function walkTo(i) {
+    const back = walker.u <= placeU[i] ? -1 : 1, to = Math.min(0.995, Math.max(0.005, placeU[i] + back * 0.022)), dist = Math.abs(to - walker.u);   // stop on the lane just before the door
+    if (dist < 0.002) return;
+    if (!window.gsap || calm()) { walker.u = to; need = true; return; }
+    walker.going = Math.sign(to - walker.u);
+    gsap.to(walker, { u: to, duration: Math.min(5, 1.4 + dist * 9), ease: "sine.inOut", overwrite: true, onComplete: () => { walker.going = 0; } });
+  }
+  function placeGran(dt) {
+    const u = Math.min(0.999, Math.max(0.001, walker.u)), p = laneCurve.getPointAt(u);
+    laneCurve.getTangentAt(u, gTan);
+    const dir = walker.going || 1, side = 0.42;   // keep to the edge of the lane
+    gran.position.set(p.x - gTan.z * side * dir, p.y - 0.14, p.z + gTan.x * side * dir);
+    const yaw = Math.atan2(gTan.x * dir, gTan.z * dir);
+    let dy = yaw - gran.rotation.y; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); gran.rotation.y += dy * Math.min(1, dt * 8);
+    if (walker.going) walker.step += dt * 7.5; else walker.step += (Math.round(walker.step / Math.PI) * Math.PI - walker.step) * Math.min(1, dt * 6);
+    const s = Math.sin(walker.step), amp = walker.going ? 0.55 : 0;
+    legL.rotation.x = s * amp; legR.rotation.x = -s * amp;
+    armL.rotation.x = -s * amp * 0.7; armR.rotation.x = s * amp * 0.5 - 0.15;
+    const bob = walker.going ? Math.abs(Math.cos(walker.step)) * 0.04 : 0;
+    gran.position.y += bob; gran.rotation.z = walker.going ? s * 0.04 : 0;
+  }
 
   /* ---------- clouds ---------- */
   const cc = document.createElement("canvas"); cc.width = 256; cc.height = 160;
@@ -541,7 +588,7 @@
     root.classList.add("is-zoomed");
     panel.querySelector(".mm-overview").hidden = false;
     pins.forEach((p, k) => p.classList.toggle("is-active", k === i));
-    show(i);
+    show(i); walkTo(i);
     rig.az += drag; drag = 0;
     const to = { tx: g.position.x, ty: g.position.y + 1.5, tz: g.position.z, r: canvas.clientWidth < 640 ? 48 : 42, pol: 0.86, az: 0.3 + (g.position.x / W) * 0.4 };
     if (window.gsap && !calm()) gsap.to(rig, { ...to, duration: 1.7, ease: "power3.inOut", overwrite: true });
@@ -597,7 +644,7 @@
   const ticker = window.gsap && gsap.ticker;
   function loop() { if (ticker) { need = true; return; } if (!raf && visible) raf = requestAnimationFrame(frame); }
   const onScreen = () => { const r = stage.getBoundingClientRect(); return r.bottom > -100 && r.top < innerHeight + 100; };
-  if (ticker) ticker.add(() => { if ((need || introOn || drag || !calm()) && onScreen()) frame(performance.now()); });
+  if (ticker) ticker.add(() => { if ((need || introOn || drag || walker.going || !calm()) && onScreen()) frame(performance.now()); });
   new IntersectionObserver(([en]) => { visible = en.isIntersecting; last = performance.now(); loop(); }, { rootMargin: "120px" }).observe(stage);
   addEventListener("resize", () => { resize(); if (active >= 0) focus(active); else loop(); });
   let introOn = false;
@@ -617,7 +664,7 @@
       placeGroups.forEach((g) => { const s = SCALE * (g.userData.hover ? 1.14 : 1); g.scale.setScalar(g.scale.x + (s - g.scale.x) * 0.15); });
     }
     if (drag && active < 0 && !down) { drag *= 0.99; if (Math.abs(drag) < 0.002) drag = 0; }
-    place(); placePins();
+    placeGran(dt); place(); placePins();
     renderer.shadowMap.needsUpdate = introOn || frames++ % 30 === 0;
     renderer.render(scene, camera);
     need = false;
