@@ -524,7 +524,7 @@
     gp(head, new T.SphereGeometry(0.04 + (k % 3) * 0.006, 10, 8), HAIR, x, y, z);
   }
   gp(head, new T.SphereGeometry(0.06, 14, 10), HAIR, 0, 0.14, -0.1);   // bun
-  body.rotation.x = 0.04;  gran.scale.setScalar(1.9); world.add(gran);
+  body.rotation.x = 0.04;  gran.scale.setScalar(2.6); world.add(gran);
   // where each place sits along the lane (0..1)
   const placeU = PLACES.map((p) => { const x = toX(p.x), z = toZ(p.y); let best = 0, m = 1e9; for (let k = 0; k <= 600; k++) { const q = laneCurve.getPointAt(k / 600), d = (q.x - x) ** 2 + (q.z - z) ** 2; if (d < m) { m = d; best = k / 600; } } return best; });
   const walker = { u: placeU[0] - 0.03, step: 0, going: 0, face: 0 };
@@ -539,7 +539,7 @@
   function placeGran(dt) {
     const u = Math.min(0.999, Math.max(0.001, walker.u)), p = laneCurve.getPointAt(u);
     laneCurve.getTangentAt(u, gTan);
-    const dir = walker.going || 1, side = 0.42;   // keep to the edge of the lane
+    const dir = walker.going || 1, side = 0.55;   // keep to the edge of the lane
     gran.position.set(p.x - gTan.z * side * dir, p.y - 0.14, p.z + gTan.x * side * dir);
     const yaw = Math.atan2(gTan.x * dir, gTan.z * dir);
     let dy = yaw - gran.rotation.y; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); gran.rotation.y += dy * Math.min(1, dt * 8);
@@ -831,7 +831,7 @@
       .fromTo(labels, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.3 }, 2.5)
       // grandma pops out onto the lane with a little hop
       .add(() => { gran.visible = true; }, 3.7)
-      .fromTo(gran.scale, { x: 0, y: 0, z: 0 }, { x: 1.9, y: 1.9, z: 1.9, duration: 0.7, ease: "back.out(3)" }, 3.7)
+      .fromTo(gran.scale, { x: 0, y: 0, z: 0 }, { x: 2.6, y: 2.6, z: 2.6, duration: 0.7, ease: "back.out(3)" }, 3.7)
       // the guide card unfolds, then fills in line by line
       .to(panel, { opacity: 1, y: 0, clipPath: "inset(0% 0% 0% 0% round 20px)", duration: 1.1, ease: "expo.out" }, 2.6)
       .to(cards, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.7, stagger: 0.09, ease: "power3.out" }, 2.9)
