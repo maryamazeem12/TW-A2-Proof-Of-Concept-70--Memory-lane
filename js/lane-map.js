@@ -470,7 +470,7 @@
     return [a, b, c, d];
   }
   function fitHome(L) {
-    const R = 0.97, B = -0.96, TOPB = 0.9;
+    const R = 0.99, B = -0.99, TOPB = 0.95;
     Object.assign(home, { tx: 0, ty: 3, tz: 0 });
     for (let it = 0; it < 5; it++) {
       let lo = 30, hi = 700;
@@ -482,14 +482,14 @@
       right.setFromMatrixColumn(camera.matrixWorld, 0); upv.setFromMatrixColumn(camera.matrixWorld, 1);
       home.tx += right.x * cx * halfW + upv.x * cy * halfH; home.ty += right.y * cx * halfW + upv.y * cy * halfH; home.tz += right.z * cx * halfW + upv.z * cy * halfH;
     }
-    home.r *= 1.03;   // a little room for the gentle sway
+    home.r *= 1.01;   // a little room for the gentle sway
   }
   function resize() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / h; camera.clearViewOffset(); camera.updateProjectionMatrix();
     let L = -0.97;
-    if (getComputedStyle(panel).position === "absolute") L = -1 + 2 * (panel.getBoundingClientRect().right - canvas.getBoundingClientRect().left + 14) / w;
+    if (getComputedStyle(panel).position === "absolute") L = -1 + 2 * (panel.getBoundingClientRect().right - canvas.getBoundingClientRect().left - 10) / w;
     fitHome(L);
     if (active < 0) { const keep = { pol: rig.pol, az: rig.az, r: rig.r }; Object.assign(rig, home); if (introOn) Object.assign(rig, keep); }
     need = true;

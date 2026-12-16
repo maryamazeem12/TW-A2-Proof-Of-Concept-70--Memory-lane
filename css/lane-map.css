@@ -210,3 +210,33 @@
 .mm-route button.is-past { background: #1c2636; }
 @media (prefers-reduced-motion: reduce) { .lane-map::after { animation: none; } }
 .no-motion .lane-map::after { animation: none; }
+/* ===== compact panel, bigger island ===== */
+.mm-stage { height: clamp(460px, 52vw, min(760px, calc(100svh - 90px))); }
+.mm-panel { width: min(268px, 26vw); padding: 14px 15px 14px; border-radius: 16px; left: clamp(12px, 2vw, 32px); }
+.mm-big { font-size: 112px; top: -22px; }
+.mm-panel-top { min-height: 22px; }
+.mm-step { font-size: 9.5px; gap: 6px; }
+.mm-compass-i { width: 14px; height: 14px; }
+.mm-overview { padding: 4px 8px; font-size: 10px; }
+.mm-overview svg { width: 12px; height: 12px; }
+.mm-name { gap: 10px; margin-top: 9px; }
+.mm-icon { width: 38px; height: 38px; box-shadow: 0 0 0 1.2px #c99a4c, 0 0 0 4px rgba(201, 154, 76, .14), 0 6px 14px rgba(0, 0, 0, .45); }
+.mm-icon::after { inset: -6px; }
+.mm-icon svg { width: 19px; height: 19px; }
+.mm-title { font-size: clamp(19px, 1.7vw, 23px); }
+.mm-sub { font-size: 14px; }
+.mm-rule { margin: 11px 0 9px; }
+.mm-text { margin-bottom: 12px; font-size: 12.5px; line-height: 1.45; }
+.mm-actions { gap: 6px; }
+.mm-round { width: 34px; height: 34px; }
+.mm-round svg { width: 15px; height: 15px; }
+.mm-go { min-height: 38px; padding: 0 12px; font-size: 12.5px; gap: 6px; }
+.mm-go svg { width: 21px; height: 21px; padding: 4px; }
+.mm-route { margin-top: 13px; }
+.mm-route::before { top: 11px; left: 10px; right: 10px; }
+.mm-route::after { top: 10px; left: 10px; width: calc((100% - 20px) * var(--p)); height: 2.5px; }
+.mm-route button { width: 21px; height: 21px; }
+.mm-route button span { font-size: 8.5px; }
+.mm-route button.is-on { width: 24px; height: 24px; margin-top: -1.5px; }
+.mm-route button.is-on span { font-size: 9px; }
+@media (max-width: 900px) { .mm-panel { width: min(420px, calc(100% - 28px)); } }
