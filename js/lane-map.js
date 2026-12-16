@@ -19,7 +19,7 @@
     { x: 1032, y: 412, name: "Comfort Garden", sub: "Dial up comfort", text: "Bigger text, calmer motion and softer sound, set just the way you like.", href: "settings.html", go: "Open settings", build: garden }
   ];
   const LANE = [[150, 640], [250, 520], [330, 446], [400, 392], [482, 470], [560, 545], [632, 440], [692, 330], [760, 420], [822, 492], [884, 380], [922, 262], [992, 322], [1032, 412]];
-  const RIVER = [[[480, 250], [500, 280], [528, 306]], [[560, 332], [598, 400], [640, 462], [690, 522], [730, 592], [768, 680], [786, 790]]];
+  const RIVER = [[[-900, -900], [-901, -901]], [[560, 332], [598, 400], [640, 462], [690, 522], [730, 592], [768, 680], [786, 790]]];
   const pad = (n) => String(n).padStart(2, "0");
   const ICONS = [
     '<path d="M12 3v3M7.5 7.5a6 6 0 0 1 9 0M5 5a9.5 9.5 0 0 1 14 0"/><path d="M12 9l-4 12M12 9l4 12M9.3 17h5.4"/>',
@@ -106,21 +106,21 @@
   };
   const laneD = dense(LANE, 6), riverD = RIVER.map((r) => dense(r, 6));
   const distTo = (pts, x, y) => { let m = 1e9; for (let i = 0; i < pts.length; i++) { const d = (pts[i][0] - x) ** 2 + (pts[i][1] - y) ** 2; if (d < m) m = d; } return Math.sqrt(m); };
-  const PEAKS = [[600, 70, 95, 15], [800, 60, 110, 19], [420, 90, 90, 11], [1040, 110, 100, 13], [220, 140, 100, 9], [700, 150, 70, 6], [940, 160, 70, 7], [330, 190, 60, 4], [1120, 330, 80, 4], [90, 380, 80, 4], [300, 640, 90, 2.4], [980, 640, 90, 2.6]];
+  const PEAKS = [[590, 60, 110, 11], [800, 50, 120, 13.5], [400, 80, 100, 8], [1040, 100, 110, 10], [210, 130, 110, 7], [700, 140, 80, 4.5], [950, 150, 80, 5], [330, 180, 70, 3], [1120, 330, 80, 4], [90, 380, 80, 4], [300, 640, 90, 2.4], [980, 640, 90, 2.6]];
   function height(px, py) {
     const n = fbm(px / 170, py / 170, 5);
     const base = 1.6 + n * 3.2;
     const ridged = 1 - Math.abs(2 * fbm(px / 70 + 30, py / 70 + 30, 4) - 1);
     let h = base;
-    for (const [x, y, r, a] of PEAKS) h += a * Math.exp(-((px - x) ** 2 + (py - y) ** 2) / (2 * r * r)) * (0.55 + 0.7 * ridged);
-    h += 4 * smoothstep(220, -40, py) * ridged * ridged;                  // a range along the back
+    for (const [x, y, r, a] of PEAKS) h += a * Math.exp(-((px - x) ** 2 + (py - y) ** 2) / (2 * r * r)) * (0.7 + 0.45 * ridged);
+    h += 2.5 * smoothstep(200, -40, py) * ridged;                  // a range along the back
     const dl = distTo(laneD, px, py);
     h -= (h - base * 0.8) * 0.65 * (1 - smoothstep(18, 80, dl));               // the lane keeps to gentle ground
     for (const p of PLACES) { const d = Math.hypot(p.x - px, p.y - py); if (d < 60) h += (base * 0.85 - h) * (1 - smoothstep(18, 60, d)) * 0.8; }
     const dr = Math.min(distTo(riverD[0], px, py), distTo(riverD[1], px, py));
     const lake = Math.hypot((px - 544) / 62, (py - 318) / 32);
-    const carve = Math.min(smoothstep(9, 26, dr), smoothstep(0.85, 1.35, lake));
-    return -0.3 + (h + 0.3) * carve;
+    const carve = Math.min(smoothstep(8, 44, dr), smoothstep(0.8, 1.6, lake));
+    return 0.05 + (h - 0.05) * carve * carve * (3 - 2 * carve);
   }
 
   /* ---------- renderer, scene, camera, light ---------- */
@@ -175,8 +175,8 @@
     c = mix(c, [74, 86, 52], smoothstep(0.35, 1.1, s) * 0.35);                                 // shaded slopes
     c = mix(c, [84, 92, 60], smoothstep(5, 10, h) * 0.7);                                      // higher meadows
     c = mix(c, mix([124, 116, 104], [92, 86, 78], vn(x / 3, y / 12)), smoothstep(0.75, 1.5, s) * smoothstep(3, 7, h));   // rock faces with strata
-    c = mix(c, [150, 140, 122], smoothstep(10, 14, h) * 0.6);
-    c = mix(c, [236, 240, 244], smoothstep(13.5, 17, h + fine * 2.2) * (1 - smoothstep(1.6, 2.6, s) * 0.5));   // snow
+    c = mix(c, [150, 140, 122], smoothstep(8, 11, h) * 0.6);
+    c = mix(c, [236, 240, 244], smoothstep(10.5, 13.5, h + fine * 2.2) * (1 - smoothstep(1.6, 2.6, s) * 0.5));   // snow
     c = mix(c, [176, 160, 120], smoothstep(WATER + 0.9, WATER + 0.2, h));                      // sandy banks
     const g = 0.86 + fine * 0.16 + grain * 0.1, i = (y * TW + x) * 4;
     px[i] = c[0] * g; px[i + 1] = c[1] * g; px[i + 2] = c[2] * g; px[i + 3] = 255;
@@ -349,7 +349,7 @@
   for (let tries = 0; spots.length < 2600 && tries < 40000; tries++) {
     const px2 = 20 + rnd() * 1160, py2 = 10 + rnd() * 740, x = toX(px2), z = toZ(py2), h = hAt(x, z);
     const s = Math.hypot(hAt(x + 0.5, z) - hAt(x - 0.5, z), hAt(x, z + 0.5) - hAt(x, z - 0.5));
-    if (h < WATER + 0.5 || h > 11.5 || s > 1.4) continue;
+    if (h < WATER + 0.5 || h > 9 || s > 1.4) continue;
     if (fbm(px2 / 120 + 5, py2 / 120 + 5, 3) < 0.47 && rnd() > 0.08) continue;
     if (distTo(laneD, px2, py2) < 18) continue;
     if (PLACES.some((p) => Math.hypot(p.x - px2, p.y - py2) < 55)) continue;
@@ -400,8 +400,8 @@
     for (let k = 0; k < 22; k++) { const x = 40 + Math.random() * 176, y = 60 + Math.random() * 50 - Math.abs(x - 128) * 0.15, r = 18 + Math.random() * 30;
       const g2 = c.createRadialGradient(x, y, 0, x, y, r); g2.addColorStop(0, "rgba(255,255,255,.9)"); g2.addColorStop(0.6, "rgba(240,244,248,.5)"); g2.addColorStop(1, "rgba(230,236,242,0)"); c.fillStyle = g2; c.fillRect(0, 0, 256, 160); } }
   const cloudTex = new T.CanvasTexture(cc); cloudTex.colorSpace = T.SRGBColorSpace;
-  const clouds = [[-8, 26, -30, 30], [24, 30, -34, 24], [-40, 20, -24, 18], [44, 16, 6, 14], [-22, 9, 20, 16]].map(([x, y, z, s], k) => {
-    const sp = new T.Sprite(new T.SpriteMaterial({ map: cloudTex, transparent: true, depthWrite: false, opacity: k > 2 ? 0.45 : 0.92 }));
+  const clouds = [[-14, 20, -32, 26], [26, 23, -34, 22], [-42, 17, -30, 16]].map(([x, y, z, s], k) => {
+    const sp = new T.Sprite(new T.SpriteMaterial({ map: cloudTex, transparent: true, depthWrite: false, opacity: 0.85 }));
     sp.position.set(x, y, z); sp.scale.set(s, s * 0.62, 1); sp.userData.x = x; world.add(sp); return sp;
   });
 
@@ -413,22 +413,48 @@
   const pinWorld = PLACES.map((p, i) => new T.Vector3(placeGroups[i].position.x, placeGroups[i].position.y + p.top + 0.6, placeGroups[i].position.z));
 
   /* ---------- camera rig ---------- */
-  const rig = { tx: 7, ty: 0, tz: 3, r: 120, pol: 0.88, az: 0.2 };
-  const home = { tx: 7, ty: 0, tz: 3, r: 120, pol: 0.88, az: 0.2 };
+  const rig = { tx: 0, ty: 3, tz: 0, r: 120, pol: 0.86, az: 0.2 };
+  const home = { tx: 0, ty: 3, tz: 0, r: 120, pol: 0.86, az: 0.2 };
   let drag = 0, active = -1, need = true, visible = false, clock = 0, last = performance.now(), travel = 0, down = null;
+  // fit the whole model (mountain tops, pins and the bottom of the block) inside the view, clear of the panel
+  const fitPts = [];
+  for (let iz = 0; iz <= SZ; iz += 10) for (let ix = 0; ix <= SX; ix += 10) fitPts.push(new T.Vector3(-W / 2 + ix / SX * W, Math.max(H[iz * (SX + 1) + ix], WATER), -D / 2 + iz / SZ * D));
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => fitPts.push(new T.Vector3(a * W / 2, BASE, b * D / 2)));
+  pinWorld.forEach((p) => fitPts.push(p.clone().add(new T.Vector3(0, 3, 0))));
+  const fv = new T.Vector3(), right = new T.Vector3(), upv = new T.Vector3();
+  function bounds(s) {
+    const sp = Math.sin(s.pol), cp = Math.cos(s.pol);
+    camera.position.set(s.tx + s.r * sp * Math.sin(s.az), s.ty + s.r * cp, s.tz + s.r * sp * Math.cos(s.az));
+    camera.lookAt(s.tx, s.ty, s.tz); camera.updateMatrixWorld();
+    let a = 1e9, b = -1e9, c = 1e9, d = -1e9;
+    for (const p of fitPts) { fv.copy(p).project(camera); a = Math.min(a, fv.x); b = Math.max(b, fv.x); c = Math.min(c, fv.y); d = Math.max(d, fv.y); }
+    return [a, b, c, d];
+  }
+  function fitHome(L) {
+    const R = 0.97, B = -0.96, TOPB = 0.9;
+    Object.assign(home, { tx: 0, ty: 3, tz: 0 });
+    for (let it = 0; it < 5; it++) {
+      let lo = 30, hi = 700;
+      for (let k = 0; k < 26; k++) { home.r = (lo + hi) / 2; const [a, b, c, d] = bounds(home); if (a >= L && b <= R && c >= B && d <= TOPB) hi = home.r; else lo = home.r; }
+      home.r = hi;
+      const [a, b, c, d] = bounds(home);
+      const cx = (a + b) / 2 - (L + R) / 2, cy = (c + d) / 2 - (B + TOPB) / 2;
+      const halfH = Math.tan(T.MathUtils.degToRad(camera.fov / 2)) * home.r, halfW = halfH * camera.aspect;
+      right.setFromMatrixColumn(camera.matrixWorld, 0); upv.setFromMatrixColumn(camera.matrixWorld, 1);
+      home.tx += right.x * cx * halfW + upv.x * cy * halfH; home.ty += right.y * cx * halfW + upv.y * cy * halfH; home.tz += right.z * cx * halfW + upv.z * cy * halfH;
+    }
+    home.r *= 1.03;   // a little room for the gentle sway
+  }
   function resize() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    const off = getComputedStyle(panel).position === "absolute" && w > 900 ? Math.min(panel.offsetWidth * 0.5, w * 0.16) : 0;
-    if (off) camera.setViewOffset(w, h, -off, 0, w, h); else camera.clearViewOffset();
-    camera.updateProjectionMatrix();
-    const hf = 2 * Math.atan(Math.tan(T.MathUtils.degToRad(camera.fov / 2)) * camera.aspect);
-    home.r = Math.max(100, (W * 0.5) / Math.tan(hf / 2) + 34);
-    if (active < 0) rig.r = home.r;
+    camera.aspect = w / h; camera.clearViewOffset(); camera.updateProjectionMatrix();
+    let L = -0.97;
+    if (getComputedStyle(panel).position === "absolute") L = -1 + 2 * (panel.getBoundingClientRect().right - canvas.getBoundingClientRect().left + 14) / w;
+    fitHome(L);
+    if (active < 0) { const keep = { pol: rig.pol, az: rig.az, r: rig.r }; Object.assign(rig, home); if (introOn) Object.assign(rig, keep); }
     need = true;
-  }
-  const tmp = new T.Vector3();
+  }  const tmp = new T.Vector3();
   function place() {
     const az = rig.az + drag + (calm() ? 0 : Math.sin(clock * 0.12) * 0.05);
     const sp = Math.sin(rig.pol), cp = Math.cos(rig.pol);
