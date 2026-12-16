@@ -183,7 +183,7 @@
 .hl-curtains { position: fixed; inset: 0; z-index: 10001; pointer-events: none; visibility: hidden; overflow: hidden; }
 .hl-curtain {
   position: absolute; top: 0; bottom: 0; width: 51vw; display: flex; transform-origin: 50% 0;
-  background: #1a0306;   /* dark lining, so nothing shows between moving folds */
+  background: #1a030c;   /* dark lining, so nothing shows between moving folds */
   box-shadow: 0 0 60px 10px rgba(0, 0, 0, .8);
 }
 .hl-curtain-l { left: 0; transform-origin: 0 0; }
@@ -196,9 +196,9 @@
   background:
     linear-gradient(90deg,
       rgba(8, 0, 2, .92) 0%, rgba(10, 0, 2, .62) 7%, rgba(12, 0, 3, .3) 16%, rgba(0, 0, 0, .08) 27%,
-      rgba(236, 170, 160, .05) 37%, rgba(242, 184, 172, .13) 45%, rgba(236, 170, 160, .07) 52%,
+      rgba(236, 170, 160, .05) 37%, rgba(244, 182, 200, .14) 45%, rgba(236, 170, 160, .07) 52%,
       rgba(0, 0, 0, .04) 62%, rgba(12, 0, 3, .26) 76%, rgba(10, 0, 2, .6) 90%, rgba(8, 0, 2, .92) 100%),
-    linear-gradient(180deg, #140204 0%, #3a0910 6%, #5c1219 20%, #6d161e 42%, #661419 62%, #4a0d13 84%, #24050a 100%);
+    linear-gradient(180deg, #130208 0%, #3d0819 6%, #62102a 20%, #761634 42%, #6d1430 62%, #4d0c22 84%, #250512 100%);
 }
 .hl-curtain::before {   /* fine pile texture, like real velvet */
   content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .22; mix-blend-mode: soft-light;
@@ -215,7 +215,7 @@
   position: absolute; left: 0; right: 0; top: 0; height: 11vh; z-index: 2;
   background:
     repeating-linear-gradient(90deg, rgba(8, 0, 2, .55) 0, rgba(236, 170, 160, .06) 1.6vw, rgba(8, 0, 2, .55) 3.2vw),
-    linear-gradient(180deg, #120204, #3e0a11 55%, #2a060b);
+    linear-gradient(180deg, #120207, #440a1e 55%, #2c0614);
   box-shadow: 0 10px 30px rgba(0, 0, 0, .75);
 }
 .hl-valance::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: linear-gradient(90deg, #4a3518, #a8854c 30%, #c9a96b 50%, #a8854c 70%, #4a3518); opacity: .8; }
