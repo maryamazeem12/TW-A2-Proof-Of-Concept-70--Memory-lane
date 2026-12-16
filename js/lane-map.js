@@ -39,7 +39,6 @@
     const p = PLACES[i];
     shown = i;
     panel.querySelector(".mm-num").textContent = pad(i + 1);
-    panel.querySelector(".mm-big").textContent = pad(i + 1);
     panel.querySelector(".mm-title").textContent = p.name;
     panel.querySelector(".mm-sub").textContent = p.sub;
     panel.querySelector(".mm-text").textContent = p.text;
@@ -48,7 +47,7 @@
     const go = panel.querySelector(".mm-go");
     go.href = p.href; go.querySelector("span").textContent = p.go;
     routeBtns.forEach((b, k) => { b.classList.toggle("is-on", k === i); b.classList.toggle("is-past", k < i); });
-    if (window.gsap && !calm()) gsap.fromTo(panel.querySelectorAll(".mm-icon, .mm-title, .mm-sub, .mm-text, .mm-big"), { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, stagger: 0.05, ease: "power3.out", overwrite: true });
+    if (window.gsap && !calm()) gsap.fromTo(panel.querySelectorAll(".mm-title, .mm-sub, .mm-text"), { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, stagger: 0.05, ease: "power3.out", overwrite: true });
   }
   show(0);
   function visit(i, from) {
