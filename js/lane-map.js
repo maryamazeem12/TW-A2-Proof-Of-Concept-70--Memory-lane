@@ -157,13 +157,27 @@
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   renderer.outputColorSpace = T.SRGBColorSpace;
-  renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12;
+  renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
   let frames = 0;
   const scene = new T.Scene();
   scene.fog = new T.Fog(0x0d1a2a, 200, 380);
   const camera = new T.PerspectiveCamera(30, 2, 1, 900);
-  scene.add(new T.HemisphereLight(0xdfeaff, 0x40301c, 0.85));
+  scene.add(new T.HemisphereLight(0xdfeaff, 0x40301c, 0.4));
+  {
+    const sky = new T.Scene(), sg2 = new T.SphereGeometry(50, 32, 16), col = [], p = sg2.attributes.position, c = new T.Color();
+    for (let k = 0; k < p.count; k++) {
+      const y = p.getY(k) / 50;
+      if (y > 0) c.setRGB(0.55 + 0.25 * (1 - y), 0.68 + 0.18 * (1 - y), 0.9); else c.setRGB(0.32, 0.3, 0.25);
+      if (y > -0.05 && y < 0.25 && p.getX(k) < 0) c.lerp(new T.Color(1.6, 1.25, 0.85), 0.5 * (1 - Math.abs(y - 0.1) / 0.15));   // a warm low sun
+      col.push(c.r, c.g, c.b);
+    }
+    sg2.setAttribute("color", new T.Float32BufferAttribute(col, 3));
+    sky.add(new T.Mesh(sg2, new T.MeshBasicMaterial({ vertexColors: true, side: T.BackSide })));
+    const pm = new T.PMREMGenerator(renderer);
+    scene.environment = pm.fromScene(sky, 0.04).texture;
+    pm.dispose();
+  }
   const sun = new T.DirectionalLight(0xfff0d8, 2.6);
   sun.position.set(-55, 80, 40); sun.castShadow = true;
   sun.shadow.mapSize.set(innerWidth > 900 ? 4096 : 2048, innerWidth > 900 ? 4096 : 2048);
@@ -200,9 +214,12 @@
     const s = Math.hypot(hAt(wx + 0.4, wz) - hAt(wx - 0.4, wz), hAt(wx, wz + 0.4) - hAt(wx, wz - 0.4)) / 0.8;
     const mx = x * 0.75, my = y * 0.75;
     const field = vn(mx / 14, my / 9), patch = vn(mx / 55 + 9, my / 55 + 9), fine = vn(mx / 2.2, my / 2.2), grain = vn(x / 1.1, y / 1.1);
-    let c = field > 0.58 ? [124, 156, 66] : field > 0.36 ? [106, 142, 58] : field > 0.2 ? [140, 162, 80] : [152, 160, 92];   // fields
+    const tint = vn(mx / 30 + 50, my / 30 + 50);
+    let c = field > 0.58 ? [112, 146, 60] : field > 0.36 ? (tint > 0.6 ? [164, 158, 92] : [96, 132, 54]) : field > 0.2 ? [134, 156, 74] : (tint > 0.5 ? [150, 148, 88] : [120, 148, 64]);   // fields
+    c = mix(c, [c[0] * 0.9, c[1] * 1.02, c[2] * 0.85], vn(mx / 4, my / 1.6));                  // mowing / ploughing lines inside a field
     c = mix(c, [62, 90, 44], smoothstep(0.45, 0.78, patch));                                 // darker woods
-    c = mix(c, [146, 152, 98], 0.16 * Math.sin(h * 9 + field * 3) ** 2);                       // terrace lines
+    const edge = Math.min(Math.abs(field - 0.58), Math.abs(field - 0.36), Math.abs(field - 0.2));
+    c = mix(c, [50, 72, 34], (1 - smoothstep(0.004, 0.016, edge)) * (1 - smoothstep(4, 6, h)) * 0.85);   // hedgerows
     c = mix(c, [74, 86, 52], smoothstep(0.35, 1.1, s) * 0.35);                                 // shaded slopes
     c = mix(c, [96, 112, 66], smoothstep(4, 7, h) * 0.6);                                      // higher meadows
     c = mix(c, mix([124, 116, 104], [92, 86, 78], vn(x / 3, y / 12)), smoothstep(0.6, 1.3, s) * smoothstep(2.5, 5, h));   // rock faces with strata
@@ -277,7 +294,7 @@
 
   // water: river and lake, glassy and moving, only inside the island
   const waterGeo = new T.ShapeGeometry(coastShape(-1)); waterGeo.rotateX(-Math.PI / 2);
-  const water = new T.Mesh(waterGeo, new T.MeshStandardMaterial({ color: 0x2c7d94, roughness: 0.12, metalness: 0.25, transparent: true, opacity: 0.92 }));
+  const water = new T.Mesh(waterGeo, new T.MeshStandardMaterial({ color: 0x1f5d70, roughness: 0.05, metalness: 0.2, transparent: true, opacity: 0.94, envMapIntensity: 1.4 }));
   water.position.y = WATER; water.receiveShadow = true; world.add(water);
   const wc = document.createElement("canvas"); wc.width = wc.height = 256;
   { const c = wc.getContext("2d"); c.strokeStyle = "rgba(255,255,255,.55)"; c.lineCap = "round";
@@ -395,19 +412,25 @@
     spots.push([x, h, z]);
   }
   const pineGeo = new T.LatheGeometry([[0, 0.05], [0.12, 0.05], [0.12, 0.22], [0.52, 0.3], [0.2, 0.62], [0.42, 0.66], [0.15, 1.0], [0.3, 1.03], [0.0, 1.75]].map(([a, b]) => new T.Vector2(a, b)), 7);
-  const roundGeo = new T.IcosahedronGeometry(0.52, 1); { const p = roundGeo.attributes.position; for (let k = 0; k < p.count; k++) { const j = 0.88 + ((k * 7919) % 13) / 13 * 0.24; p.setXYZ(k, p.getX(k) * j, p.getY(k) * j * 1.08, p.getZ(k) * j); } roundGeo.computeVertexNormals(); } roundGeo.translate(0, 0.82, 0);
+  const roundGeo = new T.IcosahedronGeometry(0.52, 2); { const p = roundGeo.attributes.position; for (let k = 0; k < p.count; k++) { const j = 0.88 + ((k * 7919) % 13) / 13 * 0.24; p.setXYZ(k, p.getX(k) * j, p.getY(k) * j * 1.08, p.getZ(k) * j); } roundGeo.computeVertexNormals(); } roundGeo.translate(0, 0.82, 0);
   const forest = (geo2, list, cols) => {
-    const m = new T.InstancedMesh(geo2, new T.MeshStandardMaterial({ roughness: 0.9, flatShading: true }), list.length);
+    const m = new T.InstancedMesh(geo2, new T.MeshStandardMaterial({ roughness: 0.85, flatShading: geo2 === pineGeo }), list.length);
     const o = new T.Object3D(), c = new T.Color();
     list.forEach(([x, h, z], k) => {
       const s = 0.7 + rnd() * 0.75;
       o.position.set(x, h - 0.1, z); o.scale.set(s, s * (0.9 + rnd() * 0.5), s); o.rotation.y = rnd() * 6; o.updateMatrix();
-      m.setMatrixAt(k, o.matrix); m.setColorAt(k, c.set(cols[Math.floor(rnd() * cols.length)]).multiplyScalar(h > 7 ? 0.85 : 1));
+      m.setMatrixAt(k, o.matrix); m.setColorAt(k, c.set(cols[Math.floor(rnd() * cols.length)]).multiplyScalar((0.82 + rnd() * 0.3) * (h > 5 ? 0.85 : 1)));
     });
     m.castShadow = m.receiveShadow = true; world.add(m); return m;
   };
   forest(pineGeo, spots.filter((_, k) => k % 3), ["#2b4d27", "#244422", "#30552b", "#38602f"]);
   forest(roundGeo, spots.filter((_, k) => !(k % 3)), ["#4a6e30", "#587a36", "#3d6229", "#6d8238", "#7a8a3e"]);
+  tctx.setTransform(TW / 1200, 0, 0, TH / 760, 0, 0);
+  spots.forEach(([x, , z]) => {
+    const px2 = x * 10 + 600 + 3, py2 = z * 10 + 380 - 2, g3 = tctx.createRadialGradient(px2, py2, 0, px2, py2, 10);
+    g3.addColorStop(0, "rgba(20,30,10,.38)"); g3.addColorStop(1, "rgba(20,30,10,0)"); tctx.fillStyle = g3; tctx.fillRect(px2 - 10, py2 - 10, 20, 20);
+  });
+  landTex.needsUpdate = true;
 
   /* ---------- the lane: a glowing dashed line on the land, with bridges over the river ---------- */
   const lanePts = dense(LANE, 3).map(([a, b]) => { const x = toX(a), z = toZ(b); return new T.Vector3(x, Math.max(hAt(x, z), WATER + 0.5) + 0.18, z); });
