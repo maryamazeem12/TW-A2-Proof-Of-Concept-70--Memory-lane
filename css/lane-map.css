@@ -170,3 +170,11 @@
 .lane-map.mm-live::after { scale: 1; opacity: .22; }
 .mm-panel::before { width: 0; transition: width 1s .9s cubic-bezier(.2, .7, .2, 1); }
 .lane-map.mm-live .mm-panel::before { width: 34px; }
+/* no sun: a plain burgundy dusk */
+.lane-map {
+  background:
+    radial-gradient(55% 45% at 10% 95%, rgba(123, 30, 36, .55), transparent 70%),
+    radial-gradient(50% 40% at 95% 85%, rgba(90, 20, 40, .45), transparent 70%),
+    linear-gradient(180deg, #3b0f17 0%, #2a0a10 45%, #16060a 100%);
+}
+.lane-map::after, .lane-map.mm-live::after { content: none; display: none; }
