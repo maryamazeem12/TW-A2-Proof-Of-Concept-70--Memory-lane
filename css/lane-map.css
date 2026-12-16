@@ -153,3 +153,61 @@
   .mm-frame > .mm-card .mm-card-text { display: block; font-size: 14px; }
   .mm-reset { top: 10px; left: 10px; padding: 7px 11px; font-size: 12px; }
 }
+/* ===== realistic atlas pass ===== */
+.lane-map { padding: clamp(48px, 6vw, 80px) 0 clamp(48px, 6vw, 80px); }
+.mm-head { margin-bottom: clamp(18px, 2.5vw, 28px); }
+/* the whole map fits on screen with room for its instructions */
+.mm-frame { width: min(1040px, calc(100% - 32px), calc((100svh - 330px) * 1200 / 760 + 20px)); min-width: min(520px, calc(100% - 20px)); padding: 9px; border-radius: 6px;
+  background: linear-gradient(145deg, #5a4630, #2b2116); box-shadow: 0 24px 50px rgba(30, 18, 8, .35); }
+.mm-frame::after { inset: 4px; border-radius: 3px; border: 1px solid rgba(227, 184, 107, .45); }
+.mm-view { border-radius: 2px; }
+/* old paper over the whole map: grain, a warm tone and darker corners */
+.mm-view::after {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; mix-blend-mode: multiply;
+  background:
+    radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(60, 35, 10, .38) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .3 0 0 0 .28 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(rgba(214, 190, 140, .16), rgba(214, 190, 140, .16));
+}
+/* a slow sun glint travelling over the water */
+.mm-view::before {
+  content: ""; position: absolute; inset: -20%; z-index: 1; pointer-events: none; mix-blend-mode: soft-light; opacity: .55;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 245, 220, .55) 48%, transparent 60%);
+  animation: mm-glint 14s ease-in-out infinite;
+}
+@keyframes mm-glint { 0%, 100% { transform: translateX(-30%); } 50% { transform: translateX(30%); } }
+/* buildings toned down to sit in the landscape */
+.mm-places { filter: saturate(.62) sepia(.18) brightness(.97); }
+.mm-place.is-hover .mm-bld, .mm-place.is-active .mm-bld { filter: drop-shadow(0 0 5px rgba(255, 236, 190, .9)); }
+.mm-foam { animation: mm-foam 5s ease-in-out infinite; }
+@keyframes mm-foam { 50% { opacity: .35; } }
+.mm-wake { animation: mm-wake 3.2s ease-in-out infinite; } @keyframes mm-wake { 50% { opacity: .2; } }
+
+/* pins: a small gilt medallion on a thin stem, with an engraved-style label */
+.mm-marker { width: 26px; height: 26px; border-radius: 50%; rotate: none;
+  background: radial-gradient(circle at 35% 30%, #a5373f, #6a1820 70%); box-shadow: 0 3px 8px rgba(20, 10, 4, .45), inset 0 0 0 2px #d6b06a, inset 0 0 0 3px #6a1820; }
+.mm-marker b { rotate: none; font-size: 13px; }
+.mm-marker::after { inset: -5px; border-radius: 50%; }
+.mm-stem { width: 1.5px; height: 12px; background: linear-gradient(#d6b06a, rgba(43, 33, 22, .8)); }
+.mm-stem::after { content: ""; display: block; width: 5px; height: 2px; margin: 11px 0 0 -1.75px; border-radius: 50%; background: rgba(20, 10, 4, .45); }
+.mm-label { margin-bottom: 5px; padding: 0; background: none; border: 0; box-shadow: none; }
+.mm-label strong { font: 400 13px/1.1 var(--f-display); letter-spacing: .08em; color: #f6eedb; text-shadow: 0 1px 2px rgba(20, 12, 4, .9), 0 0 8px rgba(20, 12, 4, .6); }
+.mm-label em { font-size: 12.5px; color: #f0dca8; text-shadow: 0 1px 2px rgba(20, 12, 4, .9), 0 0 6px rgba(20, 12, 4, .6); }
+.mm-pin.is-hover .mm-label { background: none; }
+.mm-pin.is-active .mm-label { background: none; } .mm-pin.is-active .mm-label strong { color: #fff; } .mm-pin.is-active .mm-label em { color: var(--gold-light); }
+.mm-pin:focus-visible .mm-marker { box-shadow: 0 0 0 3px var(--cream), 0 0 0 5px var(--burgundy); }
+
+/* the card, smaller and more like a museum label */
+.mm-card { width: min(320px, calc(100% - 36px)); padding: 15px 17px 13px; border-radius: 4px; background: linear-gradient(180deg, #f8f1e0, #efe3c6);
+  box-shadow: 0 14px 34px rgba(20, 10, 4, .4), inset 0 0 0 1px rgba(43, 33, 22, .35), inset 0 0 0 4px #f8f1e0, inset 0 0 0 5px rgba(43, 33, 22, .2); }
+.mm-card-num { width: 34px; height: 34px; font-size: 16px; }
+.mm-card-text { font-size: 14px; margin-bottom: 12px; }
+.mm-round { width: 36px; height: 36px; }
+.mm-close { width: 30px; height: 30px; }
+/* a little reminder of what to do, sitting on the map */
+.mm-tip { position: absolute; left: 50%; bottom: 14px; z-index: 3; translate: -50% 0; padding: 7px 14px; border-radius: 999px; white-space: nowrap;
+  background: rgba(30, 22, 14, .72); color: #f1e6cc; font: 12.5px/1 var(--f-label); letter-spacing: .04em; pointer-events: none; transition: opacity .4s; }
+.is-zoomed .mm-tip { opacity: 0; }
+@media (max-width: 760px) { .mm-frame { min-width: 0; } .mm-tip { display: none; } .mm-compass, .mm-scale { display: none; } }
+.lane-map .mm-legend { margin-top: 18px; }
+.lane-map .mm-legend button { padding: 6px 13px 6px 6px; font-size: 13px; }
