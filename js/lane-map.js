@@ -491,8 +491,8 @@
     for (const p of fitPts) { fv.copy(p).project(camera); a = Math.min(a, fv.x); b = Math.max(b, fv.x); c = Math.min(c, fv.y); d = Math.max(d, fv.y); }
     return [a, b, c, d];
   }
-  function fitHome(L) {
-    const R = 0.99, B = -0.99, TOPB = 0.95;
+  function fitHome(L, TOPB) {
+    const R = 0.99, B = -0.97;
     Object.assign(home, { tx: 0, ty: 3, tz: 0 });
     for (let it = 0; it < 5; it++) {
       let lo = 30, hi = 700;
@@ -512,7 +512,10 @@
     camera.aspect = w / h; camera.clearViewOffset(); camera.updateProjectionMatrix();
     let L = -0.97;
     if (getComputedStyle(panel).position === "absolute") L = -1 + 2 * (panel.getBoundingClientRect().right - canvas.getBoundingClientRect().left - 10) / w;
-    fitHome(L);
+    let TOPB = 0.95;   // keep the whole island below the heading when it sits over the map
+    const head = root.querySelector(".mm-head");
+    if (head && getComputedStyle(head).position === "absolute") TOPB = Math.min(0.95, 1 - 2 * (head.getBoundingClientRect().bottom - canvas.getBoundingClientRect().top + 8) / h);
+    fitHome(L, TOPB);
     if (active < 0) { const keep = { pol: rig.pol, az: rig.az, r: rig.r }; Object.assign(rig, home); if (introOn) Object.assign(rig, keep); }
     need = true;
   }  const tmp = new T.Vector3();
