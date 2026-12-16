@@ -1,0 +1,155 @@
+/* The map of Memory Lane */
+.lane-map {
+  position: relative; padding: clamp(56px, 8vw, 104px) 0 clamp(56px, 7vw, 96px); overflow: hidden;
+  background:
+    radial-gradient(120% 80% at 50% 0%, #fbf5e8 0%, #f3e6c8 60%, #e8d6ae 100%);
+}
+.lane-map::before {   /* faint paper grain */
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .35; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .18 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.mm-head { position: relative; text-align: center; max-width: 720px; margin: 0 auto clamp(26px, 4vw, 44px); }
+.mm-head .lead { margin-inline: auto; }
+.mm-head .mm-how { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 22px; margin-top: 14px; font-family: var(--f-label); font-size: 13px; letter-spacing: .06em; color: var(--muted); }
+.mm-head .mm-how i { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--burgundy); color: var(--cream); font-style: normal; font-size: 12px; font-family: var(--f-display); }
+
+/* the framed map */
+.mm-frame {
+  position: relative; width: min(1240px, calc(100% - 32px)); margin: 0 auto; padding: 10px; border-radius: 22px;
+  background: linear-gradient(145deg, #8a6440, #4a3020); box-shadow: var(--shadow-lg), inset 0 0 0 2px rgba(227, 184, 107, .5);
+}
+.mm-frame::after { content: ""; position: absolute; inset: 5px; border-radius: 18px; border: 1px dashed rgba(227, 184, 107, .55); pointer-events: none; }
+.mm-view { position: relative; aspect-ratio: 1200 / 760; overflow: hidden; border-radius: 14px; background: #8ab4a8; isolation: isolate; }
+.mm-world { position: absolute; inset: 0; transform-origin: 0 0; --z: 1; }
+.mm-svg { display: block; width: 100%; height: 100%; }
+.mm-place, .mm-pin { cursor: pointer; }
+
+/* gentle life on the map */
+.mm-wave { animation: mm-wave 5s ease-in-out infinite; animation-delay: var(--d, 0s); }
+@keyframes mm-wave { 0%, 100% { transform: translateX(0); opacity: .25; } 50% { transform: translateX(10px); opacity: .9; } }
+.mm-foam { animation: mm-foam 4.5s ease-in-out infinite; }
+@keyframes mm-foam { 50% { opacity: .45; } }
+.mm-signal path { transform-box: fill-box; transform-origin: 50% 100%; animation: mm-signal 2.4s ease-out infinite; }
+.mm-signal path:nth-child(2) { animation-delay: .4s; } .mm-signal path:nth-child(3) { animation-delay: .8s; }
+@keyframes mm-signal { 0% { opacity: 0; transform: scale(.6); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(1.15); } }
+.mm-blink { animation: mm-blink 1.6s steps(1) infinite; } @keyframes mm-blink { 50% { opacity: .25; } }
+.mm-spin { transform-box: fill-box; transform-origin: center; animation: mm-spin 3s linear infinite; } @keyframes mm-spin { to { transform: rotate(360deg); } }
+.mm-smoke circle { transform-box: fill-box; transform-origin: center; animation: mm-smoke 3.6s ease-out infinite; opacity: 0; }
+.mm-smoke circle:nth-child(2) { animation-delay: 1.2s; } .mm-smoke circle:nth-child(3) { animation-delay: 2.4s; }
+@keyframes mm-smoke { 0% { opacity: 0; transform: translate(0, 10px) scale(.5); } 25% { opacity: .9; } 100% { opacity: 0; transform: translate(8px, -16px) scale(1.4); } }
+.mm-lit { animation: mm-lit 4s ease-in-out infinite; } @keyframes mm-lit { 50% { fill: #ffe9b8; } }
+.mm-book { animation: mm-float 3s ease-in-out infinite; }
+.mm-letter { animation: mm-letter 3.4s ease-in-out infinite; }
+@keyframes mm-letter { 0%, 100% { transform: translate(0, 0) rotate(0); } 50% { transform: translate(-4px, -6px) rotate(-6deg); } }
+@keyframes mm-float { 50% { transform: translateY(-4px); } }
+.mm-hand { transform-box: fill-box; transform-origin: 0 50%; animation: mm-spin 12s linear infinite; }
+.mm-flag { transform-box: fill-box; transform-origin: 0 50%; animation: mm-flag 1.4s ease-in-out infinite; } @keyframes mm-flag { 50% { transform: scaleX(.75) skewY(4deg); } }
+.mm-glow { animation: mm-glow 2.6s ease-in-out infinite; } @keyframes mm-glow { 50% { fill: #fff3cf; filter: drop-shadow(0 0 6px #ffd98e); } }
+.mm-bob { animation: mm-bob 3.2s ease-in-out infinite; } @keyframes mm-bob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-4px) rotate(2deg); } }
+.mm-gull { animation: mm-gull 6s ease-in-out infinite; animation-delay: var(--d, 0s); } @keyframes mm-gull { 50% { transform: translate(24px, -10px); } }
+.mm-needle { transform-box: fill-box; transform-origin: center; animation: mm-needle 7s ease-in-out infinite; } @keyframes mm-needle { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(10deg); } }
+.mm-lane-dash { animation: mm-dash 2.4s linear infinite; } @keyframes mm-dash { to { stroke-dashoffset: -32; } }
+
+/* buildings react to hover and to being chosen */
+.mm-place .mm-bld { transition: filter .35s var(--ease); }
+.mm-place.is-hover .mm-bld, .mm-place.is-active .mm-bld { filter: drop-shadow(0 0 6px rgba(255, 228, 160, .95)) brightness(1.06); }
+.is-zoomed .mm-place:not(.is-active), .is-zoomed .mm-trees { filter: saturate(.75) brightness(.92); transition: filter .6s; }
+
+/* pins and labels, kept the same size while the map zooms */
+.mm-pins { position: absolute; inset: 0; pointer-events: none; }
+.mm-pin {
+  position: absolute; pointer-events: auto; display: grid; justify-items: center; text-decoration: none; color: inherit;
+  transform: translate(-50%, -100%) scale(calc(1 / var(--z)));
+  transform-origin: 50% 100%;
+}
+.mm-marker {
+  position: relative; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50% 50% 50% 0; rotate: -45deg;
+  background: radial-gradient(circle at 35% 30%, #c2414a, #7B1E24 60%, #4A0E13);
+  box-shadow: 0 6px 12px rgba(40, 10, 6, .35), inset 0 0 0 2.5px #e3b86b; transition: scale .3s var(--ease);
+  animation: mm-pin 2.8s ease-in-out infinite;
+}
+.mm-pin:nth-child(2n) .mm-marker { animation-delay: -1.4s; }
+@keyframes mm-pin { 50% { translate: 0 -5px; } }
+.mm-marker b { rotate: 45deg; font: 400 15px/1 var(--f-display); color: var(--cream); }
+.mm-marker::after { content: ""; position: absolute; inset: -6px; border-radius: inherit; border: 2px solid rgba(227, 184, 107, .8); opacity: 0; }
+.mm-pin.is-active .mm-marker::after { animation: mm-ring 1.6s ease-out infinite; }
+@keyframes mm-ring { 0% { opacity: .9; transform: scale(.9); } 100% { opacity: 0; transform: scale(1.7); } }
+.mm-pin.is-hover .mm-marker, .mm-pin:focus-visible .mm-marker, .mm-pin.is-active .mm-marker { scale: 1.18; }
+.mm-pin:focus-visible { outline: none; }
+.mm-pin:focus-visible .mm-marker { box-shadow: 0 0 0 4px var(--cream), 0 0 0 7px var(--burgundy); }
+.mm-label {
+  margin-bottom: 9px; display: grid; justify-items: center; padding: 5px 11px 6px; border-radius: 10px; white-space: nowrap;
+  background: rgba(251, 245, 232, .94); box-shadow: 0 4px 12px rgba(40, 20, 8, .22); border: 1px solid rgba(184, 137, 62, .5);
+  transition: transform .35s var(--ease), background .3s;
+}
+.mm-label strong { font: 600 12.5px/1.15 var(--f-poster); letter-spacing: .1em; text-transform: uppercase; color: var(--brown); }
+.mm-label em { font: italic 13px/1.15 var(--f-accent); color: var(--burgundy); }
+.mm-pin.is-hover .mm-label { transform: translateY(-3px); background: #fffaf0; }
+.mm-pin.is-active .mm-label { background: var(--burgundy); border-color: var(--gold-light); }
+.mm-pin.is-active .mm-label strong { color: var(--cream); } .mm-pin.is-active .mm-label em { color: var(--gold-light); }
+.is-zoomed .mm-pin:not(.is-active) { opacity: .55; }
+
+/* the card that slides up when you zoom in */
+.mm-card {
+  position: absolute; right: 18px; bottom: 18px; z-index: 3; width: min(360px, calc(100% - 36px)); padding: 18px 20px 16px;
+  border-radius: 16px; background: linear-gradient(180deg, #fffaf0, #f5ecd9); color: var(--ink);
+  box-shadow: 0 18px 40px rgba(30, 12, 6, .35), inset 0 0 0 1px rgba(184, 137, 62, .45);
+}
+.mm-card[hidden] { display: none; }
+.mm-card-top { display: flex; align-items: center; gap: 12px; }
+.mm-card-num { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--burgundy); color: var(--cream); font: 400 19px/1 var(--f-display); box-shadow: inset 0 0 0 2.5px var(--gold-light); }
+.mm-card-step { display: block; font: 12px/1 var(--f-label); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.mm-card-title { margin: 4px 0 0; font: 400 clamp(20px, 2.2vw, 26px)/1.1 var(--f-display); color: var(--brown); }
+.mm-card-sub { margin: 10px 0 4px; font: italic 18px/1.2 var(--f-accent); color: var(--burgundy); }
+.mm-card-text { margin: 0 0 14px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+.mm-card-row { display: flex; align-items: center; gap: 8px; }
+.mm-go { flex: 1; justify-content: center; }
+.mm-go svg { width: 16px; height: 16px; }
+.mm-round { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid rgba(123, 30, 36, .35); background: transparent; color: var(--burgundy); cursor: pointer; transition: background .25s, color .25s; }
+.mm-round:hover, .mm-round:focus-visible { background: var(--burgundy); color: var(--cream); }
+.mm-round svg { width: 16px; height: 16px; }
+.mm-close { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; }
+.mm-hint { margin: 10px 0 0; font: 12.5px/1.3 var(--f-label); color: var(--muted); }
+
+/* zoom-out button */
+.mm-reset {
+  position: absolute; top: 16px; left: 16px; z-index: 3; display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; border: 0;
+  background: rgba(251, 245, 232, .95); color: var(--brown); font: 600 13px/1 var(--f-body); box-shadow: 0 6px 16px rgba(30, 12, 6, .25); cursor: pointer;
+  opacity: 0; pointer-events: none; transform: translateY(-8px); transition: opacity .35s, transform .35s var(--ease);
+}
+.mm-reset svg { width: 15px; height: 15px; }
+.is-zoomed .mm-reset { opacity: 1; pointer-events: auto; transform: none; }
+
+/* the list of stops under the map */
+.mm-legend { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; list-style: none; margin: 26px auto 0; padding: 0 16px; max-width: 1100px; }
+.mm-legend button {
+  display: inline-flex; align-items: center; gap: 9px; padding: 8px 15px 8px 8px; border-radius: 999px; cursor: pointer;
+  border: 1px solid rgba(184, 137, 62, .55); background: rgba(255, 250, 240, .8); color: var(--brown); font: 600 14px/1 var(--f-body);
+  transition: background .25s, color .25s, transform .25s var(--ease);
+}
+.mm-legend b { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--burgundy); color: var(--cream); font: 400 12px/1 var(--f-display); }
+.mm-legend button:hover, .mm-legend button:focus-visible { background: var(--burgundy); color: var(--cream); transform: translateY(-2px); }
+
+/* the circle that grows out of a pin when you go to a page */
+.mm-leave { position: fixed; z-index: 10050; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; background: radial-gradient(circle, #7B1E24, #2E070B); pointer-events: none; }
+
+@media (max-width: 760px) {
+  .mm-frame { padding: 6px; border-radius: 16px; width: calc(100% - 20px); }
+  .mm-label { display: none; }
+  .mm-pin.is-active .mm-label { display: grid; }
+  .mm-marker { width: 28px; height: 28px; }
+  .mm-marker b { font-size: 13px; }
+  .mm-card { left: 10px; right: 10px; bottom: 10px; width: auto; padding: 14px 16px 12px; }
+  .mm-card-text { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lane-map *, .lane-map *::before, .lane-map *::after { animation: none !important; }
+}
+.no-motion .lane-map *, .no-motion .lane-map *::before, .no-motion .lane-map *::after { animation: none !important; }
+.mm-head .mm-how span { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+@media (max-width: 760px) {
+  /* on phones the card sits under the map instead of on top of it */
+  .mm-frame > .mm-card { position: relative; left: auto; right: auto; bottom: auto; width: auto; margin: 8px 0 0; }
+  .mm-frame > .mm-card .mm-card-text { display: block; font-size: 14px; }
+  .mm-reset { top: 10px; left: 10px; padding: 7px 11px; font-size: 12px; }
+}

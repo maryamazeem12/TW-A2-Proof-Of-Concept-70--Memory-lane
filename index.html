@@ -347,6 +347,37 @@
   </div>
 </div>
 
+<section class="lane-map" id="map" aria-labelledby="map-h">
+  <div class="container mm-head">
+    <p class="eyebrow" data-reveal="up">Find your way around</p>
+    <h2 id="map-h" class="split" data-split>The map of <em>Memory Lane</em></h2>
+    <p class="lead" data-reveal="up">Seven stops along one winding lane, from the radio tower to the comfort garden.</p>
+    <p class="mm-how" data-reveal="up"><span><i>1</i> tap a place to look closer</span><span><i>2</i> tap again to go there</span></p>
+  </div>
+  <div class="mm-frame" data-reveal="up">
+    <div class="mm-view">
+      <div class="mm-world">
+        <svg class="mm-svg" viewBox="0 0 1200 760" role="img" aria-label="An illustrated island map. A lane winds past seven places: the Radio Tower, Record Shop, Family Cottage, Diary Library, Post Box, Gazette Tower and Comfort Garden."></svg>
+        <div class="mm-pins"></div>
+      </div>
+      <button type="button" class="mm-reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M7.5 10.5h6M20 20l-4.8-4.8"/></svg>See the whole map</button>
+      <div class="mm-card" hidden aria-live="polite">
+        <button type="button" class="mm-round mm-close" aria-label="Close and zoom out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <div class="mm-card-top"><span class="mm-card-num">1</span><div><span class="mm-card-step">Stop 1 of 7</span><h3 class="mm-card-title">Radio Tower</h3></div></div>
+        <p class="mm-card-sub"></p>
+        <p class="mm-card-text"></p>
+        <div class="mm-card-row">
+          <button type="button" class="mm-round mm-prev" aria-label="Previous stop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <a class="btn btn-primary mm-go" href="radio.html">Visit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <button type="button" class="mm-round mm-next" aria-label="Next stop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+        <p class="mm-hint">Tap the pin again to go there</p>
+      </div>
+    </div>
+  </div>
+  <ul class="mm-legend" aria-label="Stops on the map"></ul>
+</section>
+
 <section class="section home-cream center" id="how">
   <div class="container">
     <div class="steps-head">
@@ -443,5 +474,7 @@
 <link rel="stylesheet" href="css/home-ambience.css">
 <script src="js/home-ambience.js"></script>
 <script defer src="js/nav-line.js"></script>
+<link rel="stylesheet" href="css/lane-map.css">
+<script defer src="js/lane-map.js"></script>
 </body>
 </html>
