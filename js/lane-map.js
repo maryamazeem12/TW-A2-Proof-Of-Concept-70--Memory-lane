@@ -462,26 +462,69 @@
   const traveller = new T.Sprite(new T.SpriteMaterial({ map: new T.CanvasTexture(gc), transparent: true, depthWrite: false, blending: T.AdditiveBlending }));
   traveller.scale.setScalar(2.6); traveller.visible = false; world.add(traveller);
 
-  const gran = new T.Group(), limb = (r1, r2, h, col) => { const g = new T.Group(), m = new T.Mesh(new T.CylinderGeometry(r1, r2, h, 10), M(col)); m.position.y = -h / 2; m.castShadow = true; g.add(m); return g; };
-  const part = (geo, col, x, y, z) => { const m = new T.Mesh(geo, M(col)); m.position.set(x, y, z); m.castShadow = true; gran.add(m); return m; };
-  const legL = limb(0.06, 0.055, 0.42, 0x5a4a44), legR = limb(0.06, 0.055, 0.42, 0x5a4a44);
-  legL.position.set(-0.08, 0.44, 0); legR.position.set(0.08, 0.44, 0); gran.add(legL, legR);
-  part(new T.SphereGeometry(0.07, 8, 6), 0x2a1d17, -0.08, 0.03, 0.03).scale.set(1, 0.6, 1.5);
-  part(new T.SphereGeometry(0.07, 8, 6), 0x2a1d17, 0.08, 0.03, 0.03).scale.set(1, 0.6, 1.5);
-  part(new T.CylinderGeometry(0.17, 0.29, 0.56, 16), 0x7b1e24, 0, 0.66, 0);                 // burgundy skirt
-  part(new T.CylinderGeometry(0.15, 0.19, 0.42, 14), 0xe8c27a, 0, 1.1, 0);                  // mustard cardigan
-  part(new T.SphereGeometry(0.15, 14, 10), 0xe8c27a, 0, 1.29, 0).scale.set(1.15, 0.55, 0.95);   // shoulders
-  part(new T.CylinderGeometry(0.05, 0.06, 0.08, 8), 0xf0c9a5, 0, 1.38, 0);                  // neck
-  part(new T.SphereGeometry(0.13, 16, 12), 0xf0c9a5, 0, 1.52, 0.01);                       // head
-  part(new T.SphereGeometry(0.138, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.55), 0xf2f0ec, 0, 1.53, -0.012);   // white hair
-  part(new T.SphereGeometry(0.075, 12, 10), 0xf2f0ec, 0, 1.62, -0.1);                      // bun
-  part(new T.TorusGeometry(0.04, 0.008, 6, 14), 0x8a6a3a, -0.05, 1.53, 0.125);              // glasses
-  part(new T.TorusGeometry(0.04, 0.008, 6, 14), 0x8a6a3a, 0.05, 1.53, 0.125);
-  const armL = limb(0.045, 0.04, 0.4, 0xe8c27a), armR = limb(0.045, 0.04, 0.4, 0xe8c27a);
-  armL.position.set(-0.2, 1.27, 0); armR.position.set(0.2, 1.27, 0); gran.add(armL, armR);
-  const cane = new T.Mesh(new T.CylinderGeometry(0.018, 0.018, 0.95, 6), M(0x5b3a22)); cane.position.set(0, -0.62, 0.06); cane.castShadow = true; armR.add(cane);
-  const bag = new T.Mesh(new T.BoxGeometry(0.14, 0.12, 0.06), M(0x3d2a1e)); bag.position.set(0, -0.44, 0); armL.add(bag);
-  gran.scale.setScalar(1.9); world.add(gran);
+  // grandma: soft rounded shapes, cardigan, pleated skirt, curly white hair, glasses and a cane
+  const gran = new T.Group(), body = new T.Group(); gran.add(body);
+  const GM = {};
+  const gm = (c, r = 0.8, extra) => GM[c + "" + r] || (GM[c + "" + r] = new T.MeshStandardMaterial(Object.assign({ color: c, roughness: r }, extra)));
+  const gp = (parent, geo, mat, x, y, z, sx, sy, sz) => { const m = new T.Mesh(geo, mat); m.position.set(x, y, z); if (sx) m.scale.set(sx, sy, sz); m.castShadow = true; parent.add(m); return m; };
+  const lathe = (pts, seg = 28) => new T.LatheGeometry(pts.map(([r, y]) => new T.Vector2(r, y)), seg);
+  const SKIN = gm(0xeac0a0, 0.65), WOOL = gm(0x7b2a32, 0.95), SKIRT = gm(0x3e4a5c, 0.9), HAIR = gm(0xf1efea, 0.9), SHOE = gm(0x2b211c, 0.5);
+  // legs: stockings and low shoes, hinged at the hip
+  const leg = (x) => { const g = new T.Group(); g.position.set(x, 0.5, 0);
+    gp(g, new T.CylinderGeometry(0.055, 0.045, 0.46, 14), gm(0xc9a892, 0.7), 0, -0.24, 0);
+    gp(g, new T.SphereGeometry(0.07, 14, 10), SHOE, 0, -0.47, 0.035, 0.9, 0.55, 1.5);
+    body.add(g); return g; };
+  const legL = leg(-0.075), legR = leg(0.075);
+  // skirt: a soft pleated bell to just below the knee
+  const skirtGeo = lathe([[0, 0.98], [0.17, 0.98], [0.2, 0.9], [0.25, 0.7], [0.29, 0.5], [0.3, 0.44], [0, 0.44]], 36);
+  { const p = skirtGeo.attributes.position; for (let k = 0; k < p.count; k++) { const x = p.getX(k), z = p.getZ(k), y = p.getY(k), a = Math.atan2(z, x), f = 1 + 0.035 * Math.sin(a * 14) * (1 - (y - 0.44) / 0.54); p.setX(k, x * f); p.setZ(k, z * f); } skirtGeo.computeVertexNormals(); }
+  gp(body, skirtGeo, SKIRT, 0, 0, 0);
+  // cardigan: rounded torso, a slight stoop, buttons, collar and pockets
+  const torso = new T.Group(); torso.position.y = 0.96; torso.rotation.x = 0.12; body.add(torso);
+  gp(torso, lathe([[0, 0], [0.2, 0], [0.21, 0.12], [0.2, 0.26], [0.17, 0.36], [0.1, 0.42], [0, 0.43]]), WOOL, 0, 0, 0, 1, 1, 0.82);
+  gp(torso, new T.TorusGeometry(0.075, 0.03, 8, 20), gm(0xf3ead6, 0.9), 0, 0.41, 0.01, 1, 1, 0.9).rotation.x = Math.PI / 2;   // lace collar
+  gp(torso, lathe([[0.1, 0.43], [0.16, 0.4], [0.23, 0.32], [0.26, 0.22], [0.265, 0.17], [0.25, 0.16]], 32), gm(0xd8c3a0, 0.95, { side: T.DoubleSide }), 0, 0, 0, 1, 1, 0.86);   // knitted shawl
+  for (let k = 0; k < 4; k++) gp(torso, new T.SphereGeometry(0.018, 8, 6), gm(0xc9a24a, 0.4, { metalness: 0.6 }), 0, 0.06 + k * 0.08, 0.17);
+  [-0.11, 0.11].forEach((x) => gp(torso, new T.BoxGeometry(0.08, 0.06, 0.01), gm(0x744a58, 0.95), x, 0.08, 0.165));
+  gp(torso, new T.SphereGeometry(0.012, 6, 6), gm(0x9b2c34, 0.5), 0.1, 0.3, 0.15);   // little brooch
+  // arms: sleeve, forearm and hand, hinged at the shoulder
+  const arm = (x) => { const g = new T.Group(); g.position.set(x, 0.33, 0); torso.add(g);
+    gp(g, new T.CapsuleGeometry(0.05, 0.2, 6, 12), WOOL, 0, -0.14, 0);
+    const fore = new T.Group(); fore.position.y = -0.27; fore.rotation.x = -0.35; g.add(fore);
+    gp(fore, new T.CapsuleGeometry(0.044, 0.16, 6, 12), WOOL, 0, -0.1, 0);
+    gp(fore, new T.SphereGeometry(0.042, 12, 10), SKIN, 0, -0.23, 0.01, 0.9, 1.1, 0.8);
+    g.userData.fore = fore; return g; };
+  const armL = arm(-0.22), armR = arm(0.22);
+  // a walking cane with a crook handle, in her right hand
+  const cane = new T.Group(); cane.position.set(0, -0.23, 0.02); cane.rotation.x = 0.35; armR.userData.fore.add(cane);
+  gp(cane, new T.CylinderGeometry(0.014, 0.012, 0.66, 8), gm(0x5b3a22, 0.45), 0, -0.33, 0);
+  gp(cane, new T.TorusGeometry(0.045, 0.014, 8, 16, Math.PI), gm(0x5b3a22, 0.45), 0.045, 0.0, 0).rotation.z = 0;
+  // a handbag over the left arm
+  const bag = new T.Group(); bag.position.set(0, -0.12, 0.02); armL.userData.fore.add(bag);
+  gp(bag, new T.BoxGeometry(0.15, 0.11, 0.06), gm(0x6b2a22, 0.5), 0, -0.1, 0.03);
+  gp(bag, new T.TorusGeometry(0.05, 0.008, 6, 16, Math.PI), gm(0x6b2a22, 0.5), 0, -0.045, 0.03);
+  gp(bag, new T.BoxGeometry(0.03, 0.02, 0.01), gm(0xc9a24a, 0.4, { metalness: 0.6 }), 0, -0.07, 0.062);
+  // head: face, nose, ears, rosy cheeks, glasses, curly hair set in a bun
+  const head = new T.Group(); head.position.set(0, 0.5, 0.03); torso.add(head);
+  gp(head, new T.CylinderGeometry(0.045, 0.055, 0.08, 12), SKIN, 0, -0.06, 0);
+  gp(head, new T.SphereGeometry(0.12, 24, 18), SKIN, 0, 0.06, 0, 0.95, 1.05, 1);
+  gp(head, new T.SphereGeometry(0.022, 10, 8), gm(0xe0ac8a, 0.6), 0, 0.045, 0.118, 1, 0.9, 1.1);          // nose
+  [-1, 1].forEach((s) => {
+    gp(head, new T.SphereGeometry(0.026, 10, 8), SKIN, s * 0.115, 0.05, -0.005, 0.5, 1, 0.8);              // ears
+    gp(head, new T.SphereGeometry(0.03, 10, 8), gm(0xe9a093, 0.7), s * 0.065, 0.02, 0.095, 1, 0.7, 0.5);  // cheeks
+    gp(head, new T.SphereGeometry(0.011, 8, 6), gm(0x2a1f1a, 0.3), s * 0.042, 0.08, 0.108);               // eyes
+    const lens = gp(head, new T.TorusGeometry(0.03, 0.005, 6, 18), gm(0xb08a4a, 0.3, { metalness: 0.7 }), s * 0.043, 0.08, 0.118); lens.rotation.y = s * 0.15;
+  });
+  gp(head, new T.CylinderGeometry(0.004, 0.004, 0.025, 4), gm(0xb08a4a, 0.3, { metalness: 0.7 }), 0, 0.08, 0.12).rotation.z = Math.PI / 2;
+  gp(head, new T.TorusGeometry(0.018, 0.004, 4, 10, Math.PI), gm(0x9a5a50, 0.6), 0, 0.005, 0.105).rotation.z = Math.PI;   // a small smile
+  for (let k = 0; k < 26; k++) {   // soft white curls over the crown
+    const a = (k / 26) * Math.PI * 2 * 2.3, rr = 0.04 + (k / 26) * 0.08, y = 0.17 - (k / 26) * 0.09;
+    const x = Math.cos(a) * rr, z = Math.sin(a) * rr - 0.01;
+    if (z > 0.06 && y < 0.12) continue;   // keep the face clear
+    gp(head, new T.SphereGeometry(0.04 + (k % 3) * 0.006, 10, 8), HAIR, x, y, z);
+  }
+  gp(head, new T.SphereGeometry(0.06, 14, 10), HAIR, 0, 0.14, -0.1);   // bun
+  body.rotation.x = 0.04;  gran.scale.setScalar(1.9); world.add(gran);
   // where each place sits along the lane (0..1)
   const placeU = PLACES.map((p) => { const x = toX(p.x), z = toZ(p.y); let best = 0, m = 1e9; for (let k = 0; k <= 600; k++) { const q = laneCurve.getPointAt(k / 600), d = (q.x - x) ** 2 + (q.z - z) ** 2; if (d < m) { m = d; best = k / 600; } } return best; });
   const walker = { u: placeU[0] - 0.03, step: 0, going: 0, face: 0 };
@@ -503,7 +546,8 @@
     if (walker.going) walker.step += dt * 7.5; else walker.step += (Math.round(walker.step / Math.PI) * Math.PI - walker.step) * Math.min(1, dt * 6);
     const s = Math.sin(walker.step), amp = walker.going ? 0.55 : 0;
     legL.rotation.x = s * amp; legR.rotation.x = -s * amp;
-    armL.rotation.x = -s * amp * 0.7; armR.rotation.x = s * amp * 0.5 - 0.15;
+    armL.rotation.x = -s * amp * 0.45 + 0.05; armR.rotation.x = s * amp * 0.35 - 0.2; armL.rotation.z = -0.12; armR.rotation.z = 0.1;
+    head.rotation.y = walker.going ? 0 : Math.sin(clock * 0.6) * 0.25; head.rotation.x = walker.going ? 0.08 : 0;
     const bob = walker.going ? Math.abs(Math.cos(walker.step)) * 0.04 : 0;
     gran.position.y += bob; gran.rotation.z = walker.going ? s * 0.04 : 0;
   }
