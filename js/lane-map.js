@@ -87,7 +87,8 @@
 
   const T = window.THREE;
   let gl = null;
-  try { gl = T && (canvas.getContext("webgl2") || canvas.getContext("webgl")); } catch (e) { gl = null; }
+  const glOpts = { antialias: true, alpha: true, powerPreference: "high-performance", preserveDrawingBuffer: /[?&]conv=/.test(location.search) };
+  try { gl = T && (canvas.getContext("webgl2", glOpts) || canvas.getContext("webgl", glOpts)); } catch (e) { gl = null; }
   if (!gl) {
     root.classList.add("no-3d");
     route.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) show(+b.dataset.i); });
@@ -179,7 +180,7 @@
   }
 
   /* ---------- renderer, scene, camera, light ---------- */
-  const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
+  const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance", preserveDrawingBuffer: /[?&]conv=/.test(location.search) });   // keep the picture readable when the wireframe exporter snapshots the page
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   renderer.outputColorSpace = T.SRGBColorSpace;
   renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
@@ -897,6 +898,7 @@
   }
 
   /* ---------- the entrance: the block rises, the mountains grow, the lane is drawn ---------- */
+  if (/[?&]conv=/.test(location.search)) window.__mmRender = () => { need = true; frame(performance.now()); return 1; };   // used by the wireframe exporter
   resize(); Object.assign(rig, home);
   if (window.gsap && !calm()) {
     const fullIdx = laneGeo.index.count, glowIdx = glowGeo.index.count, lp = { t: 0 };
