@@ -22,6 +22,8 @@
   ];
   const COAST = [[110, 560], [86, 470], [138, 398], [126, 330], [206, 286], [298, 298], [330, 226], [420, 204], [500, 246], [560, 196], [640, 164], [722, 196], [782, 146], [872, 112], [962, 132], [1044, 176], [1112, 248], [1124, 330], [1082, 392], [1124, 452], [1094, 522], [1012, 548], [952, 604], [870, 604], [800, 644], [700, 622], [620, 664], [520, 642], [440, 684], [340, 664], [258, 694], [176, 654]];
   const LANE = [[158, 604], [250, 520], [330, 446], [400, 392], [482, 470], [560, 545], [632, 440], [692, 330], [760, 420], [822, 492], [884, 380], [922, 250], [992, 322], [1032, 412]];
+  const RIVER = [[566, 334], [592, 380], [618, 428], [656, 476], [700, 520], [736, 580], [764, 640], [790, 720]];
+  const RIVER2 = [[610, 110], [604, 190], [578, 252], [556, 298]];
   const RAIL = [[300, 640], [420, 616], [520, 606], [640, 604], [760, 584], [880, 566], [970, 520]];
 
   /* ---------- helpers ---------- */
@@ -135,7 +137,7 @@
   }
 
   /* ---------- the map itself ---------- */
-  const laneD = smooth(LANE, false), coastD = smooth(COAST, true), railD = smooth(RAIL, false);
+  const laneD = smooth(LANE, false), coastD = smooth(COAST, true), railD = smooth(RAIL, false), riverD = smooth(RIVER, false), riverD2 = smooth(RIVER2, false);
   const depth = [[170, "#2a5f71", "#2b6274"], [136, "#2f6879", "#30697b"], [104, "#367282", "#387484"], [76, "#3f7e8c", "#418090"], [50, "#4b8c97", "#4e8f9a"], [26, "#5e9ea6", "#62a2a9"]];
   let s = `<defs>
       <radialGradient id="mm-sea" cx="45%" cy="50%" r="75%"><stop offset="0" stop-color="#2f6577"/><stop offset=".7" stop-color="#204e60"/><stop offset="1" stop-color="#163a4a"/></radialGradient>
@@ -151,22 +153,24 @@
       <mask id="mm-lane-mask"><path class="mm-lane-reveal" d="${laneD}" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round"/></mask>
       <mask id="mm-land-mask"><circle class="mm-land-reveal" cx="600" cy="400" r="800" fill="#fff"/></mask>
     </defs>
-    <rect width="${W}" height="${H}" fill="url(#mm-sea)"/>
-    <g class="mm-depth">${depth.map(([w, line, water]) => `<path d="${coastD}" fill="none" stroke="${line}" stroke-width="${w + 3}" stroke-linejoin="round"/><path d="${coastD}" fill="none" stroke="${water}" stroke-width="${w}" stroke-linejoin="round"/>`).join("")}</g>
-    <g class="mm-waves" fill="none" stroke="rgba(235,245,245,.5)" stroke-width="1.4" stroke-linecap="round">`;
-  for (let i = 0; i < 70; i++) {
-    let x, y; do { x = r(20, W - 20); y = r(20, H - 20); } while (inside(x, y) || inside(x, y - 34) || inside(x, y + 34) || inside(x - 34, y) || inside(x + 34, y));
-    const w = r(8, 16);
-    s += `<path class="mm-wave" style="--d:${r(0, 5).toFixed(2)}s" d="M${x.toFixed(0)} ${y.toFixed(0)} q${(w / 2).toFixed(1)} -4 ${w.toFixed(1)} 0 t${w.toFixed(1)} 0"/>`;
-  }
-  s += `</g>
-    <rect class="mm-sunset" x="-200" y="260" width="700" height="700" fill="url(#mm-sun)"/>
-    <path d="${coastD}" fill="none" stroke="rgba(245,250,245,.6)" stroke-width="14" class="mm-foam"/>
+    <g class="mm-parch" fill="none" stroke="rgba(90,60,30,.22)" stroke-width="1.2" stroke-linecap="round">
+      <path d="M0 210 C80 190 120 240 60 300 S 10 420 70 470" stroke-dasharray="6 5"/><path d="M1200 520 C1140 560 1170 640 1100 700 S 1010 740 980 760" stroke-dasharray="6 5"/>
+      <path d="M300 0 C330 60 400 80 380 140"/><path d="M1160 80 C1120 120 1150 170 1190 190"/>
+      <g stroke="rgba(90,60,30,.3)">${Array.from({ length: 9 }, (_, k) => `<path d="M${30 + k * 16} ${700 - k * 4} l10 -22 l10 22"/>`).join("")}${Array.from({ length: 7 }, (_, k) => `<path d="M${1110 + (k % 3) * 22} ${120 + Math.floor(k / 3) * 26} l10 -20 l10 20"/>`).join("")}</g>
+    </g>
     <g class="mm-land" mask="url(#mm-land-mask)">
-      <path d="${coastD}" fill="url(#mm-cliff)" stroke="#5a4230" stroke-width="10" stroke-linejoin="round" transform="translate(0 13)"/>
-      <path d="${coastD}" fill="#e3cf9f" stroke="#e3cf9f" stroke-width="12" stroke-linejoin="round"/>
-      <g clip-path="url(#mm-land-clip)"><rect width="${W}" height="${H}" fill="#d4bf90"/><image class="mm-terrain" width="${W}" height="${H}" preserveAspectRatio="none"/></g>
-      <ellipse cx="544" cy="318" rx="56" ry="27" fill="#e3cf9f"/><ellipse cx="544" cy="318" rx="51" ry="23" fill="url(#mm-lake)"/><ellipse cx="532" cy="312" rx="24" ry="6" fill="rgba(255,255,255,.28)" class="mm-glint"/>
+      <path d="${coastD}" fill="none" stroke="rgba(120,140,80,.28)" stroke-width="26" stroke-linejoin="round"/>
+      <path d="${coastD}" fill="none" stroke="rgba(120,140,80,.35)" stroke-width="10" stroke-linejoin="round"/>
+      <g clip-path="url(#mm-land-clip)"><rect width="${W}" height="${H}" fill="#c2c08c"/><image class="mm-terrain" width="${W}" height="${H}" preserveAspectRatio="none"/>
+        <g class="mm-river" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="${riverD}" stroke="#d9cfa8" stroke-width="34"/><path d="${riverD2}" stroke="#d9cfa8" stroke-width="18"/>
+          <path d="${riverD}" stroke="#5f97a8" stroke-width="28"/><path d="${riverD2}" stroke="#5f97a8" stroke-width="13"/>
+          <path d="${riverD}" stroke="#7fb3bf" stroke-width="18"/><path d="${riverD2}" stroke="#7fb3bf" stroke-width="7"/>
+          <path class="mm-flow" d="${riverD}" stroke="rgba(240,250,250,.55)" stroke-width="1.4" stroke-dasharray="10 26"/>
+          <path class="mm-flow mm-flow2" d="${riverD}" stroke="rgba(240,250,250,.35)" stroke-width="1" stroke-dasharray="6 40" transform="translate(5 2)"/>
+        </g>
+      </g>
+      <ellipse cx="544" cy="318" rx="56" ry="27" fill="#d9cfa8"/><ellipse cx="544" cy="318" rx="51" ry="23" fill="url(#mm-lake)"/><ellipse cx="532" cy="312" rx="24" ry="6" fill="rgba(255,255,255,.28)" class="mm-glint"/>
     </g>
     <path class="mm-ink" d="${coastD}" fill="none" stroke="#3a2a1a" stroke-width="1.4" stroke-linejoin="round" opacity=".75"/>
     <g class="mm-rail"><path d="${railD}" fill="none" stroke="#5a4430" stroke-width="7" stroke-dasharray="2 4"/><path d="${railD}" fill="none" stroke="#3a2a1c" stroke-width="5.2"/><path d="${railD}" fill="none" stroke="#d7c49a" stroke-width="2.6"/></g>
@@ -184,24 +188,18 @@
       <g class="mm-car" data-c="1"><rect x="-11" y="-9" width="22" height="9" rx="1.5" fill="#5c6638"/><rect x="-11" y="-11" width="22" height="3" rx="1" fill="#2f3321"/><rect x="-8" y="-7" width="4" height="3" fill="#ffd98e"/><rect x="-1" y="-7" width="4" height="3" fill="#ffd98e"/><rect x="6" y="-7" width="3" height="3" fill="#ffd98e"/></g>
       <g class="mm-car" data-c="2"><rect x="-12" y="-10" width="18" height="10" rx="2" fill="#1f1a16"/><rect x="2" y="-15" width="10" height="15" rx="1.5" fill="#2b2420"/><rect x="-9" y="-15" width="4" height="6" fill="#1f1a16"/><circle cx="-7" cy="0" r="3" fill="#4a3a2c"/><circle cx="4" cy="0" r="3" fill="#4a3a2c"/><rect x="4" y="-13" width="5" height="4" fill="#ffd98e"/></g></g>
     <g class="mm-steam"></g>
-    <g class="mm-lighthouse" transform="translate(120 520)">${lighthouse()}</g>
-    <g class="mm-ships"><g transform="translate(430 70)">${ship(0)}</g><g transform="translate(1110 640)">${ship(1)}</g></g>
-    <g class="mm-start" transform="translate(158 604)"><circle r="5" fill="#fff2cc" stroke="#3a2a1a" stroke-width="1.4"/><circle r="2" fill="#7B1E24"/><text x="10" y="18" font-family="Instrument Serif, serif" font-style="italic" font-size="15" fill="#fbf3dc" stroke="#2a2016" stroke-width="3" paint-order="stroke">start here</text></g>
-    <g class="mm-storm" transform="translate(250 112)">
-      <ellipse cx="30" cy="70" rx="120" ry="34" fill="url(#mm-shade-g)"/>
-      <g class="mm-rain" stroke="rgba(220,230,240,.6)" stroke-width="1.2">${Array.from({ length: 16 }, (_, k) => `<path d="M${-70 + k * 9} 10 l-6 28"/>`).join("")}</g>
-      <path class="mm-bolt" d="M18 4 l-10 22 h9 l-12 24 l24 -30 h-10 l10 -16z" fill="#fff6c8"/>
-      ${[[-60, 0, 46, 26], [-20, -14, 52, 32], [28, -6, 48, 28], [66, 4, 40, 22], [0, 10, 80, 22]].map(([x, y, rx, ry]) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#mm-storm)"/>`).join("")}
-    </g>
+    <g class="mm-bridges"></g>
+    <g class="mm-steamer"><path d="M-14 -4 h26 l4 4 l-4 4 h-26z" fill="#f1e6cc" stroke="#3a2a1a" stroke-width=".8"/><rect x="-8" y="-3" width="12" height="6" fill="#7B1E24"/><rect x="-2" y="-9" width="4" height="7" fill="#2b2116"/><circle cx="-11" cy="0" r="3" fill="#5a3b22"/></g>
+    <g class="mm-start" transform="translate(158 604)"><circle r="5" fill="#fff2cc" stroke="#3a2a1a" stroke-width="1.4"/><circle r="2" fill="#7B1E24"/><text x="10" y="18" font-family="Instrument Serif, serif" font-style="italic" font-size="15" fill="#2b2116" stroke="#efe3c2" stroke-width="3" paint-order="stroke">start here</text></g>
     <g class="mm-fogs">${[[720, 210, 140, 46], [980, 330, 120, 40], [420, 560, 150, 44], [880, 640, 130, 36]].map(([x, y, rx, ry]) => `<ellipse class="mm-fog" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#mm-fog)"/>`).join("")}</g>
-    <g class="mm-gulls" fill="none" stroke="#f2ede0" stroke-width="1.3" stroke-linecap="round"><path class="mm-gull" d="M640 90 q5 -5 10 0 q5 -5 10 0"/><path class="mm-gull" style="--d:.6s" d="M672 76 q4 -4 8 0 q4 -4 8 0"/></g>
+    <g class="mm-gulls" fill="none" stroke="#3a2a1a" stroke-width="1.2" stroke-linecap="round"><path class="mm-gull" d="M640 90 q5 -5 10 0 q5 -5 10 0"/><path class="mm-gull" style="--d:.6s" d="M672 76 q4 -4 8 0 q4 -4 8 0"/></g>
     <g class="mm-compass" transform="translate(88 92)">
       <circle r="44" fill="rgba(244,234,208,.92)" stroke="#3a2a1a" stroke-width="1"/><circle r="38" fill="none" stroke="#3a2a1a" stroke-width=".6"/>
       <g stroke="#3a2a1a" stroke-width=".6">${Array.from({ length: 32 }, (_, k) => `<path d="M0 -38 v${k % 4 ? 3 : 6}" transform="rotate(${k * 11.25})"/>`).join("")}</g>
       <g class="mm-needle">${[0, 90, 180, 270].map((a) => `<g transform="rotate(${a})"><path d="M0 -32 L5 0 H0Z" fill="#3a2a1a"/><path d="M0 -32 L-5 0 H0Z" fill="#f4ead0" stroke="#3a2a1a" stroke-width=".6"/></g>`).join("")}${[45, 135, 225, 315].map((a) => `<g transform="rotate(${a})"><path d="M0 -20 L3.5 0 H0Z" fill="#7B1E24"/><path d="M0 -20 L-3.5 0 H0Z" fill="#f4ead0" stroke="#7B1E24" stroke-width=".6"/></g>`).join("")}</g>
       <circle r="2.4" fill="#b8893e"/>
     </g>
-    <g class="mm-cartouche" transform="translate(660 62)"><text y="0" text-anchor="middle" font-family="Gloock, serif" font-size="22" fill="#fbf3dc" stroke="#1c2a30" stroke-width="3" paint-order="stroke" letter-spacing="2">MEMORY LANE</text><text y="18" text-anchor="middle" font-family="Instrument Serif, serif" font-style="italic" font-size="13" fill="#f0dca8" stroke="#1c2a30" stroke-width="3" paint-order="stroke">in the golden years</text></g>
+    <g class="mm-cartouche" transform="translate(660 62)"><text y="0" text-anchor="middle" font-family="Gloock, serif" font-size="24" fill="#2b2116" letter-spacing="2" transform="rotate(-3)">MEMORY LANE</text><text y="20" text-anchor="middle" font-family="Instrument Serif, serif" font-style="italic" font-size="14" fill="#5a4630" transform="rotate(-3)">in the golden years</text><path d="M-60 32 h120" stroke="#2b2116" stroke-width="1" transform="rotate(-3)"/></g>
     <g class="mm-roller"><circle r="6.5" fill="#1b1410"/><circle r="2.8" fill="#d9a54e"/><circle r=".9" fill="#1b1410"/></g>`;
   svg.innerHTML = s;
 
@@ -227,7 +225,7 @@
       for (const [hx, hy, hr, ha] of HILLS) { const d2 = (x - hx) ** 2 + (y - hy) ** 2; n += ha * Math.exp(-d2 / (2 * hr * hr)) * (0.7 + 0.6 * vn(x / 22, y / 22)); }
       const i = y * cw + x; h[i] = n; veg[i] = vn(x / 90 + 40, y / 90 + 40) * 0.7 + vn(x / 30, y / 30) * 0.3;
     }
-    const RAMP = [[0.3, [214, 196, 150]], [0.5, [206, 186, 138]], [0.66, [190, 164, 116]], [0.82, [166, 138, 98]], [0.98, [150, 126, 96]], [1.25, [232, 226, 214]]];
+    const RAMP = [[0.3, [196, 196, 148]], [0.5, [184, 188, 134]], [0.66, [176, 168, 122]], [0.82, [160, 140, 104]], [0.98, [150, 130, 102]], [1.25, [232, 226, 214]]];
     const colour = (v) => {
       if (v <= RAMP[0][0]) return RAMP[0][1];
       for (let i = 1; i < RAMP.length; i++) if (v <= RAMP[i][0]) {
@@ -244,7 +242,7 @@
       const len = Math.hypot(dx, dy, 1), sh = Math.max(0, (-dx * L[0] - dy * L[1] + L[2]) / len);
       let col = colour(h[i]);
       const g = Math.max(0, Math.min(1, (veg[i] - 0.5) * 3.2)) * (h[i] < 0.8 ? 1 : 0.2);   // meadows
-      col = [col[0] + (128 - col[0]) * g * 0.55, col[1] + (150 - col[1]) * g * 0.55, col[2] + (92 - col[2]) * g * 0.55];
+      col = [col[0] + (132 - col[0]) * g * 0.6, col[1] + (156 - col[1]) * g * 0.6, col[2] + (88 - col[2]) * g * 0.6];
       const lit = 0.55 + 0.75 * sh, grain = 0.96 + rr() * 0.08;
       px[i * 4] = col[0] * lit * grain; px[i * 4 + 1] = col[1] * lit * grain; px[i * 4 + 2] = col[2] * lit * grain; px[i * 4 + 3] = 255;
     }
@@ -258,8 +256,26 @@
   const near = [];
   for (let l = 0; l <= laneLen; l += 12) { const p = lane.getPointAtLength(l); near.push([p.x, p.y, 18]); }
   for (let l = 0; l <= railLen; l += 12) { const p = rail.getPointAtLength(l); near.push([p.x, p.y, 16]); }
+  const river = svg.querySelector(".mm-river path"), riverLen = river.getTotalLength(), river2 = svg.querySelectorAll(".mm-river path")[1];
+  for (let l = 0; l <= riverLen; l += 10) { const p = river.getPointAtLength(l); near.push([p.x, p.y, 24]); }
+  for (let l = 0; l <= river2.getTotalLength(); l += 10) { const p = river2.getPointAtLength(l); near.push([p.x, p.y, 16]); }
+  // stone bridges wherever the lane or the railway crosses the river
+  const crossings = (a, aLen, b, bLen) => {
+    const out = [], bp = [];
+    for (let l = 0; l <= bLen; l += 3) { const p = b.getPointAtLength(l); bp.push([p.x, p.y]); }
+    for (let l = 0; l <= aLen; l += 3) {
+      const p = a.getPointAtLength(l);
+      if (bp.some(([x, y]) => Math.hypot(x - p.x, y - p.y) < 3) && out.every((o) => Math.hypot(o.x - p.x, o.y - p.y) > 40)) {
+        const q = a.getPointAtLength(Math.min(aLen, l + 4)), o = a.getPointAtLength(Math.max(0, l - 4));
+        out.push({ x: p.x, y: p.y, ang: Math.atan2(q.y - o.y, q.x - o.x) * 180 / Math.PI });
+      }
+    }
+    return out;
+  };
+  svg.querySelector(".mm-bridges").innerHTML = crossings(lane, laneLen, river, riverLen).concat(crossings(rail, railLen, river, riverLen)).map(({ x, y, ang }) =>
+    `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang.toFixed(1)})"><rect x="-24" y="-8" width="48" height="16" rx="2" fill="rgba(20,15,5,.3)" transform="translate(2 4)"/><rect x="-24" y="-7" width="48" height="14" rx="2" fill="#cdbb95"/><rect x="-24" y="-7" width="48" height="3" fill="#a8946c"/><rect x="-24" y="4" width="48" height="3" fill="#a8946c"/>${[-16, -5, 6, 17].map((bx) => `<rect x="${bx - 1.5}" y="-9" width="3" height="3" fill="#8a7650"/><rect x="${bx - 1.5}" y="6" width="3" height="3" fill="#8a7650"/>`).join("")}</g>`).join("");
   const clear = (x, y) => PLACES.every((p) => Math.hypot(p.x - x, (p.y - y) * 1.2) > 70) && near.every(([lx, ly, m]) => Math.hypot(lx - x, ly - y) > m) &&
-    Math.hypot((x - 544) / 70, (y - 318) / 38) > 1 && Math.hypot(158 - x, 604 - y) > 40 && Math.hypot(120 - x, 520 - y) > 40;
+    Math.hypot((x - 544) / 70, (y - 318) / 38) > 1 && Math.hypot(158 - x, 604 - y) > 40 ;
   const GROVES = [[330, 560, 70], [460, 290, 60], [640, 560, 50], [770, 250, 55], [1010, 300, 55], [900, 440, 50], [190, 430, 50], [700, 470, 40], [1060, 500, 40], [380, 650, 30], [300, 360, 40]];
   const trees = [];
   for (let tries = 0; trees.length < 300 && tries < 12000; tries++) {
@@ -404,20 +420,19 @@
   gsap.set(".lane-map .mm-bld", { scale: 0, transformOrigin: "50% 100%" });
   gsap.set(".lane-map .mm-tree", { opacity: 0 });
   gsap.set(pinParts.flat(), { opacity: 0, y: -18 });
-  gsap.set(".lane-map .mm-depth, .lane-map .mm-foam, .lane-map .mm-rail, .lane-map .mm-train, .lane-map .mm-lighthouse, .lane-map .mm-ships, .lane-map .mm-storm, .lane-map .mm-fogs", { opacity: 0 });
+  gsap.set(".lane-map .mm-parch, .lane-map .mm-rail, .lane-map .mm-train, .lane-map .mm-bridges, .lane-map .mm-steamer, .lane-map .mm-fogs", { opacity: 0 });
   gsap.set(".lane-map .mm-compass, .lane-map .mm-cartouche, .lane-map .mm-start", { opacity: 0 });
   gsap.set(roller, { opacity: 0 });
   const intro = gsap.timeline({ paused: true, defaults: { force3D: false } })
     .to(ink, { strokeDashoffset: 0, duration: 2, ease: "power1.inOut" })
-    .to(".lane-map .mm-depth", { opacity: 1, duration: 1.4, ease: "sine.out" }, 0.3)
+    .to(".lane-map .mm-parch", { opacity: 1, duration: 1.4, ease: "sine.out" }, 0.3)
     .fromTo(landReveal, { attr: { r: 0 } }, { attr: { r: 760 }, duration: 1.9, ease: "power2.inOut" }, 0.8)
-    .to(".lane-map .mm-foam", { opacity: 1, duration: 1 }, 1.5)
     .to(".lane-map .mm-compass", { opacity: 1, duration: 0.8 }, 1)
     .fromTo(".lane-map .mm-needle", { rotation: -160, svgOrigin: "0 0" }, { rotation: 0, svgOrigin: "0 0", duration: 2.4, ease: "elastic.out(1, 0.4)" }, 1)
     .to(".lane-map .mm-cartouche", { opacity: 1, duration: 0.8 }, 1.4)
     .to(".lane-map .mm-tree", { opacity: 1, duration: 0.6, stagger: { each: 0.0035, from: "random" } }, 1.6)
-    .to(".lane-map .mm-rail, .lane-map .mm-lighthouse, .lane-map .mm-ships", { opacity: 1, duration: 0.8 }, 2)
-    .to(".lane-map .mm-storm, .lane-map .mm-fogs", { opacity: 1, duration: 1.6 }, 2.2)
+    .to(".lane-map .mm-rail, .lane-map .mm-bridges, .lane-map .mm-steamer", { opacity: 1, duration: 0.8 }, 2)
+    .to(".lane-map .mm-fogs", { opacity: 1, duration: 1.6 }, 2.2)
     .to(".lane-map .mm-start", { opacity: 1, duration: 0.5 }, 2.3)
     .to(reveal, { strokeDashoffset: 0, duration: 3, ease: "power1.inOut" }, 2.4);
   PLACES.forEach((p, i) => {
@@ -455,13 +470,12 @@
   if (window.ScrollTrigger) ScrollTrigger.create({ trigger: view, start: "top 80%", once: true, onEnter: () => intro.play() });
   else intro.play();
 
-  // ships sail slowly along their stretch of sea
-  const ships = svg.querySelectorAll(".mm-ship");
-  gsap.to(ships[0], { x: -300, duration: 46, ease: "sine.inOut", yoyo: true, repeat: -1 });
-  gsap.to(ships[1], { x: 70, y: 40, duration: 30, ease: "sine.inOut", yoyo: true, repeat: -1 });
+  // a little steamer paddles down the river and back
+  const steamer = svg.querySelector(".mm-steamer"), boat = { t: 0 };
+  const putBoat = () => { const L = 10 + boat.t * (riverLen * 0.82), p = river.getPointAtLength(L), q = river.getPointAtLength(L + 3); steamer.setAttribute("transform", `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${(Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI).toFixed(1)}) scale(${boat.dir || 1} 1)`); };
+  putBoat();
+  gsap.timeline({ repeat: -1 }).set(boat, { dir: 1 }).to(boat, { t: 1, duration: 26, ease: "sine.inOut", onUpdate: putBoat }).set(boat, { dir: -1 }, "+=1").to(boat, { t: 0, duration: 26, ease: "sine.inOut", onUpdate: putBoat }).to({}, { duration: 1 });
   // fog banks and the storm drift; the lighthouse turns
   svg.querySelectorAll(".mm-fog").forEach((f, k) => gsap.to(f, { x: [90, -80, 70, -60][k], opacity: [0.6, 0.9, 0.7, 0.8][k], duration: [22, 26, 24, 20][k], ease: "sine.inOut", yoyo: true, repeat: -1 }));
-  gsap.to(".lane-map .mm-storm", { x: 70, duration: 30, ease: "sine.inOut", yoyo: true, repeat: -1 });
-  gsap.to(".lane-map .mm-beam", { rotation: 360, transformOrigin: "50% 50%", duration: 9, ease: "none", repeat: -1 });
   gsap.to(".lane-map .mm-gulls", { x: 300, y: 40, duration: 36, ease: "sine.inOut", yoyo: true, repeat: -1 });
 })();

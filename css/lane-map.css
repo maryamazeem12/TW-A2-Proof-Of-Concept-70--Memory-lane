@@ -280,3 +280,14 @@
 .mm-glint { animation: mm-foam 4s ease-in-out infinite; }
 .mm-label strong { font-size: 14px; }
 .mm-tip { background: rgba(28, 20, 12, .78); }
+/* drawn straight onto the parchment: no box, edges fade into the paper */
+.mm-view { background: transparent; box-shadow: none; overflow: visible; }
+.mm-view > .mm-world { overflow: hidden; -webkit-mask: radial-gradient(115% 105% at 50% 50%, #000 62%, transparent 82%); mask: radial-gradient(115% 105% at 50% 50%, #000 62%, transparent 82%); }
+.lane-map.is-zoomed .mm-view > .mm-world { -webkit-mask: none; mask: none; }
+.lane-map.is-zoomed .mm-view { overflow: hidden; }
+.mm-view::after, .mm-view::before { content: none; }
+.mm-svg { overflow: visible; }
+.mm-flow { animation: mm-flow 9s linear infinite; } .mm-flow2 { animation-duration: 14s; }
+@keyframes mm-flow { to { stroke-dashoffset: -360; } }
+/* smaller instructions chip */
+.mm-tip { bottom: 8px; padding: 4px 10px; font-size: 10.5px; letter-spacing: .03em; background: rgba(43, 33, 22, .6); }
