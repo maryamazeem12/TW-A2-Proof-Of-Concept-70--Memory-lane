@@ -50,17 +50,34 @@
     if (window.gsap && !calm()) gsap.fromTo(panel.querySelectorAll(".mm-title, .mm-sub, .mm-text"), { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, stagger: 0.05, ease: "power3.out", overwrite: true });
   }
   show(0);
-  function visit(i, from) {
+  // going in: the camera flies down to the place and through its door into warm light, then the page opens
+  let entering = false;
+  function visit(i) {
     const href = PLACES[i].href;
-    if (calm() || !window.gsap) { location.href = href; return; }
-    const b = from.getBoundingClientRect(), dot = document.createElement("div");
-    dot.className = "mm-leave";
-    dot.style.left = b.left + b.width / 2 + "px"; dot.style.top = b.top + b.height / 2 + "px";
-    document.body.appendChild(dot);
-    gsap.fromTo(dot, { scale: 0 }, { scale: Math.hypot(innerWidth, innerHeight) / 10, duration: 0.7, ease: "power3.in", onComplete: () => { location.href = href; } });
+    if (calm() || !window.gsap || entering) { if (!entering) location.href = href; return; }
+    entering = true;
+    if (active !== i) { active = i; show(i); pins.forEach((p, k) => p.classList.toggle("is-active", k === i)); }
+    root.classList.add("is-zoomed", "is-entering");
+    const g = placeGroups[i], door = document.createElement("div");
+    door.className = "mm-door"; document.body.appendChild(door);
+    const aim = () => {   // where the house is on screen right now
+      const v = g.position.clone(); v.y = (v.y + 0.8) * world.scale.y + world.position.y; v.project(camera);
+      const r = canvas.getBoundingClientRect();
+      door.style.setProperty("--x", r.left + (v.x + 1) / 2 * r.width + "px"); door.style.setProperty("--y", r.top + (1 - v.y) / 2 * r.height + "px");
+    };
+    rig.az += drag; drag = 0;
+    gsap.timeline({ onUpdate: () => { need = true; aim(); } })
+      .to([panel, pinsBox, root.querySelector(".mm-drag")], { opacity: 0, duration: 0.4, ease: "power1.out" }, 0)
+      .to(rig, { tx: g.position.x, ty: g.position.y + 0.9, tz: g.position.z, r: 22, pol: 1.0, duration: 0.9, ease: "power2.inOut", overwrite: true }, 0)
+      .to(rig, { r: 3.6, pol: 1.3, duration: 1.15, ease: "power3.in" }, 0.85)
+      .fromTo(door, { "--r": "0vmax", opacity: 0 }, { "--r": "170vmax", opacity: 1, duration: 0.8, ease: "power2.in" }, 1.3)
+      .add(() => { location.href = href; }, 2.1);
   }
-  addEventListener("pageshow", () => document.querySelectorAll(".mm-leave").forEach((d) => d.remove()));
-  panel.querySelector(".mm-go").addEventListener("click", (e) => { e.preventDefault(); visit(shown, e.currentTarget); });
+  addEventListener("pageshow", (e) => {
+    document.querySelectorAll(".mm-door, .mm-leave").forEach((d) => d.remove());
+    if (entering) { entering = false; root.classList.remove("is-entering"); if (window.gsap) gsap.set([panel, pinsBox, root.querySelector(".mm-drag")], { opacity: 1 }); unfocus(); }
+  });
+  panel.querySelector(".mm-go").addEventListener("click", (e) => { e.preventDefault(); visit(shown); });
 
   const T = window.THREE;
   let gl = null;

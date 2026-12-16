@@ -178,3 +178,9 @@
     linear-gradient(180deg, #3b0f17 0%, #2a0a10 45%, #16060a 100%);
 }
 .lane-map::after, .lane-map.mm-live::after { content: none; display: none; }
+/* going in through the door: pins and card step aside, warm light floods out */
+@property --r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+.lane-map .mm-pins, .lane-map .mm-panel, .lane-map .mm-drag { transition: opacity .5s; }
+.lane-map.is-entering .mm-pins, .lane-map.is-entering .mm-panel, .lane-map.is-entering .mm-drag { opacity: 0; pointer-events: none; }
+.mm-door { position: fixed; inset: 0; z-index: 10050; pointer-events: none; opacity: 0; --r: 0px;
+  background: radial-gradient(circle var(--r) at var(--x) var(--y), #fff6dc 0%, #ffd98f 35%, #f3ead6 70%, rgba(243, 234, 214, 0) 100%); }
