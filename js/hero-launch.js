@@ -101,7 +101,7 @@
   const foldHTML = () => Array.from({ length: FOLDS }, () =>
     '<span class="hl-fold" style="flex-grow:' + rand(0.6, 1.6).toFixed(2) + ';--shade:' + rand(0.82, 1.08).toFixed(2) + '"></span>').join("");
   curtains.innerHTML = '<div class="hl-curtain hl-curtain-l">' + foldHTML() + '</div><div class="hl-curtain hl-curtain-r">' + foldHTML() + "</div>" +
-    '<div class="hl-spot"></div><div class="hl-valance"></div><div class="hl-footlight"></div>';
+    '<div class="hl-seam"></div><div class="hl-spot"></div><div class="hl-valance"></div><div class="hl-footlight"></div>';
   document.body.append(ov, rim, flash, curtains);
   const lockScroll = (e) => e.preventDefault();
   ov.addEventListener("wheel", lockScroll, { passive: false });
@@ -438,32 +438,52 @@
         .set([warp, tunnel], { opacity: 0 }, at)
         .to(flash, { opacity: 0, duration: 0.9, ease: "power2.out" }, at + 0.05);              // ...out of the light comes...
 
-      /* Act 5: velvet curtains. They are already closed as the light fades, warm footlights and a
-         spotlight come up, the heavy fabric gently breathes... then it slowly draws apart to the sides,
-         the folds gathering together and the hems trailing softly behind. */
+      /* Act 5: burgundy theatre drapes. Closed out of the burst of light, footlights warm up and a thin
+         line of golden light glows through the seam where they meet. The velvet breathes... then they are
+         drawn up and out like real tableau drapes: each inner hem lifts towards its top corner, the folds
+         fan in towards the tie point, and they settle into soft swags before gliding away. */
       const curL = curtains.querySelector(".hl-curtain-l"), curR = curtains.querySelector(".hl-curtain-r");
-      const foldsAll = curtains.querySelectorAll(".hl-fold");
-      const valance = curtains.querySelector(".hl-valance"), foot = curtains.querySelector(".hl-footlight"), spot = curtains.querySelector(".hl-spot");
-     const S = at - 0.05;   // hidden behind the burst of light
+      const foldsL = [...curL.querySelectorAll(".hl-fold")], foldsR = [...curR.querySelectorAll(".hl-fold")];
+      const foldsAll = foldsL.concat(foldsR);
+      const valance = curtains.querySelector(".hl-valance"), foot = curtains.querySelector(".hl-footlight"),
+        spot = curtains.querySelector(".hl-spot"), seam = curtains.querySelector(".hl-seam");
+      // the drape's outline: top edge, inner edge, then the hem back to the outer corner (mirrored for the right)
+      const shapeL = (p) => `polygon(0% 0%, 100% 0%, 100% ${100 - 94 * p}%, ${100 - 14 * p}% ${100 - 60 * p}%, ${100 - 34 * p}% ${100 - 34 * p}%, ${100 - 60 * p}% ${100 - 14 * p}%, ${100 - 86 * p}% ${100 - 3 * p}%, 0% 100%)`;
+      const shapeR = (p) => `polygon(100% 0%, 0% 0%, 0% ${100 - 94 * p}%, ${14 * p}% ${100 - 60 * p}%, ${34 * p}% ${100 - 34 * p}%, ${60 * p}% ${100 - 14 * p}%, ${86 * p}% ${100 - 3 * p}%, 100% 100%)`;
+      const S = at - 0.05;   // hidden behind the burst of light
       tl.set(stage, { opacity: 0 }, S)
         .set(curtains, { visibility: "visible" }, S)
+        .set(curL, { clipPath: shapeL(0) }, S).set(curR, { clipPath: shapeR(0) }, S)
         .set(ov, { autoAlpha: 0 }, S + 0.2)
-        .fromTo(foot, { opacity: 0 }, { opacity: 1, duration: 1.4, ease: "sine.out" }, S + 0.2)
-        .fromTo(spot, { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 1.4, ease: "sine.out" }, S + 0.4)
-        // the fabric breathes: every fold swells and settles a little, out of step with its neighbours
-        .to(foldsAll, { flexGrow: (i, el) => +el.style.flexGrow * rand(0.85, 1.18), duration: 1.3, ease: "sine.inOut", yoyo: true, repeat: 1, stagger: { each: 0.03, from: "center" } }, S + 0.3);
-      const O = S + 2.1;   // ...and they draw apart
-      tl.to(spot, { opacity: 0, duration: 1.2, ease: "sine.inOut" }, O + 0.4)
-        .to([curL, curR], { width: "10vw", duration: 3.4, ease: "power2.inOut" }, O)
-        // the hem trails behind the top as the curtain moves, then swings gently back
-        .to(curL, { keyframes: [{ skewX: 3.5, duration: 1.6, ease: "sine.inOut" }, { skewX: -0.8, duration: 1.2, ease: "sine.inOut" }, { skewX: 0, duration: 1.0, ease: "sine.inOut" }] }, O)
-        .to(curR, { keyframes: [{ skewX: -3.5, duration: 1.6, ease: "sine.inOut" }, { skewX: 0.8, duration: 1.2, ease: "sine.inOut" }, { skewX: 0, duration: 1.0, ease: "sine.inOut" }] }, O)
-       // gathered at the sides, they glide away with the pelmet so the whole room shows
-        .to(curL, { xPercent: -105, opacity: 0, duration: 1.4, ease: "power2.inOut" }, O + 3.5)
-        .to(curR, { xPercent: 105, opacity: 0, duration: 1.4, ease: "power2.inOut" }, O + 3.5)
-        .to(valance, { yPercent: -105, opacity: 0, duration: 1.3, ease: "power2.inOut" }, O + 3.6)
-        .to(foot, { opacity: 0, duration: 2, ease: "sine.inOut" }, O + 2.2);
-      at = O + 0.6;   // the room starts settling in as the curtains begin to part    } else {
+        .fromTo(foot, { opacity: 0 }, { opacity: 1, duration: 1.6, ease: "sine.out" }, S + 0.2)
+        .fromTo(spot, { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 1.6, ease: "sine.out" }, S + 0.4)
+        // light from the stage leaks through the gap, brightening as if the room behind is waking up
+        .fromTo(seam, { opacity: 0, scaleY: 0.3 }, { opacity: 1, scaleY: 1, duration: 1.4, ease: "sine.inOut" }, S + 0.6)
+        // the fabric breathes: each fold swells and settles, out of step with its neighbours
+        .to(foldsAll, { flexGrow: (i, el) => +el.style.flexGrow * rand(0.85, 1.18), duration: 1.3, ease: "sine.inOut", yoyo: true, repeat: 1, stagger: { each: 0.03, from: "center" } }, S + 0.3)
+        // a soft sheen of light travels across the velvet
+        .fromTo(curtains, { "--sheen": "-30%" }, { "--sheen": "130%", duration: 2.4, ease: "sine.inOut" }, S + 0.5);
+      const O = S + 2.4;   // ...and the drapes are drawn up and out
+      const drape = { p: 0 };
+      tl.to([curL, curR], { backgroundColor: "rgba(26, 3, 12, 0)", boxShadow: "0 0 0 0 rgba(0, 0, 0, 0)", duration: 0.6 }, O)   // the dark lining is only needed while the drapes hang closed
+        .to(seam, { opacity: 0, scaleX: 6, duration: 0.8, ease: "power2.out" }, O)
+        .to(spot, { opacity: 0, duration: 1.4, ease: "sine.inOut" }, O + 0.3)
+        .to(drape, { p: 1, duration: 3.2, ease: "power2.inOut", onUpdate: () => {
+          curL.style.clipPath = shapeL(drape.p); curR.style.clipPath = shapeR(drape.p);
+        } }, O)
+        .to([curL, curR], { width: "40vw", duration: 3.2, ease: "power2.inOut" }, O)
+        // the folds fan in towards the tie point: the ones nearest the middle lean the most
+        .to(foldsL, { skewX: (i) => -26 * Math.pow((i + 1) / foldsL.length, 1.4), duration: 3.2, ease: "power2.inOut" }, O)
+        .to(foldsR, { skewX: (i) => 26 * Math.pow(1 - i / foldsR.length, 1.4), duration: 3.2, ease: "power2.inOut" }, O)
+        // a little settle, like heavy fabric coming to rest
+        .to([curL, curR], { scaleY: 0.985, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 1 }, O + 3.0)
+        // then the swags glide off to the sides with the pelmet, and the whole room shows
+        .to(curL, { xPercent: -105, duration: 1.4, ease: "power2.inOut" }, O + 3.8)
+        .to(curR, { xPercent: 105, duration: 1.4, ease: "power2.inOut" }, O + 3.8)
+        .to(valance, { yPercent: -105, duration: 1.3, ease: "power2.inOut" }, O + 3.9)
+        .to(foot, { opacity: 0, duration: 2, ease: "sine.inOut" }, O + 2.4);
+      at = O + 0.7;   // the room starts settling in as the drapes begin to lift
+    } else {
       tl.to([when, prog, ghosts, age], { opacity: 0, duration: 0.4 }, 0)
         .to(stage, { scale: 0.93, duration: 0.3, ease: "power2.inOut" }, at - 0.3)
         .to(q(".hl-caption"), { opacity: 0, duration: 0.3 }, at)

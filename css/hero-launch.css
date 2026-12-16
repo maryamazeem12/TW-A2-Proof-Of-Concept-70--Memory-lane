@@ -222,4 +222,12 @@
 /* a soft warm spotlight on the closed curtains, and dim footlights from the stage floor */
 .hl-spot { position: absolute; left: 50%; top: 46%; width: 80vmin; height: 95vmin; translate: -50% -50%; z-index: 1; border-radius: 50%; opacity: 0;
   background: radial-gradient(closest-side, rgba(255, 214, 170, .2), rgba(255, 196, 140, .07) 55%, transparent); mix-blend-mode: screen; }
-.hl-footlight { position: absolute; left: 0; right: 0; bottom: 0; height: 40vh; z-index: 1; background: radial-gradient(70% 100% at 50% 100%, rgba(255, 196, 130, .26), transparent 70%); mix-blend-mode: screen; opacity: 0; }
+.hl-footlight { position: absolute; left: 0; right: 0; bottom: 0; height: 40vh; z-index: 1; background: radial-gradient(70% 100% at 50% 100%, rgba(255, 196, 130, .26), transparent 70%); mix-blend-mode: screen; opacity: 0; }/* light leaking through the seam where the drapes meet */
+.hl-seam { position: absolute; left: 50%; top: 9vh; bottom: 0; width: 3px; translate: -50% 0; z-index: 1; opacity: 0; transform-origin: 50% 100%;
+  background: linear-gradient(to top, rgba(255, 226, 170, .95), rgba(255, 210, 150, .6) 60%, transparent);
+  box-shadow: 0 0 18px 4px rgba(255, 200, 130, .45), 0 0 60px 14px rgba(255, 180, 110, .18); filter: blur(.6px); }
+/* a soft band of light travelling across the velvet */
+.hl-curtains { --sheen: -30%; }
+.hl-curtain > .hl-fold:first-child::before { content: none; }
+.hl-curtains::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; mix-blend-mode: screen;
+  background: linear-gradient(100deg, transparent calc(var(--sheen) - 18%), rgba(255, 190, 210, .08) var(--sheen), transparent calc(var(--sheen) + 18%)); }
