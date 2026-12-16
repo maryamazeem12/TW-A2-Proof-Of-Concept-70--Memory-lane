@@ -100,7 +100,10 @@
   // velvet stage curtains, closed over everything, that part to show the room
   const curtains = document.createElement("div");
   curtains.className = "hl-curtains"; curtains.setAttribute("aria-hidden", "true");
-  curtains.innerHTML = '<div class="hl-curtain hl-curtain-l"></div><div class="hl-curtain hl-curtain-r"></div><div class="hl-valance"></div><div class="hl-footlight"></div>';
+  const FOLDS = 13; // each curtain is built from separate velvet folds, so they can bunch up and swing like real fabric
+  const foldHTML = '<span class="hl-fold"></span>'.repeat(FOLDS);
+  curtains.innerHTML = '<div class="hl-curtain hl-curtain-l">' + foldHTML + '</div><div class="hl-curtain hl-curtain-r">' + foldHTML + "</div>" +
+    '<div class="hl-spot"></div><div class="hl-valance"><i class="hl-tassel"></i><i class="hl-tassel"></i><i class="hl-tassel"></i><i class="hl-tassel"></i><i class="hl-tassel"></i></div><div class="hl-footlight"></div>';
   document.body.append(ov, rim, flash, curtains);
   const lockScroll = (e) => e.preventDefault();
   ov.addEventListener("wheel", lockScroll, { passive: false });
@@ -453,18 +456,39 @@
       });
       at = C + 3.2;
 
-      /* Act 6: velvet curtains, closed, a warm footlight glow... then they part on the living room */
+      /* Act 6: velvet curtains. They swing shut over the last frame of film, settle with a sway,
+         a ripple runs through the folds and the footlights come up... then they gather to the sides,
+         each fold bunching up and the hem trailing behind like heavy fabric. */
       const curL = curtains.querySelector(".hl-curtain-l"), curR = curtains.querySelector(".hl-curtain-r");
-      const valance = curtains.querySelector(".hl-valance"), foot = curtains.querySelector(".hl-footlight");
-      tl.set(curtains, { visibility: "visible" }, at)
-        .set(ov, { autoAlpha: 0 }, at + 0.05)
-        .fromTo(foot, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, at)
-        .to([curL, curR], { scaleX: 1.03, duration: 0.25, ease: "power1.inOut", yoyo: true, repeat: 1 }, at + 0.55)   // a little ripple, someone is behind them
-        .to(curL, { xPercent: -100, skewY: -2, duration: 2.3, ease: "power3.inOut" }, at + 1.1)
-        .to(curR, { xPercent: 100, skewY: 2, duration: 2.3, ease: "power3.inOut" }, at + 1.1)
-        .to(valance, { yPercent: -100, duration: 1.2, ease: "power2.in" }, at + 2.6)
-        .to(foot, { opacity: 0, duration: 1, ease: "power1.out" }, at + 2.2);
-      at += 1.1;   // the room starts settling in as the curtains begin to part
+      const foldsL = curL.querySelectorAll(".hl-fold"), foldsR = curR.querySelectorAll(".hl-fold");
+      const valance = curtains.querySelector(".hl-valance"), foot = curtains.querySelector(".hl-footlight"), spot = curtains.querySelector(".hl-spot");
+      const tassels = curtains.querySelectorAll(".hl-tassel");
+      const S = at - 0.75;   // start closing while "1" is still on screen
+      tl.set(curtains, { visibility: "visible" }, S)
+        .fromTo([curL, curR], { width: "0vw" }, { width: "51vw", duration: 0.95, ease: "power3.out" }, S)
+        .fromTo(curL, { skewX: -9 }, { skewX: 0, duration: 1.5, ease: "elastic.out(1, 0.35)" }, S)          // the hem trails, then swings back
+        .fromTo(curR, { skewX: 9 }, { skewX: 0, duration: 1.5, ease: "elastic.out(1, 0.35)" }, S)
+        .fromTo(valance, { yPercent: -100 }, { yPercent: 0, duration: 0.7, ease: "back.out(1.6)" }, S + 0.1)
+        .fromTo(tassels, { rotation: 18 }, { rotation: 0, duration: 1.6, ease: "elastic.out(1.2, 0.25)", stagger: 0.05 }, S + 0.3)
+        .set(ov, { autoAlpha: 0 }, S + 0.95)
+        .fromTo(foot, { opacity: 0 }, { opacity: 1, duration: 0.7, ease: "power2.out" }, S + 0.9)
+        .fromTo(spot, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.6, ease: "power2.out" }, S + 1.1)
+        // a ripple runs out from the middle through every fold: someone is moving behind the curtain
+        .to([...foldsL].reverse(), { skewX: 4, duration: 0.22, ease: "sine.inOut", yoyo: true, repeat: 1, stagger: 0.045 }, S + 1.45)
+        .to(foldsR, { skewX: -4, duration: 0.22, ease: "sine.inOut", yoyo: true, repeat: 1, stagger: 0.045 }, S + 1.45);
+      const O = S + 2.3;   // ...and open
+      tl.to(spot, { opacity: 0, duration: 0.6 }, O)
+        // the curtains draw back to the sides, the folds nearest the middle gathering last
+        .to([curL, curR], { width: "11vw", duration: 2.1, ease: "power3.inOut" }, O)
+        .to(curL, { keyframes: [{ skewX: 7, duration: 0.9, ease: "power2.in" }, { skewX: 0, duration: 1.6, ease: "elastic.out(1, 0.4)" }] }, O)
+        .to(curR, { keyframes: [{ skewX: -7, duration: 0.9, ease: "power2.in" }, { skewX: 0, duration: 1.6, ease: "elastic.out(1, 0.4)" }] }, O)
+        .to(tassels, { rotation: () => rand(-22, 22), duration: 0.5, ease: "power2.out", yoyo: true, repeat: 3, stagger: 0.04 }, O)
+        // once gathered, the curtains and pelmet slide away so the whole room shows
+        .to(curL, { xPercent: -110, duration: 0.9, ease: "power2.in" }, O + 2.6)
+        .to(curR, { xPercent: 110, duration: 0.9, ease: "power2.in" }, O + 2.6)
+        .to(valance, { yPercent: -110, duration: 0.9, ease: "power2.in" }, O + 2.7)
+        .to(foot, { opacity: 0, duration: 1.2, ease: "power1.out" }, O + 1.6);
+      at = O + 0.4;   // the room starts settling in as the curtains begin to part
     } else {
       tl.to([when, prog, ghosts, age], { opacity: 0, duration: 0.4 }, 0)
         .to(stage, { scale: 0.93, duration: 0.3, ease: "power2.inOut" }, at - 0.3)

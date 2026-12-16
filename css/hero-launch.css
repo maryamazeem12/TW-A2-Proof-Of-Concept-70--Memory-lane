@@ -203,23 +203,49 @@
 /* ---------- Act 6: velvet curtains ---------- */
 .hl-curtains { position: fixed; inset: 0; z-index: 10001; pointer-events: none; visibility: hidden; overflow: hidden; }
 .hl-curtain {
-  position: absolute; top: 0; bottom: 0; width: 51%;
-  /* deep folds of burgundy velvet */
-  background:
-    linear-gradient(to bottom, rgba(0, 0, 0, .35), transparent 18%, transparent 75%, rgba(0, 0, 0, .55)),
-    repeating-linear-gradient(90deg, #3d0a10 0, #6e1720 2.2vw, #a12a34 3.6vw, #6e1720 5vw, #3d0a10 7vw);
-  box-shadow: 0 0 40px rgba(0, 0, 0, .6);
+  position: absolute; top: 0; bottom: 0; width: 51vw; display: flex; transform-origin: 50% 0; background: #3a070c; /* dark lining, so nothing shows between rippling folds */
+  filter: drop-shadow(0 0 30px rgba(0, 0, 0, .7));
 }
 .hl-curtain-l { left: 0; transform-origin: 0 0; }
 .hl-curtain-r { right: 0; transform-origin: 100% 0; }
-.hl-curtain::after {   /* gold fringe along the hem */
-  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 16px;
-  background: repeating-linear-gradient(90deg, #f0cd8c 0 2px, #9c7432 2px 4px);
-  -webkit-mask: linear-gradient(to bottom, #000 30%, transparent); mask: linear-gradient(to bottom, #000 30%, transparent);
+/* one fold of velvet: lit on its rounded front, falling into shadow either side */
+.hl-fold {
+  position: relative; flex: 1 1 0; min-width: 0; height: 102%; transform-origin: 50% 0;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, .55) 0%, rgba(0, 0, 0, 0) 22%, rgba(255, 190, 190, .16) 46%, rgba(0, 0, 0, 0) 62%, rgba(0, 0, 0, .6) 100%),
+    linear-gradient(180deg, #4a0b12 0%, #8c1d28 30%, #a5252f 55%, #7a1822 80%, #3a070c 100%);
+  border-radius: 0 0 45% 45% / 0 0 22px 22px;   /* the soft scalloped hem */
 }
-.hl-valance {   /* the pelmet across the top, with a gold rope trim */
-  position: absolute; left: 0; right: 0; top: 0; height: 12vh;
-  background: linear-gradient(to bottom, #2c070b, #5c121a 70%, #3d0a10);
-  border-bottom: 3px solid #c9963f; box-shadow: 0 6px 18px rgba(0, 0, 0, .55), inset 0 -6px 0 rgba(240, 205, 140, .25);
+.hl-fold:nth-child(3n) { flex-grow: 1.3; }   /* folds are never perfectly even */
+.hl-fold:nth-child(4n + 1) { flex-grow: .8; }
+.hl-fold::after {   /* velvet sheen and a gold fringe on each fold's hem */
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  background:
+    radial-gradient(120% 40% at 50% 100%, rgba(0, 0, 0, .55), transparent 70%),
+    repeating-linear-gradient(90deg, #f0cd8c 0 1.5px, #9c7432 1.5px 3px) bottom / 100% 12px no-repeat;
+  -webkit-mask: linear-gradient(to bottom, #000 calc(100% - 12px), rgba(0, 0, 0, .85) calc(100% - 12px), transparent);
+          mask: linear-gradient(to bottom, #000 calc(100% - 12px), rgba(0, 0, 0, .85) calc(100% - 12px), transparent);
 }
-.hl-footlight { position: absolute; left: 0; right: 0; bottom: 0; height: 45vh; background: radial-gradient(60% 100% at 50% 100%, rgba(255, 205, 130, .45), transparent 70%); mix-blend-mode: screen; opacity: 0; }
+.hl-curtain::before {   /* fine velvet texture over the whole curtain */
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .18; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* the pelmet across the top: draped swags, gold rope and tassels */
+.hl-valance {
+  position: absolute; left: -2vw; right: -2vw; top: 0; height: 15vh; z-index: 2;
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, .35) 0, rgba(255, 180, 180, .1) 3vw, rgba(0, 0, 0, .35) 6vw),
+    linear-gradient(to bottom, #2c070b, #6a1520 70%, #3d0a10);
+  -webkit-mask: radial-gradient(52% 62% at 50% 0, #000 98%, transparent) 0 0 / 20vw 100% repeat-x;
+          mask: radial-gradient(52% 62% at 50% 0, #000 98%, transparent) 0 0 / 20vw 100% repeat-x;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .6));
+  display: flex; justify-content: space-around; padding: 0 8vw;
+}
+.hl-valance::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, #8a6226, #f6dca2, #8a6226); }
+.hl-tassel { position: relative; top: 7.5vh; width: 2px; height: 5vh; background: #c9963f; transform-origin: 50% 0; }
+.hl-tassel::after { content: ""; position: absolute; left: 50%; bottom: -14px; width: 12px; height: 18px; translate: -50% 0; border-radius: 40% 40% 20% 20%;
+  background: repeating-linear-gradient(90deg, #f0cd8c 0 1.5px, #9c7432 1.5px 3px); box-shadow: 0 4px 8px rgba(0, 0, 0, .5); }
+/* a soft spotlight on the closed curtains, and warm footlights from the stage floor */
+.hl-spot { position: absolute; left: 50%; top: 42%; width: 70vmin; height: 70vmin; translate: -50% -50%; z-index: 1; border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle, rgba(255, 225, 180, .32), rgba(255, 200, 140, .1) 45%, transparent 70%); mix-blend-mode: screen; }
+.hl-footlight { position: absolute; left: 0; right: 0; bottom: 0; height: 45vh; z-index: 1; background: radial-gradient(60% 100% at 50% 100%, rgba(255, 205, 130, .45), transparent 70%); mix-blend-mode: screen; opacity: 0; }
