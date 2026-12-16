@@ -171,7 +171,7 @@
 .hl-eq b { display: block; width: 100%; height: 100%; border-radius: 2px; transform-origin: 50% 0; transform: scaleY(0);
   background: linear-gradient(to bottom, #fff1cf, #f0cd8c 40%, rgba(201, 150, 63, .15)); box-shadow: 0 0 6px rgba(255, 210, 130, .7); }
 /* the title that writes itself above the record, then drops onto the label */
-.hl-title { position: absolute; left: 50%; bottom: calc(100% + 13cqw + 6px); translate: -50% 0; display: grid; justify-items: center; gap: 4px; white-space: nowrap; pointer-events: none; transform-origin: 50% 100%; }
+.hl-title { position: absolute; left: 50%; bottom: calc(100% + 9cqw); translate: -50% 0; display: grid; justify-items: center; gap: 4px; white-space: nowrap; pointer-events: none; transform-origin: 50% 100%; }
 .hl-title b {
   font-family: "Pinyon Script", cursive; font-weight: 400; font-size: clamp(34px, min(9vmin, 8vh), 80px); line-height: 1.1; padding: 0 .12em;
   color: #f3d595; text-shadow: 0 0 2px rgba(255, 246, 220, .6), 0 0 18px rgba(255, 200, 120, .55), 0 0 40px rgba(255, 170, 80, .3);
@@ -179,54 +179,47 @@
 }
 .hl-title b span { display: inline-block; opacity: 0; }
 .hl-title small { font-family: "Special Elite", monospace; font-size: 11px; letter-spacing: .34em; text-transform: uppercase; color: rgba(239, 226, 198, .75); opacity: 0; }
-/* ---------- Act 6: velvet curtains ---------- */
+/* ---------- Act 5: velvet theatre curtains ---------- */
 .hl-curtains { position: fixed; inset: 0; z-index: 10001; pointer-events: none; visibility: hidden; overflow: hidden; }
 .hl-curtain {
-  position: absolute; top: 0; bottom: 0; width: 51vw; display: flex; transform-origin: 50% 0; background: #3a070c; /* dark lining, so nothing shows between rippling folds */
-  filter: drop-shadow(0 0 36px rgba(0, 0, 0, .75)); will-change: width;
+  position: absolute; top: 0; bottom: 0; width: 51vw; display: flex; transform-origin: 50% 0;
+  background: #1a0306;   /* dark lining, so nothing shows between moving folds */
+  box-shadow: 0 0 60px 10px rgba(0, 0, 0, .8);
 }
 .hl-curtain-l { left: 0; transform-origin: 0 0; }
 .hl-curtain-r { right: 0; transform-origin: 100% 0; }
-/* one fold of velvet: a soft round column of fabric. Light catches its front, it falls into deep shadow
-   where it tucks into the next fold, and it darkens up under the pelmet and down towards the floor */
+/* one fold of deep wine velvet, shaded like a soft round column: near-black where it tucks in,
+   a muted, slightly dusty sheen on its front, and very little colour in the highlights (velvet absorbs light) */
 .hl-fold {
-  position: relative; flex: 1 1 0; min-width: 0; height: 101%; transform-origin: 50% 0; margin: 0 -1px;
+  position: relative; flex: 1 1 0; min-width: 0; height: 100.5%; transform-origin: 50% 0; margin: 0 -1.5px;
+  filter: brightness(var(--shade, 1));
   background:
-    linear-gradient(90deg, rgba(0, 0, 0, .7) 0%, rgba(0, 0, 0, .38) 10%, rgba(0, 0, 0, .08) 24%, rgba(255, 196, 190, .07) 38%,
-      rgba(255, 214, 205, .17) 48%, rgba(255, 196, 190, .07) 58%, rgba(0, 0, 0, .06) 72%, rgba(0, 0, 0, .34) 88%, rgba(0, 0, 0, .72) 100%),
-    linear-gradient(180deg, #2c050a 0%, #6a1520 9%, #8f1f2b 26%, #9e2632 46%, #8c1e29 68%, #61121b 88%, #33060b 100%);
-  border-radius: 0 0 50% 50% / 0 0 8px 8px;
+    linear-gradient(90deg,
+      rgba(8, 0, 2, .92) 0%, rgba(10, 0, 2, .62) 7%, rgba(12, 0, 3, .3) 16%, rgba(0, 0, 0, .08) 27%,
+      rgba(236, 170, 160, .05) 37%, rgba(242, 184, 172, .13) 45%, rgba(236, 170, 160, .07) 52%,
+      rgba(0, 0, 0, .04) 62%, rgba(12, 0, 3, .26) 76%, rgba(10, 0, 2, .6) 90%, rgba(8, 0, 2, .92) 100%),
+    linear-gradient(180deg, #140204 0%, #3a0910 6%, #5c1219 20%, #6d161e 42%, #661419 62%, #4a0d13 84%, #24050a 100%);
 }
-/* real folds are never even */
-.hl-fold:nth-child(2n) { flex-grow: 1.25; }
-.hl-fold:nth-child(3n) { flex-grow: .78; }
-.hl-fold:nth-child(5n + 1) { flex-grow: 1.45; }
-.hl-fold:nth-child(7n) { flex-grow: .9; }
-.hl-fold::after {   /* a gold fringe along each fold's hem */
-  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 11px; border-radius: inherit;
-  background: repeating-linear-gradient(90deg, #e9c47e 0 1.5px, #8e6a2c 1.5px 3px);
-  -webkit-mask: linear-gradient(to bottom, #000 40%, transparent); mask: linear-gradient(to bottom, #000 40%, transparent);
-  opacity: .9;
-}.hl-curtain::before {   /* fine velvet texture over the whole curtain */
-  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .18; mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+.hl-curtain::before {   /* fine pile texture, like real velvet */
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .22; mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .06' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-/* the pelmet across the top: draped swags, gold rope and tassels */
+.hl-curtain::after {   /* the light falls off towards the top and the outer edge of the stage */
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(0, 0, 0, .55), transparent 22%, transparent 78%, rgba(0, 0, 0, .45));
+}
+.hl-curtain-l::after { background: linear-gradient(180deg, rgba(0, 0, 0, .55), transparent 22%, transparent 78%, rgba(0, 0, 0, .45)), linear-gradient(90deg, rgba(0, 0, 0, .5), transparent 45%); }
+.hl-curtain-r::after { background: linear-gradient(180deg, rgba(0, 0, 0, .55), transparent 22%, transparent 78%, rgba(0, 0, 0, .45)), linear-gradient(270deg, rgba(0, 0, 0, .5), transparent 45%); }
+/* a plain velvet pelmet across the top with a thin, aged-brass trim */
 .hl-valance {
-  position: absolute; left: -2vw; right: -2vw; top: 0; height: 15vh; z-index: 2;
+  position: absolute; left: 0; right: 0; top: 0; height: 11vh; z-index: 2;
   background:
-    repeating-linear-gradient(90deg, rgba(0, 0, 0, .35) 0, rgba(255, 180, 180, .1) 3vw, rgba(0, 0, 0, .35) 6vw),
-    linear-gradient(to bottom, #2c070b, #6a1520 70%, #3d0a10);
-  -webkit-mask: radial-gradient(52% 62% at 50% 0, #000 98%, transparent) 0 0 / 20vw 100% repeat-x;
-          mask: radial-gradient(52% 62% at 50% 0, #000 98%, transparent) 0 0 / 20vw 100% repeat-x;
-  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .6));
-  display: flex; justify-content: space-around; padding: 0 8vw;
+    repeating-linear-gradient(90deg, rgba(8, 0, 2, .55) 0, rgba(236, 170, 160, .06) 1.6vw, rgba(8, 0, 2, .55) 3.2vw),
+    linear-gradient(180deg, #120204, #3e0a11 55%, #2a060b);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .75);
 }
-.hl-valance::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, #8a6226, #f6dca2, #8a6226); }
-.hl-tassel { position: relative; top: 7.5vh; width: 2px; height: 5vh; background: #c9963f; transform-origin: 50% 0; }
-.hl-tassel::after { content: ""; position: absolute; left: 50%; bottom: -14px; width: 12px; height: 18px; translate: -50% 0; border-radius: 40% 40% 20% 20%;
-  background: repeating-linear-gradient(90deg, #f0cd8c 0 1.5px, #9c7432 1.5px 3px); box-shadow: 0 4px 8px rgba(0, 0, 0, .5); }
-/* a soft spotlight on the closed curtains, and warm footlights from the stage floor */
-.hl-spot { position: absolute; left: 50%; top: 42%; width: 70vmin; height: 70vmin; translate: -50% -50%; z-index: 1; border-radius: 50%; opacity: 0;
-  background: radial-gradient(circle, rgba(255, 225, 180, .32), rgba(255, 200, 140, .1) 45%, transparent 70%); mix-blend-mode: screen; }
-.hl-footlight { position: absolute; left: 0; right: 0; bottom: 0; height: 45vh; z-index: 1; background: radial-gradient(60% 100% at 50% 100%, rgba(255, 205, 130, .45), transparent 70%); mix-blend-mode: screen; opacity: 0; }
+.hl-valance::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: linear-gradient(90deg, #4a3518, #a8854c 30%, #c9a96b 50%, #a8854c 70%, #4a3518); opacity: .8; }
+/* a soft warm spotlight on the closed curtains, and dim footlights from the stage floor */
+.hl-spot { position: absolute; left: 50%; top: 46%; width: 80vmin; height: 95vmin; translate: -50% -50%; z-index: 1; border-radius: 50%; opacity: 0;
+  background: radial-gradient(closest-side, rgba(255, 214, 170, .2), rgba(255, 196, 140, .07) 55%, transparent); mix-blend-mode: screen; }
+.hl-footlight { position: absolute; left: 0; right: 0; bottom: 0; height: 40vh; z-index: 1; background: radial-gradient(70% 100% at 50% 100%, rgba(255, 196, 130, .26), transparent 70%); mix-blend-mode: screen; opacity: 0; }

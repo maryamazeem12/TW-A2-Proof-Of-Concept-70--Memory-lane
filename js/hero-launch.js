@@ -98,9 +98,10 @@
   const curtains = document.createElement("div");
   curtains.className = "hl-curtains"; curtains.setAttribute("aria-hidden", "true");
   const FOLDS = 22; // each curtain is built from separate velvet folds, so they can bunch up and swing like real fabric
-  const foldHTML = '<span class="hl-fold"></span>'.repeat(FOLDS);
-  curtains.innerHTML = '<div class="hl-curtain hl-curtain-l">' + foldHTML + '</div><div class="hl-curtain hl-curtain-r">' + foldHTML + "</div>" +
-    '<div class="hl-spot"></div><div class="hl-valance"><i class="hl-tassel"></i><i class="hl-tassel"></i><i class="hl-tassel"></i><i class="hl-tassel"></i><i class="hl-tassel"></i></div><div class="hl-footlight"></div>';
+  const foldHTML = () => Array.from({ length: FOLDS }, () =>
+    '<span class="hl-fold" style="flex-grow:' + rand(0.6, 1.6).toFixed(2) + ';--shade:' + rand(0.82, 1.08).toFixed(2) + '"></span>').join("");
+  curtains.innerHTML = '<div class="hl-curtain hl-curtain-l">' + foldHTML() + '</div><div class="hl-curtain hl-curtain-r">' + foldHTML() + "</div>" +
+    '<div class="hl-spot"></div><div class="hl-valance"></div><div class="hl-footlight"></div>';
   document.body.append(ov, rim, flash, curtains);
   const lockScroll = (e) => e.preventDefault();
   ov.addEventListener("wheel", lockScroll, { passive: false });
@@ -223,14 +224,14 @@
     .fromTo(barEls, { scaleY: 0 }, { scaleY: () => rand(0.35, 1), duration: 0.5, ease: "back.out(2.5)", stagger: { each: 0.016, from: "start" } }, 3.2)
     .to(barEls, { scaleY: () => rand(0.12, 1), duration: 0.18, ease: "sine.inOut", repeat: 17, repeatRefresh: true }, 4.1)   // ends at 7.34, just before the ring sinks
     .to(stage, { scale: 1.035, duration: 0.18, ease: "power1.out", yoyo: true, repeat: 15 }, 4.1)
-    .fromTo(titleChars, { opacity: 0, y: -40, rotation: () => rand(-25, 25), scale: 1.6 },
-      { opacity: 1, y: 0, rotation: 0, scale: 1, duration: 0.7, ease: "back.out(2.2)", stagger: 0.1 }, 3.5)
-    .fromTo(titleSub, { opacity: 0, letterSpacing: "0.9em" }, { opacity: 1, letterSpacing: "0.34em", duration: 1, ease: "power2.out" }, 4.8)
-    .to(titleChars, { color: "#fffaf0", scale: 1.12, duration: 0.16, ease: "power1.out", yoyo: true, repeat: 1, stagger: 0.06 }, 5.3)   // a shimmer runs along the letters
-    .to(titleChars, { color: "#fffaf0", scale: 1.12, duration: 0.16, ease: "power1.out", yoyo: true, repeat: 1, stagger: 0.06 }, 6.4)   // ...and again
+    // the title: each letter drifts gently up into place out of a soft blur
+    .fromTo(titleChars, { opacity: 0, y: 14, filter: "blur(6px)" },
+      { opacity: 1, y: 0, filter: "blur(0px)", duration: 1.1, ease: "power2.out", stagger: 0.08 }, 3.5)
+    .fromTo(titleSub, { opacity: 0, letterSpacing: "0.6em" }, { opacity: 1, letterSpacing: "0.34em", duration: 1.4, ease: "power2.out" }, 4.9)
+    .to(titleChars, { color: "#fff6e2", duration: 0.35, ease: "sine.inOut", yoyo: true, repeat: 1, stagger: 0.07 }, 5.6)   // a soft glint runs along the letters
     // Act 3: the ring sinks back, the title falls onto the label and becomes it
     .to(barEls, { scaleY: 0, duration: 0.45, ease: "power2.in", stagger: { each: 0.006, from: "end" } }, 7.4)
-    .to(title, { y: () => stage.offsetWidth * 0.55, scale: 0.18, opacity: 0, duration: 0.7, ease: "power3.in" }, 7.4)
+    .to(title, { y: () => stage.offsetWidth * 0.5, scale: 0.3, opacity: 0, filter: "blur(3px)", duration: 1, ease: "power2.inOut" }, 7.2)
     .to(name, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(2)" }, 8.05)
     .fromTo(pulse, { opacity: 1, scale: 1 }, { opacity: 0, scale: 1.5, duration: 0.9, ease: "power2.out" }, 8.05)
     .to(spin, { timeScale: 0.45, duration: 1, ease: "power2.out" }, 7.9)   // slows to an idle turn while it waits
@@ -443,24 +444,21 @@
       const curL = curtains.querySelector(".hl-curtain-l"), curR = curtains.querySelector(".hl-curtain-r");
       const foldsAll = curtains.querySelectorAll(".hl-fold");
       const valance = curtains.querySelector(".hl-valance"), foot = curtains.querySelector(".hl-footlight"), spot = curtains.querySelector(".hl-spot");
-      const tassels = curtains.querySelectorAll(".hl-tassel");
-      const S = at - 0.05;   // hidden behind the burst of light
+     const S = at - 0.05;   // hidden behind the burst of light
       tl.set(stage, { opacity: 0 }, S)
         .set(curtains, { visibility: "visible" }, S)
         .set(ov, { autoAlpha: 0 }, S + 0.2)
         .fromTo(foot, { opacity: 0 }, { opacity: 1, duration: 1.4, ease: "sine.out" }, S + 0.2)
         .fromTo(spot, { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 1.4, ease: "sine.out" }, S + 0.4)
         // the fabric breathes: every fold swells and settles a little, out of step with its neighbours
-        .to(foldsAll, { flexGrow: () => rand(0.75, 1.35), duration: 1.3, ease: "sine.inOut", yoyo: true, repeat: 1, stagger: { each: 0.03, from: "center" } }, S + 0.3)
-        .to(tassels, { rotation: () => rand(-6, 6), duration: 1.3, ease: "sine.inOut", yoyo: true, repeat: 1, stagger: 0.12 }, S + 0.3);
+        .to(foldsAll, { flexGrow: (i, el) => +el.style.flexGrow * rand(0.85, 1.18), duration: 1.3, ease: "sine.inOut", yoyo: true, repeat: 1, stagger: { each: 0.03, from: "center" } }, S + 0.3);
       const O = S + 2.1;   // ...and they draw apart
       tl.to(spot, { opacity: 0, duration: 1.2, ease: "sine.inOut" }, O + 0.4)
         .to([curL, curR], { width: "10vw", duration: 3.4, ease: "power2.inOut" }, O)
         // the hem trails behind the top as the curtain moves, then swings gently back
         .to(curL, { keyframes: [{ skewX: 3.5, duration: 1.6, ease: "sine.inOut" }, { skewX: -0.8, duration: 1.2, ease: "sine.inOut" }, { skewX: 0, duration: 1.0, ease: "sine.inOut" }] }, O)
         .to(curR, { keyframes: [{ skewX: -3.5, duration: 1.6, ease: "sine.inOut" }, { skewX: 0.8, duration: 1.2, ease: "sine.inOut" }, { skewX: 0, duration: 1.0, ease: "sine.inOut" }] }, O)
-        .to(tassels, { rotation: () => rand(-14, 14), duration: 0.9, ease: "sine.inOut", yoyo: true, repeat: 3, stagger: 0.08 }, O + 0.3)
-        // gathered at the sides, they glide away with the pelmet so the whole room shows
+       // gathered at the sides, they glide away with the pelmet so the whole room shows
         .to(curL, { xPercent: -105, opacity: 0, duration: 1.4, ease: "power2.inOut" }, O + 3.5)
         .to(curR, { xPercent: 105, opacity: 0, duration: 1.4, ease: "power2.inOut" }, O + 3.5)
         .to(valance, { yPercent: -105, opacity: 0, duration: 1.3, ease: "power2.inOut" }, O + 3.6)
