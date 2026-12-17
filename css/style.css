@@ -417,6 +417,8 @@ section.who { background: var(--cream); }
 .search input { border: 0; background: none; outline: none; width: 130px; font-size: .8rem; }
 /* line icons that replaced the emojis (prev / next / mute / search / camera) */
 .ico { width: 1.15em; height: 1.15em; vertical-align: -.2em; }
+.ico.ic-play, .ico.ic-pause { width: .9em; height: .9em; vertical-align: -.1em; }
+.ctrl.play .ico { width: 1.5em; height: 1.5em; }
 .ctrl .ico, .search button .ico { display: block; margin: auto; }
 .search button .ico { width: 15px; height: 15px; }
 .photo-drop .ico.cam { width: 2em; height: 2em; display: block; margin: 0 auto 4px; vertical-align: 0; }

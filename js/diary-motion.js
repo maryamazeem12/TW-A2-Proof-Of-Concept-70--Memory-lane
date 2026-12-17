@@ -127,7 +127,7 @@
   $("#memory-form").addEventListener("input", () => {
     if (Date.now() - lastInk < 220) return;
     lastInk = Date.now();
-    sparks($("#p-caption"), ["✦", "♪", "♥"], 2);
+    sparks($("#p-caption"), ["✦", "♪", "♥︎"], 2);
     if (pen) pen.animate([{ translate: "0 0", rotate: "0deg" }, { translate: "-14px -7px", rotate: "-4deg" }, { translate: "8px 0", rotate: "2deg" }, { translate: "0 0", rotate: "0deg" }], { duration: 300 });
   });
 

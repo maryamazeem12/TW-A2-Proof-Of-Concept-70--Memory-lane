@@ -13,7 +13,7 @@
 
   const done = new Set();
   function show() {
-    mark.textContent = done.size === 5 ? "♥" : `${done.size}/5`;
+    mark.textContent = done.size === 5 ? "♥︎" : `${done.size}/5`;
     mark.style.height = 86 + done.size * 30 + "px";
     mark.classList.toggle("bk-full", done.size === 5);
   }

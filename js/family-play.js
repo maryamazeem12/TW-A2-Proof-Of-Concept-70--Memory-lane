@@ -12,7 +12,7 @@
   const bar = document.createElement("div");
   bar.className = "pp-bar";
   bar.hidden = true;
-  bar.innerHTML = '<button type="button" class="pp-toggle" aria-label="Pause">&#10074;&#10074;</button>' +
+  bar.innerHTML = '<button type="button" class="pp-toggle" aria-label="Pause"><svg class="ico ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg></button>' +
     '<span class="pp-text" aria-live="polite"><b></b><small></small></span>' +
     '<span class="pp-beat" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' +
     '<button type="button" class="pp-close" aria-label="Stop the music">&times;</button>';
@@ -53,7 +53,7 @@
   function show(on, detail) {
     playing = on;
     bar.classList.toggle("pp-on", on);
-    toggle.innerHTML = on ? "&#10074;&#10074;" : "&#9654;";
+    toggle.innerHTML = on ? "<svg class='ico ic-pause' viewBox='0 0 24 24' aria-hidden='true'><rect x='6' y='5' width='4' height='14' rx='1' fill='currentColor'/><rect x='14' y='5' width='4' height='14' rx='1' fill='currentColor'/></svg>" : "<svg class='ico ic-play' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 4.5v15L19.5 12z' fill='currentColor'/></svg>";
     toggle.setAttribute("aria-label", on ? "Pause" : "Play");
     if (detail) sub.textContent = detail;
   }

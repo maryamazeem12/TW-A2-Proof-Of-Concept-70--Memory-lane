@@ -13,7 +13,7 @@
   cover.setAttribute("aria-hidden", "true");
   const bits = Array.from({ length: 22 }, (_, i) => {
     const angle = (i / 22) * Math.PI * 2, far = 28 + (i % 3) * 11;
-    return `<span class="ln-bit" style="--x:${(Math.cos(angle) * far).toFixed(1)}vw;--y:${(Math.sin(angle) * far).toFixed(1)}vh;--r:${i % 2 ? 160 : -160}deg">${["♪", "✿", "♫", "❀", "♥"][i % 5]}</span>`;
+    return `<span class="ln-bit" style="--x:${(Math.cos(angle) * far).toFixed(1)}vw;--y:${(Math.sin(angle) * far).toFixed(1)}vh;--r:${i % 2 ? 160 : -160}deg">${["♪", "✿", "♫", "❀", "♥︎"][i % 5]}</span>`;
   }).join("");
   cover.innerHTML = '<div class="ln-board">' +
     '<svg class="ln-seal" viewBox="0 0 132 132"><circle pathLength="1" cx="66" cy="66" r="62"/><circle pathLength="1" cx="66" cy="66" r="48"/><path pathLength="1" d="M56 86V46l30-7v38M56 86c0 7-16 9-16 1s16-9 16-1M86 77c0 7-16 9-16 1s16-9 16-1"/></svg>' +

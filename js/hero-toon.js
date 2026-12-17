@@ -112,7 +112,7 @@
 
     function render() {
       hero.classList.toggle("is-playing", playing);
-      playBtn.innerHTML = playing ? "&#10074;&#10074; Pause" : "&#9654; Play";
+      playBtn.innerHTML = playing ? "<svg class='ico ic-pause' viewBox='0 0 24 24' aria-hidden='true'><rect x='6' y='5' width='4' height='14' rx='1' fill='currentColor'/><rect x='14' y='5' width='4' height='14' rx='1' fill='currentColor'/></svg> Pause" : "<svg class='ico ic-play' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 4.5v15L19.5 12z' fill='currentColor'/></svg> Play";
       playBtn.setAttribute("aria-pressed", String(playing));
     }
     // `byUser` is true after a click, which is what browsers need before they allow sound

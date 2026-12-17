@@ -26,7 +26,7 @@
       "</button>" +
       '<nav class="nl-menu" id="nl-menu" aria-label="Main">' +
         '<div class="nl-top"><a class="nl-brand" href="index.html">Memory Lane</a>' +
-          '<span class="nl-tools"><a href="settings.html"' + current("settings.html") + '>Settings</a><a href="radio.html">&#9654; Turn on the radio</a></span></div>' +
+          '<span class="nl-tools"><a href="settings.html"' + current("settings.html") + '>Settings</a><a href="radio.html"><svg class="ico ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L19.5 12z" fill="currentColor"/></svg> Turn on the radio</a></span></div>' +
         '<div class="nl-line"><svg class="nl-string" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4Q50 52 100 4" vector-effect="non-scaling-stroke"/></svg><ul>' + cards + "</ul></div>" +
       "</nav>");
     document.documentElement.classList.add("nl-on");

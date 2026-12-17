@@ -68,7 +68,7 @@
     const chip = e.target.closest("[data-g]");
     if (!chip || chip.getAttribute("aria-pressed") !== "true") return;
     const c = chip.getBoundingClientRect(), k = card.getBoundingClientRect();
-    ["♪", "♫", "♥", "♩", "✿"].forEach((mark, i) => {
+    ["♪", "♫", "♥︎", "♩", "✿"].forEach((mark, i) => {
       const note = make(card, "fc-note");
       note.textContent = mark;
       note.style.left = c.left - k.left + c.width / 2 - 6 + "px";

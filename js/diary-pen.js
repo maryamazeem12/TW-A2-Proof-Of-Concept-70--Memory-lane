@@ -124,7 +124,7 @@
       if (!card || card.contains(e.relatedTarget)) return;
       const r = card.getBoundingClientRect();
       for (let i = 0; i < 4; i++) {
-        const h = make("dp-heart", document.body, ["♥", "♪", "✦", "♥"][i]);
+        const h = make("dp-heart", document.body, ["♥︎", "♪", "✦", "♥︎"][i]);
         h.style.left = r.left + scrollX + rand(0.15, 0.85) * r.width + "px";
         h.style.top = r.top + scrollY + r.height * 0.9 + "px";
         h.animate(

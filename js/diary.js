@@ -49,7 +49,7 @@ function memoryCard(e) {
     </figure>
     <div class="note-card">&ldquo;${esc(e.text)}&rdquo;
       <div class="row"><span class="who"><b>${esc((e.who || "?")[0])}</b>&mdash; ${esc(e.who)}</span><span>&#9834; ${esc(e.song || "—")}</span></div>
-      <div class="row"><a class="btn btn-primary" style="min-height:28px;padding:3px 12px;font-size:.68rem" href="radio.html?decade=${e.decade}">&#9654; Play their song</a><button class="del" data-del="${esc(e.id)}">Delete</button></div>
+      <div class="row"><a class="btn btn-primary" style="min-height:28px;padding:3px 12px;font-size:.68rem" href="radio.html?decade=${e.decade}"><svg class='ico ic-play' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 4.5v15L19.5 12z' fill='currentColor'/></svg> Play their song</a><button class="del" data-del="${esc(e.id)}">Delete</button></div>
     </div>
   </article>`;
 }

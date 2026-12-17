@@ -30,7 +30,7 @@
       const bit = document.createElement("span");
       bit.className = "fs-bit";
       bit.setAttribute("aria-hidden", "true");
-      bit.textContent = ["✿", "♥", "❀", "♪"][i % 4];
+      bit.textContent = ["✿", "♥︎", "❀", "♪"][i % 4];
       bit.style.cssText = `left:${r.left + r.width / 2}px;top:${r.top + r.height / 2}px;color:${["#9E2B32", "#D9707A", "#C9973F"][i % 3]};font-size:${1 + (i % 3) * .35}rem`;
       document.body.appendChild(bit);
       const a = (i / 18) * Math.PI * 2, far = r.width * (.65 + (i % 3) * .2);

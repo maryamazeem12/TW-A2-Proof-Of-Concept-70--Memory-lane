@@ -72,7 +72,7 @@ html.nl-on .home .hero-toon { height: 100svh; max-height: none; }
 .nl-line a:focus-visible { outline: 3px solid #FFD27A; outline-offset: 3px; }
 /* this page gets a red label and a heart */
 .nl-line a[aria-current="page"] { color: #a3302c; }
-.nl-line a[aria-current="page"]::after { content: "\2665"; position: absolute; top: -2px; right: -7px; font-size: 1.1rem; color: #d3453d; animation: nl-beat 1.4s ease-in-out infinite; }
+.nl-line a[aria-current="page"]::after { content: ""; position: absolute; top: -1px; right: -9px; width: .85rem; height: .85rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z' fill='%23d3453d'/%3E%3C/svg%3E") no-repeat center / contain; animation: nl-beat 1.4s ease-in-out infinite; }
 
 /* ---------- Phones ---------- */
 @media (max-width: 600px) {

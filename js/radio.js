@@ -98,7 +98,7 @@ function renderStations() {
         <strong>${escapeHtml(s.name.trim())}</strong>
         <small>${escapeHtml(s.country || "Online")}</small>
         <div class="acts">
-          <button class="p" data-play="${i}" aria-label="${i === state.index && state.playing ? "Pause" : "Play"} ${escapeHtml(s.name)}">${i === state.index && state.playing ? "&#10074;&#10074;" : "&#9654;"}</button>
+          <button class="p" data-play="${i}" aria-label="${i === state.index && state.playing ? "Pause" : "Play"} ${escapeHtml(s.name)}">${i === state.index && state.playing ? "<svg class='ico ic-pause' viewBox='0 0 24 24' aria-hidden='true'><rect x='6' y='5' width='4' height='14' rx='1' fill='currentColor'/><rect x='14' y='5' width='4' height='14' rx='1' fill='currentColor'/></svg>" : "<svg class='ico ic-play' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 4.5v15L19.5 12z' fill='currentColor'/></svg>"}</button>
           <button class="heart" data-fav="${i}" aria-pressed="${isFav(s.stationuuid)}" aria-label="Save ${escapeHtml(s.name)} to favourites">${isFav(s.stationuuid) ? "&#9829;" : "&#9825;"}</button>
         </div>
       </li>`).join("");
@@ -261,7 +261,7 @@ function showPlaying(on) {
   const changed = state.playing !== on;
   state.playing = on;
   $("#turntable").classList.toggle("playing", on);
-  $("#play").innerHTML = on ? "&#10074;&#10074;" : "&#9654;";
+  $("#play").innerHTML = on ? "<svg class='ico ic-pause' viewBox='0 0 24 24' aria-hidden='true'><rect x='6' y='5' width='4' height='14' rx='1' fill='currentColor'/><rect x='14' y='5' width='4' height='14' rx='1' fill='currentColor'/></svg>" : "<svg class='ico ic-play' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 4.5v15L19.5 12z' fill='currentColor'/></svg>";
   $("#play").setAttribute("aria-label", on ? "Pause" : "Play");
   if (changed) {
     if (on) ML.wake.request(); // keep the screen on while music plays
